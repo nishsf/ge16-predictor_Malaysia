@@ -1,0 +1,188 @@
+<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width'><title>Can seats be compared across elections?</title><style>body{font:16px/1.55 system-ui,sans-serif;max-width:860px;margin:32px auto;padding:0 20px;color:#1c1c1c;background:#fff}
+h1{font-size:28px;margin-bottom:4px}h2{font-size:20px;margin-top:32px}table{border-collapse:collapse;font-size:14px;margin:12px 0}
+td,th{border-bottom:1px solid #ddd;padding:5px 10px;text-align:right}td:first-child,th:first-child,.t td,.t th{text-align:left}
+.n{color:#555;font-size:14px}.k{border-left:3px solid #257de0;padding:4px 14px;background:#f5f8fc}.w{overflow-x:auto}
+@media print{body{margin:0}}</style></head><body><h1>Can seats be compared across elections?</h1><p class='k'><b>21 seats changed too much to compare with the election before.</b> They are left out when models are
+trained, and flagged everywhere else.</p><p>Seats are matched by code, then checked by how much land the old and new seats share. Land is a
+warning sign only. Votes are never moved between seats by area.</p>
+<h2>Seats by how comparable they are</h2><div class='w'><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>transition</th>
+      <th>Boundaries</th>
+      <th>GE12-&gt;GE13</th>
+      <th>GE13-&gt;GE14</th>
+      <th>GE14-&gt;GE15</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th></th>
+      <td>redelineated high area overlap</td>
+      <td>0</td>
+      <td>145</td>
+      <td>18</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>redelineated low area overlap</td>
+      <td>0</td>
+      <td>20</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>redelineated moderate area overlap</td>
+      <td>0</td>
+      <td>32</td>
+      <td>6</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>same delimitation</td>
+      <td>222</td>
+      <td>25</td>
+      <td>197</td>
+    </tr>
+  </tbody>
+</table></div>
+<h2>Seats left out of training</h2><div class='w t'><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Between</th>
+      <th>Seat</th>
+      <th>State</th>
+      <th>Land in common (%)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>GE13-&gt;GE14</td>
+      <td>P.145 Bakri</td>
+      <td>Johor</td>
+      <td>73.0</td>
+    </tr>
+    <tr>
+      <td>GE13-&gt;GE14</td>
+      <td>P.162 Iskandar Puteri</td>
+      <td>Johor</td>
+      <td>72.3</td>
+    </tr>
+    <tr>
+      <td>GE13-&gt;GE14</td>
+      <td>P.022 Pasir Mas</td>
+      <td>Kelantan</td>
+      <td>45.1</td>
+    </tr>
+    <tr>
+      <td>GE13-&gt;GE14</td>
+      <td>P.023 Rantau Panjang</td>
+      <td>Kelantan</td>
+      <td>69.7</td>
+    </tr>
+    <tr>
+      <td>GE13-&gt;GE14</td>
+      <td>P.138 Kota Melaka</td>
+      <td>Melaka</td>
+      <td>69.7</td>
+    </tr>
+    <tr>
+      <td>GE13-&gt;GE14</td>
+      <td>P.064 Ipoh Timor</td>
+      <td>Perak</td>
+      <td>58.7</td>
+    </tr>
+    <tr>
+      <td>GE13-&gt;GE14</td>
+      <td>P.065 Ipoh Barat</td>
+      <td>Perak</td>
+      <td>73.7</td>
+    </tr>
+    <tr>
+      <td>GE13-&gt;GE14</td>
+      <td>P.074 Lumut</td>
+      <td>Perak</td>
+      <td>72.3</td>
+    </tr>
+    <tr>
+      <td>GE13-&gt;GE14</td>
+      <td>P.194 Petra Jaya</td>
+      <td>Sarawak</td>
+      <td>66.9</td>
+    </tr>
+    <tr>
+      <td>GE13-&gt;GE14</td>
+      <td>P.195 Bandar Kuching</td>
+      <td>Sarawak</td>
+      <td>49.7</td>
+    </tr>
+    <tr>
+      <td>GE13-&gt;GE14</td>
+      <td>P.222 Lawas</td>
+      <td>Sarawak</td>
+      <td>54.4</td>
+    </tr>
+    <tr>
+      <td>GE13-&gt;GE14</td>
+      <td>P.102 Bangi</td>
+      <td>Selangor</td>
+      <td>57.5</td>
+    </tr>
+    <tr>
+      <td>GE13-&gt;GE14</td>
+      <td>P.103 Puchong</td>
+      <td>Selangor</td>
+      <td>54.8</td>
+    </tr>
+    <tr>
+      <td>GE13-&gt;GE14</td>
+      <td>P.104 Subang</td>
+      <td>Selangor</td>
+      <td>33.0</td>
+    </tr>
+    <tr>
+      <td>GE13-&gt;GE14</td>
+      <td>P.105 Petaling Jaya</td>
+      <td>Selangor</td>
+      <td>37.2</td>
+    </tr>
+    <tr>
+      <td>GE13-&gt;GE14</td>
+      <td>P.106 Damansara</td>
+      <td>Selangor</td>
+      <td>21.0</td>
+    </tr>
+    <tr>
+      <td>GE13-&gt;GE14</td>
+      <td>P.107 Sungai Buloh</td>
+      <td>Selangor</td>
+      <td>67.9</td>
+    </tr>
+    <tr>
+      <td>GE13-&gt;GE14</td>
+      <td>P.120 Bukit Bintang</td>
+      <td>W.P. Kuala Lumpur</td>
+      <td>74.4</td>
+    </tr>
+    <tr>
+      <td>GE13-&gt;GE14</td>
+      <td>P.122 Seputeh</td>
+      <td>W.P. Kuala Lumpur</td>
+      <td>57.0</td>
+    </tr>
+    <tr>
+      <td>GE13-&gt;GE14</td>
+      <td>P.124 Bandar Tun Razak</td>
+      <td>W.P. Kuala Lumpur</td>
+      <td>64.9</td>
+    </tr>
+    <tr>
+      <td>GE14-&gt;GE15</td>
+      <td>P.186 Sandakan</td>
+      <td>Sabah</td>
+      <td>53.0</td>
+    </tr>
+  </tbody>
+</table></div>
+<p class='n'>Where the boundary files came from, and the legal dates they took effect, have not been verified. Low overlap in a coastal
+seat can reflect how the sea was drawn.</p><p class='n'>Malaysia GE16 Predictor, engine 0.8.0. Run 20261210T130430Z, data d6b72e0ba667, code 43c874554958. To reproduce: <code>python -m demo.src.research.run</code></p></body></html>

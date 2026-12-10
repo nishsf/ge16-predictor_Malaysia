@@ -1,0 +1,889 @@
+code,seat,state,region,transition,source_ge,target_ge,comparability,min_same_code_area_overlap_pct
+P.140,P.140 Segamat,Johor,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.141,P.141 Sekijang,Johor,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.142,P.142 Labis,Johor,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.143,P.143 Pagoh,Johor,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.144,P.144 Ledang,Johor,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.145,P.145 Bakri,Johor,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.146,P.146 Muar,Johor,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.147,P.147 Parit Sulong,Johor,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.148,P.148 Ayer Hitam,Johor,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.149,P.149 Sri Gading,Johor,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.150,P.150 Batu Pahat,Johor,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.151,P.151 Simpang Renggam,Johor,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.152,P.152 Kluang,Johor,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.153,P.153 Sembrong,Johor,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.154,P.154 Mersing,Johor,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.155,P.155 Tenggara,Johor,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.156,P.156 Kota Tinggi,Johor,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.157,P.157 Pengerang,Johor,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.158,P.158 Tebrau,Johor,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.159,P.159 Pasir Gudang,Johor,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.160,P.160 Johor Bahru,Johor,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.161,P.161 Pulai,Johor,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.162,P.162 Iskandar Puteri,Johor,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.163,P.163 Kulai,Johor,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.164,P.164 Pontian,Johor,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.165,P.165 Tanjung Piai,Johor,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.004,P.004 Langkawi,Kedah,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.005,P.005 Jerlun,Kedah,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.006,P.006 Kubang Pasu,Kedah,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.007,P.007 Padang Terap,Kedah,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.008,P.008 Pokok Sena,Kedah,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.009,P.009 Alor Setar,Kedah,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.010,P.010 Kuala Kedah,Kedah,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.011,P.011 Pendang,Kedah,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.012,P.012 Jerai,Kedah,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.013,P.013 Sik,Kedah,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.014,P.014 Merbok,Kedah,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.015,P.015 Sungai Petani,Kedah,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.016,P.016 Baling,Kedah,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.018,P.018 Kulim-Bandar Baharu,Kedah,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.019,P.019 Tumpat,Kelantan,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.020,P.020 Pengkalan Chepa,Kelantan,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.021,P.021 Kota Bharu,Kelantan,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.022,P.022 Pasir Mas,Kelantan,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.023,P.023 Rantau Panjang,Kelantan,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.024,P.024 Kubang Kerian,Kelantan,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.025,P.025 Bachok,Kelantan,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.026,P.026 Ketereh,Kelantan,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.027,P.027 Tanah Merah,Kelantan,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.028,P.028 Pasir Puteh,Kelantan,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.029,P.029 Machang,Kelantan,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.030,P.030 Jeli,Kelantan,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.031,P.031 Kuala Krai,Kelantan,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.032,P.032 Gua Musang,Kelantan,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.134,P.134 Masjid Tanah,Melaka,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.135,P.135 Alor Gajah,Melaka,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.136,P.136 Tangga Batu,Melaka,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.137,P.137 Hang Tuah Jaya,Melaka,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.138,P.138 Kota Melaka,Melaka,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.139,P.139 Jasin,Melaka,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.126,P.126 Jelebu,Negeri Sembilan,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.127,P.127 Jempol,Negeri Sembilan,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.128,P.128 Seremban,Negeri Sembilan,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.129,P.129 Kuala Pilah,Negeri Sembilan,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.130,P.130 Rasah,Negeri Sembilan,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.131,P.131 Rembau,Negeri Sembilan,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.132,P.132 Port Dickson,Negeri Sembilan,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.133,P.133 Tampin,Negeri Sembilan,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.078,P.078 Cameron Highlands,Pahang,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.079,P.079 Lipis,Pahang,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.080,P.080 Raub,Pahang,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.081,P.081 Jerantut,Pahang,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.082,P.082 Indera Mahkota,Pahang,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.083,P.083 Kuantan,Pahang,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.084,P.084 Paya Besar,Pahang,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.085,P.085 Pekan,Pahang,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.086,P.086 Maran,Pahang,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.087,P.087 Kuala Krau,Pahang,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.088,P.088 Temerloh,Pahang,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.089,P.089 Bentong,Pahang,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.090,P.090 Bera,Pahang,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.091,P.091 Rompin,Pahang,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.054,P.054 Gerik,Perak,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.055,P.055 Lenggong,Perak,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.056,P.056 Larut,Perak,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.057,P.057 Parit Buntar,Perak,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.058,P.058 Bagan Serai,Perak,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.059,P.059 Bukit Gantang,Perak,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.060,P.060 Taiping,Perak,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.061,P.061 Padang Rengas,Perak,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.062,P.062 Sungai Siput,Perak,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.063,P.063 Tambun,Perak,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.064,P.064 Ipoh Timor,Perak,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.065,P.065 Ipoh Barat,Perak,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.066,P.066 Batu Gajah,Perak,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.067,P.067 Kuala Kangsar,Perak,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.068,P.068 Beruas,Perak,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.069,P.069 Parit,Perak,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.070,P.070 Kampar,Perak,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.071,P.071 Gopeng,Perak,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.072,P.072 Tapah,Perak,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.073,P.073 Pasir Salak,Perak,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.074,P.074 Lumut,Perak,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.075,P.075 Bagan Datuk,Perak,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.076,P.076 Teluk Intan,Perak,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.077,P.077 Tanjong Malim,Perak,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.001,P.001 Padang Besar,Perlis,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.002,P.002 Kangar,Perlis,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.003,P.003 Arau,Perlis,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.041,P.041 Kepala Batas,Pulau Pinang,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.042,P.042 Tasek Gelugor,Pulau Pinang,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.043,P.043 Bagan,Pulau Pinang,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.044,P.044 Permatang Pauh,Pulau Pinang,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.045,P.045 Bukit Mertajam,Pulau Pinang,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.046,P.046 Batu Kawan,Pulau Pinang,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.047,P.047 Nibong Tebal,Pulau Pinang,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.048,P.048 Bukit Bendera,Pulau Pinang,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.049,P.049 Tanjong,Pulau Pinang,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.050,P.050 Jelutong,Pulau Pinang,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.051,P.051 Bukit Gelugor,Pulau Pinang,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.052,P.052 Bayan Baru,Pulau Pinang,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.053,P.053 Balik Pulau,Pulau Pinang,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.167,P.167 Kudat,Sabah,Sabah,GE12->GE13,12,13,same_delimitation,
+P.168,P.168 Kota Marudu,Sabah,Sabah,GE12->GE13,12,13,same_delimitation,
+P.169,P.169 Kota Belud,Sabah,Sabah,GE12->GE13,12,13,same_delimitation,
+P.170,P.170 Tuaran,Sabah,Sabah,GE12->GE13,12,13,same_delimitation,
+P.171,P.171 Sepanggar,Sabah,Sabah,GE12->GE13,12,13,same_delimitation,
+P.172,P.172 Kota Kinabalu,Sabah,Sabah,GE12->GE13,12,13,same_delimitation,
+P.173,P.173 Putatan,Sabah,Sabah,GE12->GE13,12,13,same_delimitation,
+P.174,P.174 Penampang,Sabah,Sabah,GE12->GE13,12,13,same_delimitation,
+P.175,P.175 Papar,Sabah,Sabah,GE12->GE13,12,13,same_delimitation,
+P.176,P.176 Kimanis,Sabah,Sabah,GE12->GE13,12,13,same_delimitation,
+P.177,P.177 Beaufort,Sabah,Sabah,GE12->GE13,12,13,same_delimitation,
+P.178,P.178 Sipitang,Sabah,Sabah,GE12->GE13,12,13,same_delimitation,
+P.179,P.179 Ranau,Sabah,Sabah,GE12->GE13,12,13,same_delimitation,
+P.180,P.180 Keningau,Sabah,Sabah,GE12->GE13,12,13,same_delimitation,
+P.181,P.181 Tenom,Sabah,Sabah,GE12->GE13,12,13,same_delimitation,
+P.182,P.182 Pensiangan,Sabah,Sabah,GE12->GE13,12,13,same_delimitation,
+P.183,P.183 Beluran,Sabah,Sabah,GE12->GE13,12,13,same_delimitation,
+P.184,P.184 Libaran,Sabah,Sabah,GE12->GE13,12,13,same_delimitation,
+P.185,P.185 Batu Sapi,Sabah,Sabah,GE12->GE13,12,13,same_delimitation,
+P.186,P.186 Sandakan,Sabah,Sabah,GE12->GE13,12,13,same_delimitation,
+P.187,P.187 Kinabatangan,Sabah,Sabah,GE12->GE13,12,13,same_delimitation,
+P.188,P.188 Lahad Datu,Sabah,Sabah,GE12->GE13,12,13,same_delimitation,
+P.189,P.189 Semporna,Sabah,Sabah,GE12->GE13,12,13,same_delimitation,
+P.190,P.190 Tawau,Sabah,Sabah,GE12->GE13,12,13,same_delimitation,
+P.191,P.191 Kalabakan,Sabah,Sabah,GE12->GE13,12,13,same_delimitation,
+P.192,P.192 Mas Gading,Sarawak,Sarawak,GE12->GE13,12,13,same_delimitation,
+P.193,P.193 Santubong,Sarawak,Sarawak,GE12->GE13,12,13,same_delimitation,
+P.194,P.194 Petra Jaya,Sarawak,Sarawak,GE12->GE13,12,13,same_delimitation,
+P.195,P.195 Bandar Kuching,Sarawak,Sarawak,GE12->GE13,12,13,same_delimitation,
+P.196,P.196 Stampin,Sarawak,Sarawak,GE12->GE13,12,13,same_delimitation,
+P.197,P.197 Kota Samarahan,Sarawak,Sarawak,GE12->GE13,12,13,same_delimitation,
+P.198,P.198 Puncak Borneo,Sarawak,Sarawak,GE12->GE13,12,13,same_delimitation,
+P.199,P.199 Serian,Sarawak,Sarawak,GE12->GE13,12,13,same_delimitation,
+P.200,P.200 Batang Sadong,Sarawak,Sarawak,GE12->GE13,12,13,same_delimitation,
+P.201,P.201 Batang Lupar,Sarawak,Sarawak,GE12->GE13,12,13,same_delimitation,
+P.202,P.202 Sri Aman,Sarawak,Sarawak,GE12->GE13,12,13,same_delimitation,
+P.203,P.203 Lubok Antu,Sarawak,Sarawak,GE12->GE13,12,13,same_delimitation,
+P.204,P.204 Betong,Sarawak,Sarawak,GE12->GE13,12,13,same_delimitation,
+P.205,P.205 Saratok,Sarawak,Sarawak,GE12->GE13,12,13,same_delimitation,
+P.206,P.206 Tanjong Manis,Sarawak,Sarawak,GE12->GE13,12,13,same_delimitation,
+P.207,P.207 Igan,Sarawak,Sarawak,GE12->GE13,12,13,same_delimitation,
+P.208,P.208 Sarikei,Sarawak,Sarawak,GE12->GE13,12,13,same_delimitation,
+P.209,P.209 Julau,Sarawak,Sarawak,GE12->GE13,12,13,same_delimitation,
+P.210,P.210 Kanowit,Sarawak,Sarawak,GE12->GE13,12,13,same_delimitation,
+P.211,P.211 Lanang,Sarawak,Sarawak,GE12->GE13,12,13,same_delimitation,
+P.212,P.212 Sibu,Sarawak,Sarawak,GE12->GE13,12,13,same_delimitation,
+P.213,P.213 Mukah,Sarawak,Sarawak,GE12->GE13,12,13,same_delimitation,
+P.214,P.214 Selangau,Sarawak,Sarawak,GE12->GE13,12,13,same_delimitation,
+P.215,P.215 Kapit,Sarawak,Sarawak,GE12->GE13,12,13,same_delimitation,
+P.216,P.216 Hulu Rajang,Sarawak,Sarawak,GE12->GE13,12,13,same_delimitation,
+P.217,P.217 Bintulu,Sarawak,Sarawak,GE12->GE13,12,13,same_delimitation,
+P.218,P.218 Sibuti,Sarawak,Sarawak,GE12->GE13,12,13,same_delimitation,
+P.219,P.219 Miri,Sarawak,Sarawak,GE12->GE13,12,13,same_delimitation,
+P.220,P.220 Baram,Sarawak,Sarawak,GE12->GE13,12,13,same_delimitation,
+P.221,P.221 Limbang,Sarawak,Sarawak,GE12->GE13,12,13,same_delimitation,
+P.222,P.222 Lawas,Sarawak,Sarawak,GE12->GE13,12,13,same_delimitation,
+P.092,P.092 Sabak Bernam,Selangor,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.093,P.093 Sungai Besar,Selangor,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.094,P.094 Hulu Selangor,Selangor,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.095,P.095 Tanjong Karang,Selangor,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.096,P.096 Kuala Selangor,Selangor,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.097,P.097 Selayang,Selangor,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.098,P.098 Gombak,Selangor,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.099,P.099 Ampang,Selangor,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.100,P.100 Pandan,Selangor,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.101,P.101 Hulu Langat,Selangor,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.102,P.102 Bangi,Selangor,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.103,P.103 Puchong,Selangor,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.104,P.104 Subang,Selangor,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.105,P.105 Petaling Jaya,Selangor,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.106,P.106 Damansara,Selangor,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.107,P.107 Sungai Buloh,Selangor,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.108,P.108 Shah Alam,Selangor,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.109,P.109 Kapar,Selangor,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.110,P.110 Klang,Selangor,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.111,P.111 Kota Raja,Selangor,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.112,P.112 Kuala Langat,Selangor,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.113,P.113 Sepang,Selangor,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.033,P.033 Besut,Terengganu,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.034,P.034 Setiu,Terengganu,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.035,P.035 Kuala Nerus,Terengganu,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.036,P.036 Kuala Terengganu,Terengganu,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.037,P.037 Marang,Terengganu,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.038,P.038 Hulu Terengganu,Terengganu,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.039,P.039 Dungun,Terengganu,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.040,P.040 Kemaman,Terengganu,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.114,P.114 Kepong,W.P. Kuala Lumpur,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.115,P.115 Batu,W.P. Kuala Lumpur,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.116,P.116 Wangsa Maju,W.P. Kuala Lumpur,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.117,P.117 Segambut,W.P. Kuala Lumpur,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.118,P.118 Setiawangsa,W.P. Kuala Lumpur,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.119,P.119 Titiwangsa,W.P. Kuala Lumpur,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.120,P.120 Bukit Bintang,W.P. Kuala Lumpur,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.121,P.121 Lembah Pantai,W.P. Kuala Lumpur,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.122,P.122 Seputeh,W.P. Kuala Lumpur,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.123,P.123 Cheras,W.P. Kuala Lumpur,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.124,P.124 Bandar Tun Razak,W.P. Kuala Lumpur,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.166,P.166 Labuan,W.P. Labuan,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.125,P.125 Putrajaya,W.P. Putrajaya,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.017,P.017 Padang Serai,Kedah,Peninsular,GE12->GE13,12,13,same_delimitation,
+P.140,P.140 Segamat,Johor,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,99.45011324425008
+P.141,P.141 Sekijang,Johor,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,98.20155183874466
+P.142,P.142 Labis,Johor,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,99.31843980506748
+P.143,P.143 Pagoh,Johor,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,94.54131438928424
+P.144,P.144 Ledang,Johor,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,96.8549006825828
+P.145,P.145 Bakri,Johor,Peninsular,GE13->GE14,13,14,redelineated_low_area_overlap,73.04930983207674
+P.146,P.146 Muar,Johor,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,94.33936804580055
+P.147,P.147 Parit Sulong,Johor,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,97.99421454291804
+P.148,P.148 Ayer Hitam,Johor,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,97.22258968604213
+P.149,P.149 Sri Gading,Johor,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,94.6604537746495
+P.150,P.150 Batu Pahat,Johor,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,96.98364316688779
+P.151,P.151 Simpang Renggam,Johor,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,98.70063404737179
+P.152,P.152 Kluang,Johor,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,93.1776549351593
+P.153,P.153 Sembrong,Johor,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,98.50961782657683
+P.154,P.154 Mersing,Johor,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,98.69659244227101
+P.155,P.155 Tenggara,Johor,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,98.79100698238027
+P.156,P.156 Kota Tinggi,Johor,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,97.36598153902828
+P.157,P.157 Pengerang,Johor,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,94.6522533620992
+P.158,P.158 Tebrau,Johor,Peninsular,GE13->GE14,13,14,redelineated_moderate_area_overlap,89.26601322714599
+P.159,P.159 Pasir Gudang,Johor,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,92.26418270194094
+P.160,P.160 Johor Bahru,Johor,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,93.27889122815114
+P.161,P.161 Pulai,Johor,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,92.02459977669945
+P.162,P.162 Iskandar Puteri,Johor,Peninsular,GE13->GE14,13,14,redelineated_low_area_overlap,72.31383887951134
+P.163,P.163 Kulai,Johor,Peninsular,GE13->GE14,13,14,redelineated_moderate_area_overlap,88.86846051205546
+P.164,P.164 Pontian,Johor,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,91.46925863407893
+P.165,P.165 Tanjung Piai,Johor,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,91.8995615075005
+P.004,P.004 Langkawi,Kedah,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,97.4718532542635
+P.005,P.005 Jerlun,Kedah,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,95.60225708119648
+P.006,P.006 Kubang Pasu,Kedah,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,96.68376624885768
+P.007,P.007 Padang Terap,Kedah,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,98.41242933990299
+P.008,P.008 Pokok Sena,Kedah,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,95.56450640294149
+P.009,P.009 Alor Setar,Kedah,Peninsular,GE13->GE14,13,14,redelineated_moderate_area_overlap,88.07461139898362
+P.010,P.010 Kuala Kedah,Kedah,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,92.97874555587036
+P.011,P.011 Pendang,Kedah,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,98.24243497126939
+P.012,P.012 Jerai,Kedah,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,97.80002718973351
+P.013,P.013 Sik,Kedah,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,99.16025795025104
+P.014,P.014 Merbok,Kedah,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,95.69251128189873
+P.015,P.015 Sungai Petani,Kedah,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,95.32278881065794
+P.016,P.016 Baling,Kedah,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,98.94543821138228
+P.018,P.018 Kulim-Bandar Baharu,Kedah,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,98.33340423449842
+P.019,P.019 Tumpat,Kelantan,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,96.89713077439215
+P.020,P.020 Pengkalan Chepa,Kelantan,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,91.95359059828554
+P.021,P.021 Kota Bharu,Kelantan,Peninsular,GE13->GE14,13,14,redelineated_moderate_area_overlap,87.58141351016073
+P.022,P.022 Pasir Mas,Kelantan,Peninsular,GE13->GE14,13,14,redelineated_low_area_overlap,45.08646750833682
+P.023,P.023 Rantau Panjang,Kelantan,Peninsular,GE13->GE14,13,14,redelineated_low_area_overlap,69.67563134122533
+P.024,P.024 Kubang Kerian,Kelantan,Peninsular,GE13->GE14,13,14,redelineated_moderate_area_overlap,82.01070824261446
+P.025,P.025 Bachok,Kelantan,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,95.59853931721398
+P.026,P.026 Ketereh,Kelantan,Peninsular,GE13->GE14,13,14,redelineated_moderate_area_overlap,83.24364784776567
+P.027,P.027 Tanah Merah,Kelantan,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,95.1069845156656
+P.028,P.028 Pasir Puteh,Kelantan,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,98.06497314649076
+P.029,P.029 Machang,Kelantan,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,97.64281027946785
+P.030,P.030 Jeli,Kelantan,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,97.6003400753731
+P.031,P.031 Kuala Krai,Kelantan,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,99.09939722528651
+P.032,P.032 Gua Musang,Kelantan,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,99.89089740133493
+P.134,P.134 Masjid Tanah,Melaka,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,99.36840837722171
+P.135,P.135 Alor Gajah,Melaka,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,99.13437268760443
+P.136,P.136 Tangga Batu,Melaka,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,94.434866126477
+P.137,P.137 Hang Tuah Jaya,Melaka,Peninsular,GE13->GE14,13,14,redelineated_moderate_area_overlap,87.39083752748586
+P.138,P.138 Kota Melaka,Melaka,Peninsular,GE13->GE14,13,14,redelineated_low_area_overlap,69.6591013060966
+P.139,P.139 Jasin,Melaka,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,98.9664260015357
+P.126,P.126 Jelebu,Negeri Sembilan,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,96.77175174828989
+P.127,P.127 Jempol,Negeri Sembilan,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,95.35767903256115
+P.128,P.128 Seremban,Negeri Sembilan,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,95.59634072141151
+P.129,P.129 Kuala Pilah,Negeri Sembilan,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,99.28802151382456
+P.130,P.130 Rasah,Negeri Sembilan,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,91.66981185726033
+P.131,P.131 Rembau,Negeri Sembilan,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,97.85065455933778
+P.132,P.132 Port Dickson,Negeri Sembilan,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,98.13324084948309
+P.133,P.133 Tampin,Negeri Sembilan,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,99.62162010862554
+P.078,P.078 Cameron Highlands,Pahang,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,99.34298694104594
+P.079,P.079 Lipis,Pahang,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,97.81530574303764
+P.080,P.080 Raub,Pahang,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,99.0335102431221
+P.081,P.081 Jerantut,Pahang,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,98.6660514140217
+P.082,P.082 Indera Mahkota,Pahang,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,95.83387363733112
+P.083,P.083 Kuantan,Pahang,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,93.84798357280434
+P.084,P.084 Paya Besar,Pahang,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,98.91893577256896
+P.085,P.085 Pekan,Pahang,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,95.98794010536594
+P.086,P.086 Maran,Pahang,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,98.21383672986639
+P.087,P.087 Kuala Krau,Pahang,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,94.98699077872166
+P.088,P.088 Temerloh,Pahang,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,95.83997071478971
+P.089,P.089 Bentong,Pahang,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,97.8915824793104
+P.090,P.090 Bera,Pahang,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,98.88622188594056
+P.091,P.091 Rompin,Pahang,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,96.82320920689288
+P.054,P.054 Gerik,Perak,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,98.79877688418932
+P.055,P.055 Lenggong,Perak,Peninsular,GE13->GE14,13,14,redelineated_moderate_area_overlap,83.90196164012032
+P.056,P.056 Larut,Perak,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,98.71567333998475
+P.057,P.057 Parit Buntar,Perak,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,91.93875319856498
+P.058,P.058 Bagan Serai,Perak,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,97.08653828875526
+P.059,P.059 Bukit Gantang,Perak,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,94.43718366787218
+P.060,P.060 Taiping,Perak,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,92.43829325794773
+P.061,P.061 Padang Rengas,Perak,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,97.8236314774567
+P.062,P.062 Sungai Siput,Perak,Peninsular,GE13->GE14,13,14,redelineated_moderate_area_overlap,84.6891107048382
+P.063,P.063 Tambun,Perak,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,98.1373075326237
+P.064,P.064 Ipoh Timor,Perak,Peninsular,GE13->GE14,13,14,redelineated_low_area_overlap,58.71159569158175
+P.065,P.065 Ipoh Barat,Perak,Peninsular,GE13->GE14,13,14,redelineated_low_area_overlap,73.71989031304925
+P.066,P.066 Batu Gajah,Perak,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,93.31721275713251
+P.067,P.067 Kuala Kangsar,Perak,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,97.62971897370214
+P.068,P.068 Beruas,Perak,Peninsular,GE13->GE14,13,14,redelineated_moderate_area_overlap,87.25384624252092
+P.069,P.069 Parit,Perak,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,97.61623992592597
+P.070,P.070 Kampar,Perak,Peninsular,GE13->GE14,13,14,redelineated_moderate_area_overlap,76.43317759081458
+P.071,P.071 Gopeng,Perak,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,96.21045722666972
+P.072,P.072 Tapah,Perak,Peninsular,GE13->GE14,13,14,redelineated_moderate_area_overlap,87.0343340639902
+P.073,P.073 Pasir Salak,Perak,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,95.5783871410071
+P.074,P.074 Lumut,Perak,Peninsular,GE13->GE14,13,14,redelineated_low_area_overlap,72.29637089215353
+P.075,P.075 Bagan Datuk,Perak,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,91.60636795433024
+P.076,P.076 Teluk Intan,Perak,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,97.40461414825975
+P.077,P.077 Tanjong Malim,Perak,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,99.20835430892387
+P.001,P.001 Padang Besar,Perlis,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,98.75439636816424
+P.002,P.002 Kangar,Perlis,Peninsular,GE13->GE14,13,14,redelineated_moderate_area_overlap,89.972251025906
+P.003,P.003 Arau,Perlis,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,95.6730599460662
+P.041,P.041 Kepala Batas,Pulau Pinang,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,99.143844413891
+P.042,P.042 Tasek Gelugor,Pulau Pinang,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,98.61430968861377
+P.043,P.043 Bagan,Pulau Pinang,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,97.5281220474268
+P.044,P.044 Permatang Pauh,Pulau Pinang,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,98.83684946891023
+P.045,P.045 Bukit Mertajam,Pulau Pinang,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,98.03392299697241
+P.046,P.046 Batu Kawan,Pulau Pinang,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,97.24124667023399
+P.047,P.047 Nibong Tebal,Pulau Pinang,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,98.88414239597552
+P.048,P.048 Bukit Bendera,Pulau Pinang,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,97.87494305780855
+P.049,P.049 Tanjong,Pulau Pinang,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,94.63955366562166
+P.050,P.050 Jelutong,Pulau Pinang,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,94.39785537978858
+P.051,P.051 Bukit Gelugor,Pulau Pinang,Peninsular,GE13->GE14,13,14,redelineated_moderate_area_overlap,83.2926057944322
+P.052,P.052 Bayan Baru,Pulau Pinang,Peninsular,GE13->GE14,13,14,redelineated_moderate_area_overlap,86.30607627690031
+P.053,P.053 Balik Pulau,Pulau Pinang,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,98.88584649423436
+P.167,P.167 Kudat,Sabah,Sabah,GE13->GE14,13,14,same_delimitation,
+P.168,P.168 Kota Marudu,Sabah,Sabah,GE13->GE14,13,14,same_delimitation,
+P.169,P.169 Kota Belud,Sabah,Sabah,GE13->GE14,13,14,same_delimitation,
+P.170,P.170 Tuaran,Sabah,Sabah,GE13->GE14,13,14,same_delimitation,
+P.171,P.171 Sepanggar,Sabah,Sabah,GE13->GE14,13,14,same_delimitation,
+P.172,P.172 Kota Kinabalu,Sabah,Sabah,GE13->GE14,13,14,same_delimitation,
+P.173,P.173 Putatan,Sabah,Sabah,GE13->GE14,13,14,same_delimitation,
+P.174,P.174 Penampang,Sabah,Sabah,GE13->GE14,13,14,same_delimitation,
+P.175,P.175 Papar,Sabah,Sabah,GE13->GE14,13,14,same_delimitation,
+P.176,P.176 Kimanis,Sabah,Sabah,GE13->GE14,13,14,same_delimitation,
+P.177,P.177 Beaufort,Sabah,Sabah,GE13->GE14,13,14,same_delimitation,
+P.178,P.178 Sipitang,Sabah,Sabah,GE13->GE14,13,14,same_delimitation,
+P.179,P.179 Ranau,Sabah,Sabah,GE13->GE14,13,14,same_delimitation,
+P.180,P.180 Keningau,Sabah,Sabah,GE13->GE14,13,14,same_delimitation,
+P.181,P.181 Tenom,Sabah,Sabah,GE13->GE14,13,14,same_delimitation,
+P.182,P.182 Pensiangan,Sabah,Sabah,GE13->GE14,13,14,same_delimitation,
+P.183,P.183 Beluran,Sabah,Sabah,GE13->GE14,13,14,same_delimitation,
+P.184,P.184 Libaran,Sabah,Sabah,GE13->GE14,13,14,same_delimitation,
+P.185,P.185 Batu Sapi,Sabah,Sabah,GE13->GE14,13,14,same_delimitation,
+P.186,P.186 Sandakan,Sabah,Sabah,GE13->GE14,13,14,same_delimitation,
+P.187,P.187 Kinabatangan,Sabah,Sabah,GE13->GE14,13,14,same_delimitation,
+P.188,P.188 Lahad Datu,Sabah,Sabah,GE13->GE14,13,14,same_delimitation,
+P.189,P.189 Semporna,Sabah,Sabah,GE13->GE14,13,14,same_delimitation,
+P.190,P.190 Tawau,Sabah,Sabah,GE13->GE14,13,14,same_delimitation,
+P.191,P.191 Kalabakan,Sabah,Sabah,GE13->GE14,13,14,same_delimitation,
+P.192,P.192 Mas Gading,Sarawak,Sarawak,GE13->GE14,13,14,redelineated_high_area_overlap,90.2311
+P.193,P.193 Santubong,Sarawak,Sarawak,GE13->GE14,13,14,redelineated_high_area_overlap,90.0658
+P.194,P.194 Petra Jaya,Sarawak,Sarawak,GE13->GE14,13,14,redelineated_low_area_overlap,66.9064
+P.195,P.195 Bandar Kuching,Sarawak,Sarawak,GE13->GE14,13,14,redelineated_low_area_overlap,49.6913
+P.196,P.196 Stampin,Sarawak,Sarawak,GE13->GE14,13,14,redelineated_moderate_area_overlap,82.299
+P.197,P.197 Kota Samarahan,Sarawak,Sarawak,GE13->GE14,13,14,redelineated_high_area_overlap,92.3986
+P.198,P.198 Puncak Borneo,Sarawak,Sarawak,GE13->GE14,13,14,redelineated_high_area_overlap,94.2765
+P.199,P.199 Serian,Sarawak,Sarawak,GE13->GE14,13,14,redelineated_high_area_overlap,94.153
+P.200,P.200 Batang Sadong,Sarawak,Sarawak,GE13->GE14,13,14,redelineated_high_area_overlap,90.7533
+P.201,P.201 Batang Lupar,Sarawak,Sarawak,GE13->GE14,13,14,redelineated_moderate_area_overlap,88.388
+P.202,P.202 Sri Aman,Sarawak,Sarawak,GE13->GE14,13,14,redelineated_high_area_overlap,91.8395
+P.203,P.203 Lubok Antu,Sarawak,Sarawak,GE13->GE14,13,14,redelineated_high_area_overlap,96.5653
+P.204,P.204 Betong,Sarawak,Sarawak,GE13->GE14,13,14,redelineated_high_area_overlap,95.7796
+P.205,P.205 Saratok,Sarawak,Sarawak,GE13->GE14,13,14,redelineated_high_area_overlap,95.6832
+P.206,P.206 Tanjong Manis,Sarawak,Sarawak,GE13->GE14,13,14,redelineated_high_area_overlap,95.3402
+P.207,P.207 Igan,Sarawak,Sarawak,GE13->GE14,13,14,redelineated_high_area_overlap,95.7927
+P.208,P.208 Sarikei,Sarawak,Sarawak,GE13->GE14,13,14,redelineated_high_area_overlap,91.6645
+P.209,P.209 Julau,Sarawak,Sarawak,GE13->GE14,13,14,redelineated_high_area_overlap,96.6104
+P.210,P.210 Kanowit,Sarawak,Sarawak,GE13->GE14,13,14,redelineated_high_area_overlap,95.4875
+P.211,P.211 Lanang,Sarawak,Sarawak,GE13->GE14,13,14,redelineated_high_area_overlap,93.0967
+P.212,P.212 Sibu,Sarawak,Sarawak,GE13->GE14,13,14,redelineated_moderate_area_overlap,87.9145
+P.213,P.213 Mukah,Sarawak,Sarawak,GE13->GE14,13,14,redelineated_high_area_overlap,93.4397
+P.214,P.214 Selangau,Sarawak,Sarawak,GE13->GE14,13,14,redelineated_high_area_overlap,92.5155
+P.215,P.215 Kapit,Sarawak,Sarawak,GE13->GE14,13,14,redelineated_moderate_area_overlap,78.8524
+P.216,P.216 Hulu Rajang,Sarawak,Sarawak,GE13->GE14,13,14,redelineated_high_area_overlap,90.2046
+P.217,P.217 Bintulu,Sarawak,Sarawak,GE13->GE14,13,14,redelineated_moderate_area_overlap,79.5171
+P.218,P.218 Sibuti,Sarawak,Sarawak,GE13->GE14,13,14,redelineated_moderate_area_overlap,88.4014
+P.219,P.219 Miri,Sarawak,Sarawak,GE13->GE14,13,14,redelineated_moderate_area_overlap,88.6395
+P.220,P.220 Baram,Sarawak,Sarawak,GE13->GE14,13,14,redelineated_moderate_area_overlap,84.2143
+P.221,P.221 Limbang,Sarawak,Sarawak,GE13->GE14,13,14,redelineated_high_area_overlap,93.8532
+P.222,P.222 Lawas,Sarawak,Sarawak,GE13->GE14,13,14,redelineated_low_area_overlap,54.427
+P.092,P.092 Sabak Bernam,Selangor,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,95.8997831176411
+P.093,P.093 Sungai Besar,Selangor,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,98.29070717963204
+P.094,P.094 Hulu Selangor,Selangor,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,99.41319254230675
+P.095,P.095 Tanjong Karang,Selangor,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,97.6812425686307
+P.096,P.096 Kuala Selangor,Selangor,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,92.0154732606843
+P.097,P.097 Selayang,Selangor,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,94.35780092830981
+P.098,P.098 Gombak,Selangor,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,96.90532984185741
+P.099,P.099 Ampang,Selangor,Peninsular,GE13->GE14,13,14,redelineated_moderate_area_overlap,84.08537460409104
+P.100,P.100 Pandan,Selangor,Peninsular,GE13->GE14,13,14,redelineated_moderate_area_overlap,85.04257930257144
+P.101,P.101 Hulu Langat,Selangor,Peninsular,GE13->GE14,13,14,redelineated_moderate_area_overlap,88.3896338142689
+P.102,P.102 Bangi,Selangor,Peninsular,GE13->GE14,13,14,redelineated_low_area_overlap,57.49631651275319
+P.103,P.103 Puchong,Selangor,Peninsular,GE13->GE14,13,14,redelineated_low_area_overlap,54.802038609865214
+P.104,P.104 Subang,Selangor,Peninsular,GE13->GE14,13,14,redelineated_low_area_overlap,32.9739778834076
+P.105,P.105 Petaling Jaya,Selangor,Peninsular,GE13->GE14,13,14,redelineated_low_area_overlap,37.16723400953506
+P.106,P.106 Damansara,Selangor,Peninsular,GE13->GE14,13,14,redelineated_low_area_overlap,20.994540063699343
+P.107,P.107 Sungai Buloh,Selangor,Peninsular,GE13->GE14,13,14,redelineated_low_area_overlap,67.880737097082
+P.108,P.108 Shah Alam,Selangor,Peninsular,GE13->GE14,13,14,redelineated_moderate_area_overlap,89.02543724028945
+P.109,P.109 Kapar,Selangor,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,91.4741011208488
+P.110,P.110 Klang,Selangor,Peninsular,GE13->GE14,13,14,redelineated_moderate_area_overlap,81.46330929028416
+P.111,P.111 Kota Raja,Selangor,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,90.79826564803032
+P.112,P.112 Kuala Langat,Selangor,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,97.72296996132003
+P.113,P.113 Sepang,Selangor,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,97.20975111146839
+P.033,P.033 Besut,Terengganu,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,98.0643579606501
+P.034,P.034 Setiu,Terengganu,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,98.15787085206144
+P.035,P.035 Kuala Nerus,Terengganu,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,94.18101390938341
+P.036,P.036 Kuala Terengganu,Terengganu,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,91.04379202447804
+P.037,P.037 Marang,Terengganu,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,97.33406533330957
+P.038,P.038 Hulu Terengganu,Terengganu,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,99.21239237602106
+P.039,P.039 Dungun,Terengganu,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,99.08872336305113
+P.040,P.040 Kemaman,Terengganu,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,98.97226832358253
+P.114,P.114 Kepong,W.P. Kuala Lumpur,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,95.5246052928316
+P.115,P.115 Batu,W.P. Kuala Lumpur,Peninsular,GE13->GE14,13,14,redelineated_moderate_area_overlap,85.11931796583622
+P.116,P.116 Wangsa Maju,W.P. Kuala Lumpur,Peninsular,GE13->GE14,13,14,redelineated_moderate_area_overlap,85.11084006785765
+P.117,P.117 Segambut,W.P. Kuala Lumpur,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,96.29661865544745
+P.118,P.118 Setiawangsa,W.P. Kuala Lumpur,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,95.62012022742068
+P.119,P.119 Titiwangsa,W.P. Kuala Lumpur,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,98.41083989133709
+P.120,P.120 Bukit Bintang,W.P. Kuala Lumpur,Peninsular,GE13->GE14,13,14,redelineated_low_area_overlap,74.36179856976771
+P.121,P.121 Lembah Pantai,W.P. Kuala Lumpur,Peninsular,GE13->GE14,13,14,redelineated_moderate_area_overlap,82.97881382703493
+P.122,P.122 Seputeh,W.P. Kuala Lumpur,Peninsular,GE13->GE14,13,14,redelineated_low_area_overlap,57.04086547300486
+P.123,P.123 Cheras,W.P. Kuala Lumpur,Peninsular,GE13->GE14,13,14,redelineated_moderate_area_overlap,87.41915312084055
+P.124,P.124 Bandar Tun Razak,W.P. Kuala Lumpur,Peninsular,GE13->GE14,13,14,redelineated_low_area_overlap,64.89389515342478
+P.166,P.166 Labuan,W.P. Labuan,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,96.99387432598206
+P.125,P.125 Putrajaya,W.P. Putrajaya,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,99.15899367521777
+P.017,P.017 Padang Serai,Kedah,Peninsular,GE13->GE14,13,14,redelineated_high_area_overlap,96.54597223199654
+P.140,P.140 Segamat,Johor,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.141,P.141 Sekijang,Johor,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.142,P.142 Labis,Johor,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.143,P.143 Pagoh,Johor,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.144,P.144 Ledang,Johor,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.145,P.145 Bakri,Johor,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.146,P.146 Muar,Johor,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.147,P.147 Parit Sulong,Johor,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.148,P.148 Ayer Hitam,Johor,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.149,P.149 Sri Gading,Johor,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.150,P.150 Batu Pahat,Johor,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.151,P.151 Simpang Renggam,Johor,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.152,P.152 Kluang,Johor,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.153,P.153 Sembrong,Johor,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.154,P.154 Mersing,Johor,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.155,P.155 Tenggara,Johor,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.156,P.156 Kota Tinggi,Johor,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.157,P.157 Pengerang,Johor,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.158,P.158 Tebrau,Johor,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.159,P.159 Pasir Gudang,Johor,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.160,P.160 Johor Bahru,Johor,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.161,P.161 Pulai,Johor,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.162,P.162 Iskandar Puteri,Johor,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.163,P.163 Kulai,Johor,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.164,P.164 Pontian,Johor,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.165,P.165 Tanjung Piai,Johor,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.004,P.004 Langkawi,Kedah,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.005,P.005 Jerlun,Kedah,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.006,P.006 Kubang Pasu,Kedah,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.007,P.007 Padang Terap,Kedah,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.008,P.008 Pokok Sena,Kedah,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.009,P.009 Alor Setar,Kedah,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.010,P.010 Kuala Kedah,Kedah,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.011,P.011 Pendang,Kedah,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.012,P.012 Jerai,Kedah,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.013,P.013 Sik,Kedah,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.014,P.014 Merbok,Kedah,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.015,P.015 Sungai Petani,Kedah,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.016,P.016 Baling,Kedah,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.018,P.018 Kulim-Bandar Baharu,Kedah,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.019,P.019 Tumpat,Kelantan,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.020,P.020 Pengkalan Chepa,Kelantan,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.021,P.021 Kota Bharu,Kelantan,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.022,P.022 Pasir Mas,Kelantan,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.023,P.023 Rantau Panjang,Kelantan,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.024,P.024 Kubang Kerian,Kelantan,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.025,P.025 Bachok,Kelantan,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.026,P.026 Ketereh,Kelantan,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.027,P.027 Tanah Merah,Kelantan,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.028,P.028 Pasir Puteh,Kelantan,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.029,P.029 Machang,Kelantan,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.030,P.030 Jeli,Kelantan,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.031,P.031 Kuala Krai,Kelantan,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.032,P.032 Gua Musang,Kelantan,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.134,P.134 Masjid Tanah,Melaka,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.135,P.135 Alor Gajah,Melaka,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.136,P.136 Tangga Batu,Melaka,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.137,P.137 Hang Tuah Jaya,Melaka,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.138,P.138 Kota Melaka,Melaka,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.139,P.139 Jasin,Melaka,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.126,P.126 Jelebu,Negeri Sembilan,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.127,P.127 Jempol,Negeri Sembilan,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.128,P.128 Seremban,Negeri Sembilan,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.129,P.129 Kuala Pilah,Negeri Sembilan,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.130,P.130 Rasah,Negeri Sembilan,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.131,P.131 Rembau,Negeri Sembilan,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.132,P.132 Port Dickson,Negeri Sembilan,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.133,P.133 Tampin,Negeri Sembilan,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.078,P.078 Cameron Highlands,Pahang,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.079,P.079 Lipis,Pahang,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.080,P.080 Raub,Pahang,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.081,P.081 Jerantut,Pahang,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.082,P.082 Indera Mahkota,Pahang,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.083,P.083 Kuantan,Pahang,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.084,P.084 Paya Besar,Pahang,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.085,P.085 Pekan,Pahang,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.086,P.086 Maran,Pahang,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.087,P.087 Kuala Krau,Pahang,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.088,P.088 Temerloh,Pahang,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.089,P.089 Bentong,Pahang,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.090,P.090 Bera,Pahang,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.091,P.091 Rompin,Pahang,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.054,P.054 Gerik,Perak,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.055,P.055 Lenggong,Perak,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.056,P.056 Larut,Perak,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.057,P.057 Parit Buntar,Perak,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.058,P.058 Bagan Serai,Perak,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.059,P.059 Bukit Gantang,Perak,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.060,P.060 Taiping,Perak,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.061,P.061 Padang Rengas,Perak,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.062,P.062 Sungai Siput,Perak,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.063,P.063 Tambun,Perak,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.064,P.064 Ipoh Timor,Perak,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.065,P.065 Ipoh Barat,Perak,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.066,P.066 Batu Gajah,Perak,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.067,P.067 Kuala Kangsar,Perak,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.068,P.068 Beruas,Perak,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.069,P.069 Parit,Perak,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.070,P.070 Kampar,Perak,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.071,P.071 Gopeng,Perak,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.072,P.072 Tapah,Perak,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.073,P.073 Pasir Salak,Perak,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.074,P.074 Lumut,Perak,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.075,P.075 Bagan Datuk,Perak,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.076,P.076 Teluk Intan,Perak,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.077,P.077 Tanjong Malim,Perak,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.001,P.001 Padang Besar,Perlis,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.002,P.002 Kangar,Perlis,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.003,P.003 Arau,Perlis,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.041,P.041 Kepala Batas,Pulau Pinang,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.042,P.042 Tasek Gelugor,Pulau Pinang,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.043,P.043 Bagan,Pulau Pinang,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.044,P.044 Permatang Pauh,Pulau Pinang,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.045,P.045 Bukit Mertajam,Pulau Pinang,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.046,P.046 Batu Kawan,Pulau Pinang,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.047,P.047 Nibong Tebal,Pulau Pinang,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.048,P.048 Bukit Bendera,Pulau Pinang,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.049,P.049 Tanjong,Pulau Pinang,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.050,P.050 Jelutong,Pulau Pinang,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.051,P.051 Bukit Gelugor,Pulau Pinang,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.052,P.052 Bayan Baru,Pulau Pinang,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.053,P.053 Balik Pulau,Pulau Pinang,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.167,P.167 Kudat,Sabah,Sabah,GE14->GE15,14,15,redelineated_high_area_overlap,92.2146
+P.168,P.168 Kota Marudu,Sabah,Sabah,GE14->GE15,14,15,redelineated_high_area_overlap,95.5103
+P.169,P.169 Kota Belud,Sabah,Sabah,GE14->GE15,14,15,redelineated_high_area_overlap,97.7861
+P.170,P.170 Tuaran,Sabah,Sabah,GE14->GE15,14,15,redelineated_high_area_overlap,92.8786
+P.171,P.171 Sepanggar,Sabah,Sabah,GE14->GE15,14,15,redelineated_moderate_area_overlap,78.8071
+P.172,P.172 Kota Kinabalu,Sabah,Sabah,GE14->GE15,14,15,redelineated_moderate_area_overlap,83.0368
+P.173,P.173 Putatan,Sabah,Sabah,GE14->GE15,14,15,redelineated_moderate_area_overlap,76.1116
+P.174,P.174 Penampang,Sabah,Sabah,GE14->GE15,14,15,redelineated_high_area_overlap,94.1489
+P.175,P.175 Papar,Sabah,Sabah,GE14->GE15,14,15,redelineated_high_area_overlap,93.6278
+P.176,P.176 Kimanis,Sabah,Sabah,GE14->GE15,14,15,redelineated_high_area_overlap,94.5419
+P.177,P.177 Beaufort,Sabah,Sabah,GE14->GE15,14,15,redelineated_moderate_area_overlap,89.4388
+P.178,P.178 Sipitang,Sabah,Sabah,GE14->GE15,14,15,redelineated_high_area_overlap,97.5813
+P.179,P.179 Ranau,Sabah,Sabah,GE14->GE15,14,15,redelineated_high_area_overlap,92.0213
+P.180,P.180 Keningau,Sabah,Sabah,GE14->GE15,14,15,redelineated_high_area_overlap,92.5293
+P.181,P.181 Tenom,Sabah,Sabah,GE14->GE15,14,15,redelineated_high_area_overlap,95.1076
+P.182,P.182 Pensiangan,Sabah,Sabah,GE14->GE15,14,15,redelineated_high_area_overlap,96.2243
+P.183,P.183 Beluran,Sabah,Sabah,GE14->GE15,14,15,redelineated_high_area_overlap,92.8501
+P.184,P.184 Libaran,Sabah,Sabah,GE14->GE15,14,15,redelineated_moderate_area_overlap,88.2549
+P.185,P.185 Batu Sapi,Sabah,Sabah,GE14->GE15,14,15,redelineated_moderate_area_overlap,79.2938
+P.186,P.186 Sandakan,Sabah,Sabah,GE14->GE15,14,15,redelineated_low_area_overlap,53.0319
+P.187,P.187 Kinabatangan,Sabah,Sabah,GE14->GE15,14,15,redelineated_high_area_overlap,96.3333
+P.188,P.188 Lahad Datu,Sabah,Sabah,GE14->GE15,14,15,redelineated_high_area_overlap,93.64
+P.189,P.189 Semporna,Sabah,Sabah,GE14->GE15,14,15,redelineated_high_area_overlap,92.2057
+P.190,P.190 Tawau,Sabah,Sabah,GE14->GE15,14,15,redelineated_high_area_overlap,90.8864
+P.191,P.191 Kalabakan,Sabah,Sabah,GE14->GE15,14,15,redelineated_high_area_overlap,94.7151
+P.192,P.192 Mas Gading,Sarawak,Sarawak,GE14->GE15,14,15,same_delimitation,
+P.193,P.193 Santubong,Sarawak,Sarawak,GE14->GE15,14,15,same_delimitation,
+P.194,P.194 Petra Jaya,Sarawak,Sarawak,GE14->GE15,14,15,same_delimitation,
+P.195,P.195 Bandar Kuching,Sarawak,Sarawak,GE14->GE15,14,15,same_delimitation,
+P.196,P.196 Stampin,Sarawak,Sarawak,GE14->GE15,14,15,same_delimitation,
+P.197,P.197 Kota Samarahan,Sarawak,Sarawak,GE14->GE15,14,15,same_delimitation,
+P.198,P.198 Puncak Borneo,Sarawak,Sarawak,GE14->GE15,14,15,same_delimitation,
+P.199,P.199 Serian,Sarawak,Sarawak,GE14->GE15,14,15,same_delimitation,
+P.200,P.200 Batang Sadong,Sarawak,Sarawak,GE14->GE15,14,15,same_delimitation,
+P.201,P.201 Batang Lupar,Sarawak,Sarawak,GE14->GE15,14,15,same_delimitation,
+P.202,P.202 Sri Aman,Sarawak,Sarawak,GE14->GE15,14,15,same_delimitation,
+P.203,P.203 Lubok Antu,Sarawak,Sarawak,GE14->GE15,14,15,same_delimitation,
+P.204,P.204 Betong,Sarawak,Sarawak,GE14->GE15,14,15,same_delimitation,
+P.205,P.205 Saratok,Sarawak,Sarawak,GE14->GE15,14,15,same_delimitation,
+P.206,P.206 Tanjong Manis,Sarawak,Sarawak,GE14->GE15,14,15,same_delimitation,
+P.207,P.207 Igan,Sarawak,Sarawak,GE14->GE15,14,15,same_delimitation,
+P.208,P.208 Sarikei,Sarawak,Sarawak,GE14->GE15,14,15,same_delimitation,
+P.209,P.209 Julau,Sarawak,Sarawak,GE14->GE15,14,15,same_delimitation,
+P.210,P.210 Kanowit,Sarawak,Sarawak,GE14->GE15,14,15,same_delimitation,
+P.211,P.211 Lanang,Sarawak,Sarawak,GE14->GE15,14,15,same_delimitation,
+P.212,P.212 Sibu,Sarawak,Sarawak,GE14->GE15,14,15,same_delimitation,
+P.213,P.213 Mukah,Sarawak,Sarawak,GE14->GE15,14,15,same_delimitation,
+P.214,P.214 Selangau,Sarawak,Sarawak,GE14->GE15,14,15,same_delimitation,
+P.215,P.215 Kapit,Sarawak,Sarawak,GE14->GE15,14,15,same_delimitation,
+P.216,P.216 Hulu Rajang,Sarawak,Sarawak,GE14->GE15,14,15,same_delimitation,
+P.217,P.217 Bintulu,Sarawak,Sarawak,GE14->GE15,14,15,same_delimitation,
+P.218,P.218 Sibuti,Sarawak,Sarawak,GE14->GE15,14,15,same_delimitation,
+P.219,P.219 Miri,Sarawak,Sarawak,GE14->GE15,14,15,same_delimitation,
+P.220,P.220 Baram,Sarawak,Sarawak,GE14->GE15,14,15,same_delimitation,
+P.221,P.221 Limbang,Sarawak,Sarawak,GE14->GE15,14,15,same_delimitation,
+P.222,P.222 Lawas,Sarawak,Sarawak,GE14->GE15,14,15,same_delimitation,
+P.092,P.092 Sabak Bernam,Selangor,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.093,P.093 Sungai Besar,Selangor,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.094,P.094 Hulu Selangor,Selangor,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.095,P.095 Tanjong Karang,Selangor,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.096,P.096 Kuala Selangor,Selangor,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.097,P.097 Selayang,Selangor,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.098,P.098 Gombak,Selangor,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.099,P.099 Ampang,Selangor,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.100,P.100 Pandan,Selangor,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.101,P.101 Hulu Langat,Selangor,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.102,P.102 Bangi,Selangor,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.103,P.103 Puchong,Selangor,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.104,P.104 Subang,Selangor,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.105,P.105 Petaling Jaya,Selangor,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.106,P.106 Damansara,Selangor,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.107,P.107 Sungai Buloh,Selangor,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.108,P.108 Shah Alam,Selangor,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.109,P.109 Kapar,Selangor,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.110,P.110 Klang,Selangor,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.111,P.111 Kota Raja,Selangor,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.112,P.112 Kuala Langat,Selangor,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.113,P.113 Sepang,Selangor,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.033,P.033 Besut,Terengganu,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.034,P.034 Setiu,Terengganu,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.035,P.035 Kuala Nerus,Terengganu,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.036,P.036 Kuala Terengganu,Terengganu,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.037,P.037 Marang,Terengganu,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.038,P.038 Hulu Terengganu,Terengganu,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.039,P.039 Dungun,Terengganu,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.040,P.040 Kemaman,Terengganu,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.114,P.114 Kepong,W.P. Kuala Lumpur,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.115,P.115 Batu,W.P. Kuala Lumpur,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.116,P.116 Wangsa Maju,W.P. Kuala Lumpur,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.117,P.117 Segambut,W.P. Kuala Lumpur,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.118,P.118 Setiawangsa,W.P. Kuala Lumpur,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.119,P.119 Titiwangsa,W.P. Kuala Lumpur,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.120,P.120 Bukit Bintang,W.P. Kuala Lumpur,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.121,P.121 Lembah Pantai,W.P. Kuala Lumpur,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.122,P.122 Seputeh,W.P. Kuala Lumpur,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.123,P.123 Cheras,W.P. Kuala Lumpur,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.124,P.124 Bandar Tun Razak,W.P. Kuala Lumpur,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.166,P.166 Labuan,W.P. Labuan,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.125,P.125 Putrajaya,W.P. Putrajaya,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.017,P.017 Padang Serai,Kedah,Peninsular,GE14->GE15,14,15,same_delimitation,
+P.140,P.140 Segamat,Johor,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.141,P.141 Sekijang,Johor,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.142,P.142 Labis,Johor,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.143,P.143 Pagoh,Johor,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.144,P.144 Ledang,Johor,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.145,P.145 Bakri,Johor,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.146,P.146 Muar,Johor,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.147,P.147 Parit Sulong,Johor,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.148,P.148 Ayer Hitam,Johor,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.149,P.149 Sri Gading,Johor,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.150,P.150 Batu Pahat,Johor,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.151,P.151 Simpang Renggam,Johor,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.152,P.152 Kluang,Johor,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.153,P.153 Sembrong,Johor,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.154,P.154 Mersing,Johor,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.155,P.155 Tenggara,Johor,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.156,P.156 Kota Tinggi,Johor,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.157,P.157 Pengerang,Johor,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.158,P.158 Tebrau,Johor,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.159,P.159 Pasir Gudang,Johor,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.160,P.160 Johor Bahru,Johor,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.161,P.161 Pulai,Johor,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.162,P.162 Iskandar Puteri,Johor,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.163,P.163 Kulai,Johor,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.164,P.164 Pontian,Johor,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.165,P.165 Tanjung Piai,Johor,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.004,P.004 Langkawi,Kedah,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.005,P.005 Jerlun,Kedah,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.006,P.006 Kubang Pasu,Kedah,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.007,P.007 Padang Terap,Kedah,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.008,P.008 Pokok Sena,Kedah,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.009,P.009 Alor Setar,Kedah,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.010,P.010 Kuala Kedah,Kedah,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.011,P.011 Pendang,Kedah,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.012,P.012 Jerai,Kedah,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.013,P.013 Sik,Kedah,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.014,P.014 Merbok,Kedah,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.015,P.015 Sungai Petani,Kedah,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.016,P.016 Baling,Kedah,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.018,P.018 Kulim-Bandar Baharu,Kedah,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.019,P.019 Tumpat,Kelantan,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.020,P.020 Pengkalan Chepa,Kelantan,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.021,P.021 Kota Bharu,Kelantan,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.022,P.022 Pasir Mas,Kelantan,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.023,P.023 Rantau Panjang,Kelantan,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.024,P.024 Kubang Kerian,Kelantan,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.025,P.025 Bachok,Kelantan,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.026,P.026 Ketereh,Kelantan,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.027,P.027 Tanah Merah,Kelantan,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.028,P.028 Pasir Puteh,Kelantan,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.029,P.029 Machang,Kelantan,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.030,P.030 Jeli,Kelantan,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.031,P.031 Kuala Krai,Kelantan,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.032,P.032 Gua Musang,Kelantan,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.134,P.134 Masjid Tanah,Melaka,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.135,P.135 Alor Gajah,Melaka,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.136,P.136 Tangga Batu,Melaka,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.137,P.137 Hang Tuah Jaya,Melaka,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.138,P.138 Kota Melaka,Melaka,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.139,P.139 Jasin,Melaka,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.126,P.126 Jelebu,Negeri Sembilan,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.127,P.127 Jempol,Negeri Sembilan,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.128,P.128 Seremban,Negeri Sembilan,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.129,P.129 Kuala Pilah,Negeri Sembilan,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.130,P.130 Rasah,Negeri Sembilan,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.131,P.131 Rembau,Negeri Sembilan,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.132,P.132 Port Dickson,Negeri Sembilan,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.133,P.133 Tampin,Negeri Sembilan,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.078,P.078 Cameron Highlands,Pahang,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.079,P.079 Lipis,Pahang,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.080,P.080 Raub,Pahang,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.081,P.081 Jerantut,Pahang,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.082,P.082 Indera Mahkota,Pahang,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.083,P.083 Kuantan,Pahang,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.084,P.084 Paya Besar,Pahang,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.085,P.085 Pekan,Pahang,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.086,P.086 Maran,Pahang,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.087,P.087 Kuala Krau,Pahang,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.088,P.088 Temerloh,Pahang,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.089,P.089 Bentong,Pahang,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.090,P.090 Bera,Pahang,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.091,P.091 Rompin,Pahang,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.054,P.054 Gerik,Perak,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.055,P.055 Lenggong,Perak,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.056,P.056 Larut,Perak,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.057,P.057 Parit Buntar,Perak,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.058,P.058 Bagan Serai,Perak,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.059,P.059 Bukit Gantang,Perak,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.060,P.060 Taiping,Perak,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.061,P.061 Padang Rengas,Perak,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.062,P.062 Sungai Siput,Perak,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.063,P.063 Tambun,Perak,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.064,P.064 Ipoh Timor,Perak,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.065,P.065 Ipoh Barat,Perak,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.066,P.066 Batu Gajah,Perak,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.067,P.067 Kuala Kangsar,Perak,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.068,P.068 Beruas,Perak,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.069,P.069 Parit,Perak,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.070,P.070 Kampar,Perak,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.071,P.071 Gopeng,Perak,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.072,P.072 Tapah,Perak,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.073,P.073 Pasir Salak,Perak,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.074,P.074 Lumut,Perak,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.075,P.075 Bagan Datuk,Perak,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.076,P.076 Teluk Intan,Perak,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.077,P.077 Tanjong Malim,Perak,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.001,P.001 Padang Besar,Perlis,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.002,P.002 Kangar,Perlis,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.003,P.003 Arau,Perlis,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.041,P.041 Kepala Batas,Pulau Pinang,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.042,P.042 Tasek Gelugor,Pulau Pinang,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.043,P.043 Bagan,Pulau Pinang,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.044,P.044 Permatang Pauh,Pulau Pinang,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.045,P.045 Bukit Mertajam,Pulau Pinang,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.046,P.046 Batu Kawan,Pulau Pinang,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.047,P.047 Nibong Tebal,Pulau Pinang,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.048,P.048 Bukit Bendera,Pulau Pinang,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.049,P.049 Tanjong,Pulau Pinang,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.050,P.050 Jelutong,Pulau Pinang,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.051,P.051 Bukit Gelugor,Pulau Pinang,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.052,P.052 Bayan Baru,Pulau Pinang,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.053,P.053 Balik Pulau,Pulau Pinang,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.167,P.167 Kudat,Sabah,Sabah,GE15->GE16,15,16,assumed_same_delimitation,
+P.168,P.168 Kota Marudu,Sabah,Sabah,GE15->GE16,15,16,assumed_same_delimitation,
+P.169,P.169 Kota Belud,Sabah,Sabah,GE15->GE16,15,16,assumed_same_delimitation,
+P.170,P.170 Tuaran,Sabah,Sabah,GE15->GE16,15,16,assumed_same_delimitation,
+P.171,P.171 Sepanggar,Sabah,Sabah,GE15->GE16,15,16,assumed_same_delimitation,
+P.172,P.172 Kota Kinabalu,Sabah,Sabah,GE15->GE16,15,16,assumed_same_delimitation,
+P.173,P.173 Putatan,Sabah,Sabah,GE15->GE16,15,16,assumed_same_delimitation,
+P.174,P.174 Penampang,Sabah,Sabah,GE15->GE16,15,16,assumed_same_delimitation,
+P.175,P.175 Papar,Sabah,Sabah,GE15->GE16,15,16,assumed_same_delimitation,
+P.176,P.176 Kimanis,Sabah,Sabah,GE15->GE16,15,16,assumed_same_delimitation,
+P.177,P.177 Beaufort,Sabah,Sabah,GE15->GE16,15,16,assumed_same_delimitation,
+P.178,P.178 Sipitang,Sabah,Sabah,GE15->GE16,15,16,assumed_same_delimitation,
+P.179,P.179 Ranau,Sabah,Sabah,GE15->GE16,15,16,assumed_same_delimitation,
+P.180,P.180 Keningau,Sabah,Sabah,GE15->GE16,15,16,assumed_same_delimitation,
+P.181,P.181 Tenom,Sabah,Sabah,GE15->GE16,15,16,assumed_same_delimitation,
+P.182,P.182 Pensiangan,Sabah,Sabah,GE15->GE16,15,16,assumed_same_delimitation,
+P.183,P.183 Beluran,Sabah,Sabah,GE15->GE16,15,16,assumed_same_delimitation,
+P.184,P.184 Libaran,Sabah,Sabah,GE15->GE16,15,16,assumed_same_delimitation,
+P.185,P.185 Batu Sapi,Sabah,Sabah,GE15->GE16,15,16,assumed_same_delimitation,
+P.186,P.186 Sandakan,Sabah,Sabah,GE15->GE16,15,16,assumed_same_delimitation,
+P.187,P.187 Kinabatangan,Sabah,Sabah,GE15->GE16,15,16,assumed_same_delimitation,
+P.188,P.188 Lahad Datu,Sabah,Sabah,GE15->GE16,15,16,assumed_same_delimitation,
+P.189,P.189 Semporna,Sabah,Sabah,GE15->GE16,15,16,assumed_same_delimitation,
+P.190,P.190 Tawau,Sabah,Sabah,GE15->GE16,15,16,assumed_same_delimitation,
+P.191,P.191 Kalabakan,Sabah,Sabah,GE15->GE16,15,16,assumed_same_delimitation,
+P.192,P.192 Mas Gading,Sarawak,Sarawak,GE15->GE16,15,16,assumed_same_delimitation,
+P.193,P.193 Santubong,Sarawak,Sarawak,GE15->GE16,15,16,assumed_same_delimitation,
+P.194,P.194 Petra Jaya,Sarawak,Sarawak,GE15->GE16,15,16,assumed_same_delimitation,
+P.195,P.195 Bandar Kuching,Sarawak,Sarawak,GE15->GE16,15,16,assumed_same_delimitation,
+P.196,P.196 Stampin,Sarawak,Sarawak,GE15->GE16,15,16,assumed_same_delimitation,
+P.197,P.197 Kota Samarahan,Sarawak,Sarawak,GE15->GE16,15,16,assumed_same_delimitation,
+P.198,P.198 Puncak Borneo,Sarawak,Sarawak,GE15->GE16,15,16,assumed_same_delimitation,
+P.199,P.199 Serian,Sarawak,Sarawak,GE15->GE16,15,16,assumed_same_delimitation,
+P.200,P.200 Batang Sadong,Sarawak,Sarawak,GE15->GE16,15,16,assumed_same_delimitation,
+P.201,P.201 Batang Lupar,Sarawak,Sarawak,GE15->GE16,15,16,assumed_same_delimitation,
+P.202,P.202 Sri Aman,Sarawak,Sarawak,GE15->GE16,15,16,assumed_same_delimitation,
+P.203,P.203 Lubok Antu,Sarawak,Sarawak,GE15->GE16,15,16,assumed_same_delimitation,
+P.204,P.204 Betong,Sarawak,Sarawak,GE15->GE16,15,16,assumed_same_delimitation,
+P.205,P.205 Saratok,Sarawak,Sarawak,GE15->GE16,15,16,assumed_same_delimitation,
+P.206,P.206 Tanjong Manis,Sarawak,Sarawak,GE15->GE16,15,16,assumed_same_delimitation,
+P.207,P.207 Igan,Sarawak,Sarawak,GE15->GE16,15,16,assumed_same_delimitation,
+P.208,P.208 Sarikei,Sarawak,Sarawak,GE15->GE16,15,16,assumed_same_delimitation,
+P.209,P.209 Julau,Sarawak,Sarawak,GE15->GE16,15,16,assumed_same_delimitation,
+P.210,P.210 Kanowit,Sarawak,Sarawak,GE15->GE16,15,16,assumed_same_delimitation,
+P.211,P.211 Lanang,Sarawak,Sarawak,GE15->GE16,15,16,assumed_same_delimitation,
+P.212,P.212 Sibu,Sarawak,Sarawak,GE15->GE16,15,16,assumed_same_delimitation,
+P.213,P.213 Mukah,Sarawak,Sarawak,GE15->GE16,15,16,assumed_same_delimitation,
+P.214,P.214 Selangau,Sarawak,Sarawak,GE15->GE16,15,16,assumed_same_delimitation,
+P.215,P.215 Kapit,Sarawak,Sarawak,GE15->GE16,15,16,assumed_same_delimitation,
+P.216,P.216 Hulu Rajang,Sarawak,Sarawak,GE15->GE16,15,16,assumed_same_delimitation,
+P.217,P.217 Bintulu,Sarawak,Sarawak,GE15->GE16,15,16,assumed_same_delimitation,
+P.218,P.218 Sibuti,Sarawak,Sarawak,GE15->GE16,15,16,assumed_same_delimitation,
+P.219,P.219 Miri,Sarawak,Sarawak,GE15->GE16,15,16,assumed_same_delimitation,
+P.220,P.220 Baram,Sarawak,Sarawak,GE15->GE16,15,16,assumed_same_delimitation,
+P.221,P.221 Limbang,Sarawak,Sarawak,GE15->GE16,15,16,assumed_same_delimitation,
+P.222,P.222 Lawas,Sarawak,Sarawak,GE15->GE16,15,16,assumed_same_delimitation,
+P.092,P.092 Sabak Bernam,Selangor,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.093,P.093 Sungai Besar,Selangor,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.094,P.094 Hulu Selangor,Selangor,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.095,P.095 Tanjong Karang,Selangor,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.096,P.096 Kuala Selangor,Selangor,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.097,P.097 Selayang,Selangor,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.098,P.098 Gombak,Selangor,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.099,P.099 Ampang,Selangor,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.100,P.100 Pandan,Selangor,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.101,P.101 Hulu Langat,Selangor,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.102,P.102 Bangi,Selangor,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.103,P.103 Puchong,Selangor,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.104,P.104 Subang,Selangor,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.105,P.105 Petaling Jaya,Selangor,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.106,P.106 Damansara,Selangor,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.107,P.107 Sungai Buloh,Selangor,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.108,P.108 Shah Alam,Selangor,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.109,P.109 Kapar,Selangor,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.110,P.110 Klang,Selangor,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.111,P.111 Kota Raja,Selangor,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.112,P.112 Kuala Langat,Selangor,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.113,P.113 Sepang,Selangor,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.033,P.033 Besut,Terengganu,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.034,P.034 Setiu,Terengganu,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.035,P.035 Kuala Nerus,Terengganu,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.036,P.036 Kuala Terengganu,Terengganu,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.037,P.037 Marang,Terengganu,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.038,P.038 Hulu Terengganu,Terengganu,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.039,P.039 Dungun,Terengganu,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.040,P.040 Kemaman,Terengganu,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.114,P.114 Kepong,W.P. Kuala Lumpur,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.115,P.115 Batu,W.P. Kuala Lumpur,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.116,P.116 Wangsa Maju,W.P. Kuala Lumpur,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.117,P.117 Segambut,W.P. Kuala Lumpur,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.118,P.118 Setiawangsa,W.P. Kuala Lumpur,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.119,P.119 Titiwangsa,W.P. Kuala Lumpur,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.120,P.120 Bukit Bintang,W.P. Kuala Lumpur,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.121,P.121 Lembah Pantai,W.P. Kuala Lumpur,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.122,P.122 Seputeh,W.P. Kuala Lumpur,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.123,P.123 Cheras,W.P. Kuala Lumpur,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.124,P.124 Bandar Tun Razak,W.P. Kuala Lumpur,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.166,P.166 Labuan,W.P. Labuan,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.125,P.125 Putrajaya,W.P. Putrajaya,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,
+P.017,P.017 Padang Serai,Kedah,Peninsular,GE15->GE16,15,16,assumed_same_delimitation,

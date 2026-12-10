@@ -1,0 +1,297 @@
+<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width'><title>Living conditions and the vote at GE15</title><style>body{font:16px/1.55 system-ui,sans-serif;max-width:860px;margin:32px auto;padding:0 20px;color:#1c1c1c;background:#fff}
+h1{font-size:28px;margin-bottom:4px}h2{font-size:20px;margin-top:32px}table{border-collapse:collapse;font-size:14px;margin:12px 0}
+td,th{border-bottom:1px solid #ddd;padding:5px 10px;text-align:right}td:first-child,th:first-child,.t td,.t th{text-align:left}
+.n{color:#555;font-size:14px}.k{border-left:3px solid #257de0;padding:4px 14px;background:#f5f8fc}.w{overflow-x:auto}
+@media print{body{margin:0}}</style></head><body><h1>Living conditions and the vote at GE15</h1><p class='k'><b>Local conditions go along with GE15 results, but add almost nothing to a forecast.</b> Once the GE14 result
+is known, adding income, poverty, inequality, jobs and density cuts the error by at most 0.2 pp, and for some results makes it
+worse. The GE16 forecast therefore does not use them.</p>
+<p><b>Read this first.</b> These figures compare places, not people. Richer seats voting one way does not mean richer people did. Nothing
+here shows cause: ethnicity, age and education are not published for seats, and all three are likely to matter.</p>
+<h2>Strongest links with vote share</h2><p class='n'>Rank correlation, −1 to 1. The interval comes from resampling whole states. Links
+whose interval includes zero are left out.</p><div class='w'><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Result</th>
+      <th>Condition</th>
+      <th>Seats</th>
+      <th>Correlation</th>
+      <th>Low</th>
+      <th>High</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>BN vote share</td>
+      <td>Population density</td>
+      <td>179</td>
+      <td>-0.71</td>
+      <td>-0.79</td>
+      <td>-0.60</td>
+    </tr>
+    <tr>
+      <td>PN vote share</td>
+      <td>Non-citizen share</td>
+      <td>171</td>
+      <td>-0.66</td>
+      <td>-0.75</td>
+      <td>-0.49</td>
+    </tr>
+    <tr>
+      <td>PH vote share</td>
+      <td>Mean household income</td>
+      <td>220</td>
+      <td>0.60</td>
+      <td>0.41</td>
+      <td>0.76</td>
+    </tr>
+    <tr>
+      <td>PH vote share</td>
+      <td>Absolute poverty</td>
+      <td>220</td>
+      <td>-0.59</td>
+      <td>-0.76</td>
+      <td>-0.41</td>
+    </tr>
+    <tr>
+      <td>PH vote share</td>
+      <td>Median household income</td>
+      <td>220</td>
+      <td>0.59</td>
+      <td>0.36</td>
+      <td>0.76</td>
+    </tr>
+    <tr>
+      <td>PH vote share</td>
+      <td>Population density</td>
+      <td>220</td>
+      <td>0.59</td>
+      <td>0.42</td>
+      <td>0.73</td>
+    </tr>
+    <tr>
+      <td>PH vote share</td>
+      <td>Mean household spending</td>
+      <td>220</td>
+      <td>0.56</td>
+      <td>0.33</td>
+      <td>0.73</td>
+    </tr>
+    <tr>
+      <td>PN vote share</td>
+      <td>Absolute poverty</td>
+      <td>171</td>
+      <td>0.55</td>
+      <td>0.32</td>
+      <td>0.74</td>
+    </tr>
+    <tr>
+      <td>BN vote share</td>
+      <td>Population</td>
+      <td>179</td>
+      <td>-0.50</td>
+      <td>-0.66</td>
+      <td>-0.29</td>
+    </tr>
+    <tr>
+      <td>PN vote share</td>
+      <td>Mean household income</td>
+      <td>171</td>
+      <td>-0.49</td>
+      <td>-0.67</td>
+      <td>-0.24</td>
+    </tr>
+    <tr>
+      <td>PN vote share</td>
+      <td>Median household income</td>
+      <td>171</td>
+      <td>-0.47</td>
+      <td>-0.68</td>
+      <td>-0.19</td>
+    </tr>
+    <tr>
+      <td>PN vote share</td>
+      <td>Mean household spending</td>
+      <td>171</td>
+      <td>-0.46</td>
+      <td>-0.67</td>
+      <td>-0.19</td>
+    </tr>
+  </tbody>
+</table></div>
+<h2>Links that survive every check</h2><p>Comparing seats within the same state, with the other conditions held equal, these point the same
+way in all five versions of the analysis and are clear in at least four:</p><ul><li>Population density (log) and PH vote share: +10.7 pp for a typical (one standard deviation) difference</li><li>Non-citizen share and PN vote share: -5.6 pp for a typical (one standard deviation) difference</li><li>Population density (log) and BN vote share: -7.6 pp for a typical (one standard deviation) difference</li><li>Poverty (log) and Turnout (full roll): +2.9 pp for a typical (one standard deviation) difference</li><li>Inequality (Gini) and Turnout (full roll): -0.9 pp for a typical (one standard deviation) difference</li><li>Non-citizen share and Turnout (full roll): -1.3 pp for a typical (one standard deviation) difference</li></ul>
+<h2>Does it help predict?</h2><p>Average error (pp) when predicting GE15 in a state the model has not seen.</p>
+<div class='w'><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>inputs</th>
+      <th>Result</th>
+      <th>GE14 result only</th>
+      <th>Conditions only</th>
+      <th>GE14 result + conditions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th></th>
+      <td>BN vote share</td>
+      <td>5.66</td>
+      <td>7.67</td>
+      <td>5.53</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>PH vote share</td>
+      <td>9.31</td>
+      <td>15.31</td>
+      <td>9.76</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>PN vote share</td>
+      <td>10.82</td>
+      <td>13.01</td>
+      <td>10.61</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>Turnout (full roll)</td>
+      <td>2.81</td>
+      <td>5.81</td>
+      <td>2.74</td>
+    </tr>
+  </tbody>
+</table></div>
+<h2>Model checks</h2><p class='n'>A worst VIF above about 5 means conditions overlap too much to separate. A Moran p below 0.05 means
+neighbouring seats share patterns the model misses, so its ranges are probably too narrow.</p><div class='w'><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Result</th>
+      <th>Seats</th>
+      <th>R²</th>
+      <th>Worst VIF</th>
+      <th>Uneven errors (p)</th>
+      <th>Leftover Moran's I</th>
+      <th>Moran (p)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>PH vote share</td>
+      <td>220</td>
+      <td>0.697</td>
+      <td>11.306</td>
+      <td>0.002</td>
+      <td>0.097</td>
+      <td>0.017</td>
+    </tr>
+    <tr>
+      <td>PN vote share</td>
+      <td>171</td>
+      <td>0.763</td>
+      <td>13.077</td>
+      <td>0.019</td>
+      <td>-0.070</td>
+      <td>0.213</td>
+    </tr>
+    <tr>
+      <td>BN vote share</td>
+      <td>179</td>
+      <td>0.647</td>
+      <td>13.690</td>
+      <td>0.086</td>
+      <td>-0.010</td>
+      <td>0.970</td>
+    </tr>
+    <tr>
+      <td>Turnout (full roll)</td>
+      <td>222</td>
+      <td>0.801</td>
+      <td>11.380</td>
+      <td>0.004</td>
+      <td>0.159</td>
+      <td>0.002</td>
+    </tr>
+  </tbody>
+</table></div>
+<h2>Income gap between seats</h2><div class='w'><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Year</th>
+      <th>Poorest seat (RM)</th>
+      <th>Richest seat (RM)</th>
+      <th>90th ÷ 10th percentile</th>
+      <th>Gap between states (%)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>2019</td>
+      <td>2,346.0</td>
+      <td>15,342.0</td>
+      <td>2.5</td>
+      <td>75.0</td>
+    </tr>
+    <tr>
+      <td>2022</td>
+      <td>2,623.0</td>
+      <td>13,891.0</td>
+      <td>2.6</td>
+      <td>77.9</td>
+    </tr>
+    <tr>
+      <td>2024</td>
+      <td>2,851.0</td>
+      <td>15,867.0</td>
+      <td>2.6</td>
+      <td>80.0</td>
+    </tr>
+  </tbody>
+</table></div><h2>What is missing</h2><div class='w t'><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Wanted</th>
+      <th>Why missing</th>
+      <th>Consequence</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Ethnic composition</td>
+      <td>DOSM's seat file gives citizen / non-citizen only. Ethnicity exists by district and state.</td>
+      <td>A major omitted confounder: income, density and ethnicity are strongly related in Malaysia.</td>
+    </tr>
+    <tr>
+      <td>Age of residents</td>
+      <td>Seat file has no age detail. District and state files do.</td>
+      <td>Cannot test age effects at seat level.</td>
+    </tr>
+    <tr>
+      <td>Educational attainment</td>
+      <td>Not in any source the collector lists.</td>
+      <td>Education of voters is not measured.</td>
+    </tr>
+    <tr>
+      <td>Occupation and industry</td>
+      <td>Not in the seat files collected.</td>
+      <td>Not measured.</td>
+    </tr>
+    <tr>
+      <td>Official urban/rural class</td>
+      <td>GHSL Degree of Urbanisation is listed as a manual source and has not been downloaded.</td>
+      <td>Density is used as a stand-in.</td>
+    </tr>
+    <tr>
+      <td>Housing and tenure</td>
+      <td>Census tables are not in the collector.</td>
+      <td>Not measured.</td>
+    </tr>
+    <tr>
+      <td>Anything at seat level before 2019</td>
+      <td>DOSM states earlier HIES samples were too small for seats.</td>
+      <td>Only GE15 has a pre-election measurement, so a socioeconomic model cannot be tested on an earlier election.</td>
+    </tr>
+  </tbody>
+</table></div>
+<p class='n'>Source: Department of Statistics Malaysia via OpenDOSM. Conditions are for 2019 (household survey) and 2021 (labour force,
+population), before GE15.</p><p class='n'>Malaysia GE16 Predictor, engine 0.8.0. Run 20261210T130430Z, data d6b72e0ba667, code 43c874554958. To reproduce: <code>python -m demo.src.research.run</code></p></body></html>

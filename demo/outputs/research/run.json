@@ -1,0 +1,27 @@
+{
+  "run_id": "20261210T130430Z",
+  "timestamp": "2026-12-10T13:04:30.549687+00:00",
+  "engine_version": "0.8.0",
+  "code_version": "43c874554958",
+  "feature_version": "8a5228b729b9",
+  "data_version": "d6b72e0ba667",
+  "random_seed": 16,
+  "selected": {
+    "share": "persistence",
+    "share_lowest_error": "xgb",
+    "winner": "xgb_clf",
+    "turnout": "persistence"
+  },
+  "packages": {
+    "python": "3.13.11",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10",
+    "statsmodels": "0.15.0",
+    "shap": "0.54.1"
+  },
+  "boundary_version": "Peninsular 2018, Sabah 2019, Sarawak 2015"
+}

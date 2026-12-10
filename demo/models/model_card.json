@@ -1,0 +1,93 @@
+{
+  "selected_model": "persistence",
+  "forecast": {
+    "model": "persistence",
+    "model_label": "Persistence (last result carried forward)",
+    "scales": {
+      "sigma_bloc": 7.543932087860096,
+      "sigma_seat": 14.655303090539917,
+      "sigma_seat_by_band": [
+        13.718732055622866,
+        7.77917689237782,
+        10.327581817262299,
+        11.06831259542617,
+        15.09366318307158
+      ],
+      "share_bands": [
+        0,
+        5,
+        15,
+        30,
+        50,
+        100.01
+      ],
+      "shift_df": 3,
+      "n_bloc_shifts": 8,
+      "n_rows": 2157,
+      "source_targets": [
+        13,
+        14,
+        15
+      ]
+    },
+    "n_sims": 4000,
+    "turnout_model": "persistence",
+    "turnout_model_label": "Persistence (previous turnout)",
+    "uncertainty_source": "backtest errors of 'persistence' on GE[13, 14, 15]",
+    "n_train_rows": 0
+  },
+  "calibration_ge15": {
+    "supported": true,
+    "model": "persistence",
+    "test_ge": 15,
+    "scales": {
+      "sigma_bloc": 8.693501711297122,
+      "sigma_seat": 15.089842637827106,
+      "sigma_seat_by_band": [
+        15.410905380525415,
+        10.519499894526193,
+        10.873407287024477,
+        12.099467711427994,
+        13.965745002340688
+      ],
+      "share_bands": [
+        0,
+        5,
+        15,
+        30,
+        50,
+        100.01
+      ],
+      "shift_df": 2,
+      "n_bloc_shifts": 5,
+      "n_rows": 1245,
+      "source_targets": [
+        13,
+        14
+      ]
+    },
+    "brier": 0.10416357332785087,
+    "brier_deterministic": 0.13596491228070176,
+    "log_loss": 0.36061266830826794,
+    "ece": 0.033290021929824554,
+    "rows": 912
+  },
+  "assumptions": "GE16 experimental forecast.\n\nAssumptions (all shown in the app):\n  1. Contest configuration: each seat is contested by the blocs that stood\n     there at GE15, with GE15 bloc composition. Parties documented as\n     dissolved since (config.DISSOLVED_SINCE_GE15) are removed. GE16 nominations,\n     pacts and other coalition changes are unknown and are NOT modelled.\n  2. Boundaries: GE15 delimitation still in force. A Sarawak redelineation review is\n     under way (2026) and could change this; its proposal is not used.\n  3. No opinion polls, by-election or state-election results are used.\n  4. Electorate: GE15 in-person electorate (the GE16 roll is not in the data).",
+  "run": {
+    "engine_version": "0.8.0",
+    "model": "persistence",
+    "model_label": "Persistence (last result carried forward)",
+    "turnout_model": "persistence",
+    "random_seed": 16,
+    "n_sims": 4000,
+    "data_fingerprint": "7e6b5f12d497",
+    "generated_at": "2026-12-10T12:43:13.729458+00:00"
+  },
+  "dissolved_since_ge15": {
+    "PSB": {
+      "what": "Parti Sarawak Bersatu dissolved (effective 19 March 2024); members joined PDP (GPS)",
+      "source": "https://www.nst.com.my/amp/news/politics/2024/04/1035211/wong-announces-psbs-dissolution-appointed-pdp-senior-vice-president",
+      "checked_on": "2026-12-10"
+    }
+  }
+}

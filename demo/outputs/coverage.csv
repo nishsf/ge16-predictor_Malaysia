@@ -1,0 +1,5 @@
+election,date,seats,seats_with_vote_data,candidate_records,saluran_stat_rows,seats_with_valid_turnout,peninsular_boundary,sabah_boundary,sarawak_boundary
+GE12,2008-03-08,222,214,479,21917,214,2003,2003,2005
+GE13,2013-05-05,222,222,579,26350,222,2003,2003,2005
+GE14,2018-05-09,222,222,687,29240,222,2018,2003,2015
+GE15,2022-11-19,222,222,945,39536,222,2018,2019,2015

@@ -1,0 +1,59 @@
+state,source,bloc_a,bloc_b,duns_a,duns_b,met_in,pact,before
+Sarawak,Sarawak Apr 2011,BN,PR,71,69,69,False,GE13
+Sarawak,Sarawak May 2016,BN,GS,62,11,10,False,GE14
+Sarawak,Sarawak May 2016,BN,PH,62,78,61,False,GE14
+Sarawak,Sarawak May 2016,GS,PH,11,78,10,False,GE14
+Johor,Johor Mar 2022,BN,PH,56,56,56,False,GE15
+Johor,Johor Mar 2022,BN,PN,56,56,56,False,GE15
+Johor,Johor Mar 2022,PH,PN,56,56,56,False,GE15
+Melaka,Melaka Nov 2021,BN,PH,28,28,28,False,GE15
+Melaka,Melaka Nov 2021,BN,PN,28,28,28,False,GE15
+Melaka,Melaka Nov 2021,PH,PN,28,28,28,False,GE15
+Sabah,Sabah Sep 2020,BN,GRS,41,26,13,False,GE15
+Sabah,Sabah Sep 2020,BN,PH,41,27,14,False,GE15
+Sabah,Sabah Sep 2020,BN,WARISAN,41,46,27,False,GE15
+Sabah,Sabah Sep 2020,GRS,PH,26,27,17,False,GE15
+Sabah,Sabah Sep 2020,GRS,WARISAN,26,46,9,False,GE15
+Sabah,Sabah Sep 2020,PH,WARISAN,27,46,0,True,GE15
+Sarawak,Sarawak Dec 2021,GPS,PH,82,62,62,False,GE15
+Sarawak,Sarawak Dec 2021,GPS,PN,82,1,1,False,GE15
+Sarawak,Sarawak Dec 2021,PH,PN,62,1,1,False,GE15
+Johor,Johor Jul 2026,BN,PH,56,56,56,False,GE16
+Johor,Johor Jul 2026,BN,PN,56,27,27,False,GE16
+Johor,Johor Jul 2026,PH,PN,56,27,27,False,GE16
+Kedah,Kedah Aug 2023,BN,PH,15,21,0,True,GE16
+Kedah,Kedah Aug 2023,BN,PN,15,36,15,False,GE16
+Kedah,Kedah Aug 2023,PH,PN,21,36,21,False,GE16
+Kelantan,Kelantan Aug 2023,BN,PH,31,14,0,True,GE16
+Kelantan,Kelantan Aug 2023,BN,PN,31,45,31,False,GE16
+Kelantan,Kelantan Aug 2023,PH,PN,14,45,14,False,GE16
+Melaka,Melaka Nov 2026,BN,PH,23,24,20,False,GE16
+Melaka,Melaka Nov 2026,BN,PN,23,9,5,False,GE16
+Melaka,Melaka Nov 2026,PH,PN,24,9,5,False,GE16
+Negeri Sembilan,Negeri Sembilan Aug 2026,BN,PH,25,36,25,False,GE16
+Negeri Sembilan,Negeri Sembilan Aug 2026,BN,PN,25,24,15,False,GE16
+Negeri Sembilan,Negeri Sembilan Aug 2026,PH,PN,36,24,24,False,GE16
+Pulau Pinang,Pulau Pinang Aug 2023,BN,PH,6,34,0,True,GE16
+Pulau Pinang,Pulau Pinang Aug 2023,BN,PN,6,40,6,False,GE16
+Pulau Pinang,Pulau Pinang Aug 2023,PH,PN,34,40,34,False,GE16
+Sabah,Sabah Nov 2025,BN,GRS,45,53,29,False,GE16
+Sabah,Sabah Nov 2025,BN,KDM,45,40,21,False,GE16
+Sabah,Sabah Nov 2025,BN,PH,45,38,13,False,GE16
+Sabah,Sabah Nov 2025,BN,PN,45,42,31,False,GE16
+Sabah,Sabah Nov 2025,BN,WARISAN,45,73,45,False,GE16
+Sabah,Sabah Nov 2025,GRS,KDM,53,40,34,False,GE16
+Sabah,Sabah Nov 2025,GRS,PH,53,38,32,False,GE16
+Sabah,Sabah Nov 2025,GRS,PN,53,42,25,False,GE16
+Sabah,Sabah Nov 2025,GRS,WARISAN,53,73,53,False,GE16
+Sabah,Sabah Nov 2025,KDM,PH,40,38,28,False,GE16
+Sabah,Sabah Nov 2025,KDM,PN,40,42,19,False,GE16
+Sabah,Sabah Nov 2025,KDM,WARISAN,40,73,40,False,GE16
+Sabah,Sabah Nov 2025,PH,PN,38,42,19,False,GE16
+Sabah,Sabah Nov 2025,PH,WARISAN,38,73,38,False,GE16
+Sabah,Sabah Nov 2025,PN,WARISAN,42,73,42,False,GE16
+Selangor,Selangor Aug 2023,BN,PH,12,45,1,True,GE16
+Selangor,Selangor Aug 2023,BN,PN,12,56,12,False,GE16
+Selangor,Selangor Aug 2023,PH,PN,45,56,45,False,GE16
+Terengganu,Terengganu Aug 2023,BN,PH,27,6,1,True,GE16
+Terengganu,Terengganu Aug 2023,BN,PN,27,32,27,False,GE16
+Terengganu,Terengganu Aug 2023,PH,PN,6,32,6,False,GE16

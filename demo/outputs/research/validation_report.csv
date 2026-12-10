@@ -1,0 +1,109 @@
+election,check,records,note,result
+GE12,Duplicate candidate records in one channel,0,,OK
+GE12,Duplicate channels in the statistics file,0,,OK
+GE12,Missing candidate identifier,0,,OK
+GE12,Missing party or coalition identifier,0,,OK
+GE12,Constituency code not in the form P.nnn,0,,OK
+GE12,"Seat codes missing from, or outside, P.001 to P.222",0,,OK
+GE12,One seat code with more than one name,0,,OK
+GE12,Party identifier with more than one name,0,,OK
+GE12,Coalition identifier with more than one name,0,,OK
+GE12,Party standing under more than one coalition,0,,OK
+GE12,Independents standing under a coalition (kept with that coalition),0,,OK
+GE12,Negative votes,0,,OK
+GE12,Missing votes,0,,OK
+GE12,Vote percentage undefined (channel with no votes),543,"0 ÷ 0; kept, never treated as 0%",INFO
+GE12,Vote percentage missing although votes were cast,0,,OK
+GE12,Vote percentage does not match the votes (over 0.1 pp),0,,OK
+GE12,Seats with no votes counted (won unopposed),8,"P.157 Pengerang, P.182 Pensiangan, P.191 Kalabakan, P.206 Tanjong Manis, P.207 Igan, P.210 Kanowit, P.214 Selangau, P.215 Kapit",INFO
+GE12,Candidate-channel records with zero votes (kept),767,,INFO
+GE12,Channels in only one of the two files,0,,OK
+GE12,Candidate votes do not sum to valid votes,0,,OK
+GE12,Ballots issued ≠ valid + rejected + not returned,0,,OK
+GE12,Postal channels with no voter count,222,Excluded from turnout; ballots kept,INFO
+GE12,Ordinary channels with no voter count,0,,OK
+GE12,Ordinary channels with more ballots than voters,0,,OK
+GE12,Processed candidate totals differ from the raw channels,0,,OK
+GE12,Processed vote share is wrong (over 0.01 pp),0,,OK
+GE12,Seats where channels_recorded is not the number of polling channels,222,"It counts distinct saluran numbers, not channels contested",INFO
+GE13,Duplicate candidate records in one channel,0,,OK
+GE13,Duplicate channels in the statistics file,0,,OK
+GE13,Missing candidate identifier,0,,OK
+GE13,Missing party or coalition identifier,0,,OK
+GE13,Constituency code not in the form P.nnn,0,,OK
+GE13,"Seat codes missing from, or outside, P.001 to P.222",0,,OK
+GE13,One seat code with more than one name,0,,OK
+GE13,Party identifier with more than one name,0,,OK
+GE13,Coalition identifier with more than one name,0,,OK
+GE13,Party standing under more than one coalition,0,,OK
+GE13,Independents standing under a coalition (kept with that coalition),0,,OK
+GE13,Negative votes,0,,OK
+GE13,Missing votes,0,,OK
+GE13,Vote percentage undefined (channel with no votes),0,"0 ÷ 0; kept, never treated as 0%",OK
+GE13,Vote percentage missing although votes were cast,0,,OK
+GE13,Vote percentage does not match the votes (over 0.1 pp),0,,OK
+GE13,Seats with no votes counted (won unopposed),0,,OK
+GE13,Candidate-channel records with zero votes (kept),2711,,INFO
+GE13,Channels in only one of the two files,0,,OK
+GE13,Candidate votes do not sum to valid votes,0,,OK
+GE13,Ballots issued ≠ valid + rejected + not returned,0,,OK
+GE13,Postal channels with no voter count,222,Excluded from turnout; ballots kept,INFO
+GE13,Ordinary channels with no voter count,0,,OK
+GE13,Ordinary channels with more ballots than voters,0,,OK
+GE13,Processed candidate totals differ from the raw channels,0,,OK
+GE13,Processed vote share is wrong (over 0.01 pp),0,,OK
+GE13,Seats where channels_recorded is not the number of polling channels,222,"It counts distinct saluran numbers, not channels contested",INFO
+GE14,Duplicate candidate records in one channel,0,,OK
+GE14,Duplicate channels in the statistics file,0,,OK
+GE14,Missing candidate identifier,0,,OK
+GE14,Missing party or coalition identifier,0,,OK
+GE14,Constituency code not in the form P.nnn,0,,OK
+GE14,"Seat codes missing from, or outside, P.001 to P.222",0,,OK
+GE14,One seat code with more than one name,0,,OK
+GE14,Party identifier with more than one name,0,,OK
+GE14,Coalition identifier with more than one name,0,,OK
+GE14,Party standing under more than one coalition,0,,OK
+GE14,Independents standing under a coalition (kept with that coalition),0,,OK
+GE14,Negative votes,0,,OK
+GE14,Missing votes,0,,OK
+GE14,Vote percentage undefined (channel with no votes),7,"0 ÷ 0; kept, never treated as 0%",INFO
+GE14,Vote percentage missing although votes were cast,0,,OK
+GE14,Vote percentage does not match the votes (over 0.1 pp),0,,OK
+GE14,Seats with no votes counted (won unopposed),0,,OK
+GE14,Candidate-channel records with zero votes (kept),2503,,INFO
+GE14,Channels in only one of the two files,0,,OK
+GE14,Candidate votes do not sum to valid votes,0,,OK
+GE14,Ballots issued ≠ valid + rejected + not returned,0,,OK
+GE14,Postal channels with no voter count,222,Excluded from turnout; ballots kept,INFO
+GE14,Ordinary channels with no voter count,0,,OK
+GE14,Ordinary channels with more ballots than voters,0,,OK
+GE14,Processed candidate totals differ from the raw channels,0,,OK
+GE14,Processed vote share is wrong (over 0.01 pp),0,,OK
+GE14,Seats where channels_recorded is not the number of polling channels,222,"It counts distinct saluran numbers, not channels contested",INFO
+GE15,Duplicate candidate records in one channel,0,,OK
+GE15,Duplicate channels in the statistics file,0,,OK
+GE15,Missing candidate identifier,0,,OK
+GE15,Missing party or coalition identifier,0,,OK
+GE15,Constituency code not in the form P.nnn,0,,OK
+GE15,"Seat codes missing from, or outside, P.001 to P.222",0,,OK
+GE15,One seat code with more than one name,0,,OK
+GE15,Party identifier with more than one name,0,,OK
+GE15,Coalition identifier with more than one name,0,,OK
+GE15,Party standing under more than one coalition,0,,OK
+GE15,Independents standing under a coalition (kept with that coalition),6,GRS,INFO
+GE15,Negative votes,0,,OK
+GE15,Missing votes,0,,OK
+GE15,Vote percentage undefined (channel with no votes),8,"0 ÷ 0; kept, never treated as 0%",INFO
+GE15,Vote percentage missing although votes were cast,0,,OK
+GE15,Vote percentage does not match the votes (over 0.1 pp),0,,OK
+GE15,Seats with no votes counted (won unopposed),0,,OK
+GE15,Candidate-channel records with zero votes (kept),14628,,INFO
+GE15,Channels in only one of the two files,0,,OK
+GE15,Candidate votes do not sum to valid votes,0,,OK
+GE15,Ballots issued ≠ valid + rejected + not returned,0,,OK
+GE15,Postal channels with no voter count,222,Excluded from turnout; ballots kept,INFO
+GE15,Ordinary channels with no voter count,0,,OK
+GE15,Ordinary channels with more ballots than voters,0,,OK
+GE15,Processed candidate totals differ from the raw channels,0,,OK
+GE15,Processed vote share is wrong (over 0.01 pp),0,,OK
+GE15,Seats where channels_recorded is not the number of polling channels,222,"It counts distinct saluran numbers, not channels contested",INFO

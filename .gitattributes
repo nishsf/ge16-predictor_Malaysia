@@ -1,0 +1,2 @@
+# Keep every file byte for byte: runs record fingerprints of the code, and changing line endings would change them
+* -text

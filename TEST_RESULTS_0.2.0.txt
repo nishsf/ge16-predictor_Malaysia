@@ -1,0 +1,76 @@
+GE16 Predictor 0.2.0 test run, 2026-12-08 15:45 UTC, cloud machine
+PostgreSQL: PostgreSQL 16.16 (Ubuntu 16.16-0ubuntu0.24.04.1) on x86_64-pc-linux-gnu; PostGIS 3.4.2
+
+$ GE16_TEST_DSN=... python -m pytest -v
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /home/user/venv/bin/python
+rootdir: /home/user/work/ge16-predictor
+collecting ... collected 61 items
+
+tests/test_collector.py::test_extract_links_handles_escaped_json PASSED  [  1%]
+tests/test_collector.py::test_choose_link_requires_all_tokens_and_never_guesses PASSED [  3%]
+tests/test_collector.py::test_html_error_page_fails_validation PASSED    [  4%]
+tests/test_collector.py::test_parquet_required_columns_and_min_rows PASSED [  6%]
+tests/test_collector.py::test_meco_check_flags_contest_without_winner PASSED [  8%]
+tests/test_collector.py::test_compare_saluran_to_headline PASSED         [  9%]
+tests/test_collector.py::test_blocked_voter_roll_urls PASSED             [ 11%]
+tests/test_collector.py::test_manual_registration_is_copy_only_and_idempotent PASSED [ 13%]
+tests/test_collector.py::test_config_is_valid PASSED                     [ 14%]
+tests/test_patch_020.py::test_manual_provenance_recorded_in_manifest_and_meta_json PASSED [ 16%]
+tests/test_patch_020.py::test_manual_file_without_sources_line_is_not_registered PASSED [ 18%]
+tests/test_patch_020.py::test_sources_csv_row_validation[spr_results_official,a.xlsx,,2026-12-01,n-page_or_file_url is empty] PASSED [ 19%]
+tests/test_patch_020.py::test_sources_csv_row_validation[spr_results_official,a.xlsx,ftp://x.my/a,2026-12-01,n-is not an http(s) URL] PASSED [ 21%]
+tests/test_patch_020.py::test_sources_csv_row_validation[spr_results_official,a.xlsx,https://x.my/a,01/12/2026,n-not a YYYY-MM-DD date] PASSED [ 22%]
+tests/test_patch_020.py::test_sources_csv_row_validation[spr_results_official,a.xlsx,https://x.my/a,2026-02-30,n-downloaded_on_YYYY-MM-DD] PASSED [ 24%]
+tests/test_patch_020.py::test_sources_csv_row_validation[spr_results_official,a.xlsx,https://x.my/a,2999-01-01,n-in the future] PASSED [ 26%]
+tests/test_patch_020.py::test_sources_csv_row_validation[spr_results_official,a.xlsx,https://lake.electiondata.my/voter_rolls/ge15.parquet,2026-12-01,n-privacy block pattern] PASSED [ 27%]
+tests/test_patch_020.py::test_sources_csv_row_validation[spr_results_official,sub/a.xlsx,https://x.my/a,2026-12-01,n-bare file name] PASSED [ 29%]
+tests/test_patch_020.py::test_sources_csv_bad_header_and_conflicting_duplicates PASSED [ 31%]
+tests/test_patch_020.py::test_sources_csv_with_excel_bom_is_read PASSED  [ 32%]
+tests/test_patch_020.py::test_invalid_provenance_row_blocks_registration PASSED [ 34%]
+tests/test_patch_020.py::test_provenance_backfilled_for_files_registered_by_0_1_0 PASSED [ 36%]
+tests/test_patch_020.py::test_candidate_age_missing_counts_real_nan PASSED [ 37%]
+tests/test_patch_020.py::test_candidate_age_missing_counts_nan_and_meco_minus_one_once PASSED [ 39%]
+tests/test_patch_020.py::test_redirect_to_voter_roll_is_blocked_before_request PASSED [ 40%]
+tests/test_patch_020.py::test_multi_hop_relative_redirect_is_checked_each_hop PASSED [ 42%]
+tests/test_patch_020.py::test_clean_redirect_downloads_and_records_final_url PASSED [ 44%]
+tests/test_patch_020.py::test_fetch_logs_blocked_redirect_and_keeps_no_file PASSED [ 45%]
+tests/test_patch_020.py::test_redirect_loop_is_bounded PASSED            [ 47%]
+tests/test_patch_020.py::test_suppressed_cells_lose_their_true_count PASSED [ 49%]
+tests/test_patch_020.py::test_secondary_suppression_prevents_recovery_by_subtraction PASSED [ 50%]
+tests/test_patch_020.py::test_small_total_row_is_allowed_and_violations_are_detected PASSED [ 52%]
+tests/test_patch_020.py::test_single_link_must_still_match_tokens PASSED [ 54%]
+tests/test_patch_020.py::test_ambiguous_links_are_refused PASSED         [ 55%]
+tests/test_patch_020.py::test_tokens_match_whole_tokens_in_file_name_only PASSED [ 57%]
+tests/test_patch_020.py::test_no_tokens_only_accepts_single_link_and_config_requires_tokens PASSED [ 59%]
+tests/test_patch_020.py::test_target_urls_rejects_wrong_single_link PASSED [ 60%]
+tests/test_patch_020.py::test_classify_and_split_records_as_of PASSED    [ 62%]
+tests/test_patch_020.py::test_final_result_dated_after_as_of_is_an_error PASSED [ 63%]
+tests/test_patch_020.py::test_check_reports_status_counts_and_stale_pending PASSED [ 65%]
+tests/test_patch_020.py::test_training_records_exclude_future_pending_and_nomination PASSED [ 67%]
+tests/test_patch_020.py::test_assert_no_leakage_and_nomination_records PASSED [ 68%]
+tests/test_patch_020.py::test_validate_file_passes_as_of_to_checks PASSED [ 70%]
+tests/test_patch_020.py::test_config_audit_rules_and_new_categories PASSED [ 72%]
+tests/test_patch_020.py::test_config_rejects_http_for_unverified PASSED  [ 73%]
+tests/test_schema_db.py::test_region_is_filled_from_state PASSED         [ 75%]
+tests/test_schema_db.py::test_unit_must_sit_in_version_of_its_level_and_region PASSED [ 77%]
+tests/test_schema_db.py::test_dun_parent_seat_must_be_in_parent_version PASSED [ 78%]
+tests/test_schema_db.py::test_dm_links_must_agree_with_versions_and_each_other PASSED [ 80%]
+tests/test_schema_db.py::test_parent_version_must_be_one_level_up_same_region PASSED [ 81%]
+tests/test_schema_db.py::test_boundary_versions_cannot_overlap_and_proposed_cannot_be_in_force PASSED [ 83%]
+tests/test_schema_db.py::test_contest_needs_version_in_force_on_polling_day PASSED [ 85%]
+tests/test_schema_db.py::test_channel_row_dm_must_be_in_force PASSED     [ 86%]
+tests/test_schema_db.py::test_crosswalk_is_never_silently_assigned PASSED [ 88%]
+tests/test_schema_db.py::test_constituency_statistics_need_matching_boundary_version PASSED [ 90%]
+tests/test_schema_db.py::test_electorate_suppression_rules PASSED        [ 91%]
+tests/test_schema_db.py::test_python_suppression_output_is_accepted_by_database PASSED [ 93%]
+tests/test_schema_db.py::test_source_file_provenance_and_voter_roll_block PASSED [ 95%]
+tests/test_schema_db.py::test_contest_status_rules PASSED                [ 96%]
+tests/test_schema_db.py::test_results_available_as_of_excludes_future_and_pending PASSED [ 98%]
+tests/test_schema_db.py::test_register_in_db_stores_manual_provenance PASSED [100%]
+
+============================== 61 passed in 1.96s ==============================
+
+$ python -m pytest -q   (no database)
+.............................................ssssssssssssssss            [100%]
+45 passed, 16 skipped in 1.28s

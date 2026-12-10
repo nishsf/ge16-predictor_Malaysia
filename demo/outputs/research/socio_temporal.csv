@@ -1,0 +1,51 @@
+election,variable,label,reference_year,gap_years,status
+GE12,income_median,Median household income,,,no pre-election data
+GE12,income_mean,Mean household income,,,no pre-election data
+GE12,poverty,Absolute poverty,,,no pre-election data
+GE12,gini,Income inequality (Gini),,,no pre-election data
+GE12,expenditure,Mean household spending,,,no pre-election data
+GE12,unemployment,Unemployment rate,,,no pre-election data
+GE12,participation,Labour force participation,,,no pre-election data
+GE12,population,Population,,,no pre-election data
+GE12,noncitizen,Non-citizen share,,,no pre-election data
+GE12,density,Population density,,,no pre-election data
+GE13,income_median,Median household income,,,no pre-election data
+GE13,income_mean,Mean household income,,,no pre-election data
+GE13,poverty,Absolute poverty,,,no pre-election data
+GE13,gini,Income inequality (Gini),,,no pre-election data
+GE13,expenditure,Mean household spending,,,no pre-election data
+GE13,unemployment,Unemployment rate,,,no pre-election data
+GE13,participation,Labour force participation,,,no pre-election data
+GE13,population,Population,,,no pre-election data
+GE13,noncitizen,Non-citizen share,,,no pre-election data
+GE13,density,Population density,,,no pre-election data
+GE14,income_median,Median household income,,,no pre-election data
+GE14,income_mean,Mean household income,,,no pre-election data
+GE14,poverty,Absolute poverty,,,no pre-election data
+GE14,gini,Income inequality (Gini),,,no pre-election data
+GE14,expenditure,Mean household spending,,,no pre-election data
+GE14,unemployment,Unemployment rate,,,no pre-election data
+GE14,participation,Labour force participation,,,no pre-election data
+GE14,population,Population,,,no pre-election data
+GE14,noncitizen,Non-citizen share,,,no pre-election data
+GE14,density,Population density,,,no pre-election data
+GE15,income_median,Median household income,2019,3,usable
+GE15,income_mean,Mean household income,2019,3,usable
+GE15,poverty,Absolute poverty,2019,3,usable
+GE15,gini,Income inequality (Gini),2019,3,usable
+GE15,expenditure,Mean household spending,2019,3,usable
+GE15,unemployment,Unemployment rate,2021,1,usable
+GE15,participation,Labour force participation,2021,1,usable
+GE15,population,Population,2021,1,usable
+GE15,noncitizen,Non-citizen share,2021,1,usable
+GE15,density,Population density,2021,1,usable
+GE16,income_median,Median household income,2024,,usable
+GE16,income_mean,Mean household income,2024,,usable
+GE16,poverty,Absolute poverty,2024,,usable
+GE16,gini,Income inequality (Gini),2024,,usable
+GE16,expenditure,Mean household spending,2024,,usable
+GE16,unemployment,Unemployment rate,2023,,usable
+GE16,participation,Labour force participation,2023,,usable
+GE16,population,Population,2024,,usable
+GE16,noncitizen,Non-citizen share,2024,,usable
+GE16,density,Population density,2024,,usable

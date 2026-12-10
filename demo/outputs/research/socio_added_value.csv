@@ -1,0 +1,13 @@
+outcome,outcome_label,inputs,seats,mae_pp,r2
+share_PH,PH vote share,GE14 result only,220,9.310710339900151,0.6936151241906541
+share_PH,PH vote share,Conditions only,220,15.314375664955216,0.20057457724492223
+share_PH,PH vote share,GE14 result + conditions,220,9.763947090365392,0.6823293931697691
+share_PN,PN vote share,GE14 result only,171,10.820944640742823,0.3533885480947415
+share_PN,PN vote share,Conditions only,171,13.006649440065301,0.13878985553417866
+share_PN,PN vote share,GE14 result + conditions,171,10.605952394434793,0.3663460102157273
+share_BN,BN vote share,GE14 result only,179,5.664284861667585,0.6088037711005752
+share_BN,BN vote share,Conditions only,179,7.671581711053958,0.397504257161143
+share_BN,BN vote share,GE14 result + conditions,179,5.525120931034189,0.6329945561973855
+turnout,Turnout (full roll),GE14 result only,222,2.8125119783464956,0.7804918303572388
+turnout,Turnout (full roll),Conditions only,222,5.8079138001428845,-0.10916208043941644
+turnout,Turnout (full roll),GE14 result + conditions,222,2.744151784736569,0.7859019281506736

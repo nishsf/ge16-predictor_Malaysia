@@ -1,0 +1,29 @@
+inputs,kind,model,score,value,seats_PH,seats_PN,seats_BN,seats_GPS
+As used,vote share,Ridge regression (ML),accuracy,0.7357357357357358,93,66,23,29
+As used,vote share,Random forest (ML),accuracy,0.7192192192192192,96,64,25,25
+As used,vote share,XGBoost (ML),accuracy,0.7147147147147147,103,63,19,25
+As used,vote share,LightGBM (ML),accuracy,0.6861861861861862,100,60,25,25
+As used,winner,Logistic regression,log loss,0.8630440763622383,84,74,29,24
+As used,winner,XGBoost classifier,log loss,0.7698145111401876,101,62,20,24
+As used,winner,LightGBM classifier,log loss,0.7748587330912327,92,64,26,24
+Adding national share (rejected),vote share,Ridge regression (ML),accuracy,0.7447447447447447,93,64,24,30
+Adding national share (rejected),vote share,Random forest (ML),accuracy,0.7177177177177176,80,61,44,26
+Adding national share (rejected),vote share,XGBoost (ML),accuracy,0.6981981981981983,132,53,5,28
+Adding national share (rejected),vote share,LightGBM (ML),accuracy,0.6936936936936937,59,50,79,29
+Adding national share (rejected),winner,Logistic regression,log loss,0.8552421723145631,77,69,32,30
+Adding national share (rejected),winner,XGBoost classifier,log loss,0.7798008918762207,130,53,9,25
+Adding national share (rejected),winner,LightGBM classifier,log loss,0.7646294705578504,58,39,92,25
+Without state share,vote share,Ridge regression (ML),accuracy,0.7612612612612613,82,74,30,23
+Without state share,vote share,Random forest (ML),accuracy,0.7342342342342342,84,72,31,22
+Without state share,vote share,XGBoost (ML),accuracy,0.7027027027027026,80,75,32,23
+Without state share,vote share,LightGBM (ML),accuracy,0.6996996996996997,83,70,34,23
+Without state share,winner,Logistic regression,log loss,0.8450696895487014,82,74,30,23
+Without state share,winner,XGBoost classifier,log loss,0.8010675509770712,74,74,36,22
+Without state share,winner,LightGBM classifier,log loss,0.8083750015266368,74,72,37,23
+Without contest and turnout,vote share,Ridge regression (ML),accuracy,0.7477477477477477,96,63,23,30
+Without contest and turnout,vote share,Random forest (ML),accuracy,0.7282282282282283,100,63,22,25
+Without contest and turnout,vote share,XGBoost (ML),accuracy,0.7267267267267267,97,64,21,28
+Without contest and turnout,vote share,LightGBM (ML),accuracy,0.7162162162162162,99,60,23,27
+Without contest and turnout,winner,Logistic regression,log loss,0.8666658381874462,82,75,29,24
+Without contest and turnout,winner,XGBoost classifier,log loss,0.7609813213348389,96,63,26,24
+Without contest and turnout,winner,LightGBM classifier,log loss,0.7527648907074139,86,70,28,23

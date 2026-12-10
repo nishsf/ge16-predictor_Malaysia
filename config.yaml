@@ -1,0 +1,5746 @@
+# =====================================================================
+# GE16 Predictor: data collector configuration
+#
+# method:
+#   http          download the listed URLs (read from the source page during the audit)
+#   resolve_page  open the dataset page, find the download link that matches
+#                 link_pattern and all match_tokens, then download it.
+#                 Nothing is guessed: if no link matches, the source fails.
+#   manual        you download the file in a browser and drop it in
+#                 data/manual_inbox/<id>/ ; the collector registers it.
+# audit_status (checked by load_config):
+#   V1  file downloaded and inspected by the project
+#   V2  dataset page read; the download URL below was copied from that page;
+#       the file itself has not yet been downloaded by the project
+#   V3  source and catalogue entry / page confirmed; file-level URL NOT read.
+#       Collected with resolve_page (URL read from the page at run time) or by hand.
+#   U   not verified. Always method: manual, never downloaded automatically.
+#   Rules: method http needs V1 or V2; U needs method manual;
+#          resolve_page needs at least one match_token (enforced even for a single link).
+# audit_checked_on / audit_evidence: when and how the status was established
+#   (added for every source added in 0.2.0, marked added_in: 0.2.0).
+# priority: P1 runs by default; use --priority P2 or --all for more.
+#
+# Privacy: individual voter rolls are blocked (blocked_url_patterns). The block
+# list is checked against the start URL, every redirect hop and the final URL.
+# Only aggregated electorate counts may enter the project.
+# Manual files need a line in data/manual_inbox/SOURCES.csv (URL + download date).
+# =====================================================================
+project: GE16 Predictor
+config_version: 0.2.1
+settings:
+  data_dir: data
+  log_dir: logs
+  user_agent: GE16-Predictor-collector/0.1 (academic research; open data)
+  timeout_seconds: 120
+  retries: 3
+  backoff_seconds: 2.0
+  min_seconds_between_requests_per_host: 2.0
+  max_file_mb: 2000
+  max_redirects: 10
+  require_manual_provenance: true      # manual files without a valid SOURCES.csv line are not registered
+  electorate_min_cell: 10              # small-cell threshold for aggregated electorate counts
+  default_priorities:
+  - P1
+  blocked_url_patterns:
+  - voter_roll
+  - voter-roll
+  - /voter_rolls/
+database:
+  dsn_env: GE16_DSN
+sources:
+- id: meco_ballots_github
+  name: MECo candidate-level results 1955-present (GitHub mirror)
+  publisher: MECo / T. Thevananthan
+  category: elections
+  priority: P1
+  audit_status: V1
+  licence: CC0
+  page_url: https://github.com/Thevesh/paper-meco-results
+  method: http
+  urls:
+  - https://raw.githubusercontent.com/Thevesh/paper-meco-results/main/data/consol_ballots.parquet
+  validate:
+    format: parquet
+    min_rows: 27000
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - ballot_order
+    - candidate_uid
+    - name_on_ballot
+    - name
+    - sex
+    - ethnicity
+    - age
+    - party_on_ballot
+    - party_uid
+    - party
+    - coalition_uid
+    - coalition
+    - votes
+    - votes_perc
+    - rank
+    - result
+    checks:
+    - meco_ballots
+  notes: Downloaded and verified during the audit and again when the collector was tested.
+- id: meco_headline_ballots
+  name: MECo headline ballots (ElectionData.MY lake)
+  publisher: ElectionData.MY
+  category: elections
+  priority: P1
+  audit_status: V2
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/headline-ballots
+  method: http
+  urls:
+  - https://lake.electiondata.my/results_headline/headline_ballots.parquet
+  validate:
+    format: parquet
+    min_rows: 27000
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - ballot_order
+    - candidate_uid
+    - name_on_ballot
+    - name
+    - sex
+    - ethnicity
+    - age
+    - party_on_ballot
+    - party_uid
+    - party
+    - coalition_uid
+    - coalition
+    - votes
+    - votes_perc
+    - rank
+    - result
+    checks:
+    - meco_ballots
+- id: meco_headline_stats
+  name: MECo seat-level summary statistics
+  publisher: ElectionData.MY
+  category: elections
+  priority: P1
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/headline-stats
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_headline/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - headline
+    - stats
+  validate:
+    format: parquet
+    min_rows: 9000
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+  notes: File URL not read during the audit; resolved from the dataset page at run time.
+- id: saluran_ballots_ge15
+  name: Saluran ballots, GE15 (federal)
+  publisher: ElectionData.MY
+  category: elections
+  priority: P1
+  audit_status: V2
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-ballots-ge15
+  method: http
+  urls:
+  - https://lake.electiondata.my/results_saluran/ge15_ballots.parquet
+  validate:
+    format: parquet
+    min_rows: 1000
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballot_order
+    - candidate_uid
+    - party_uid
+    - coalition_uid
+    - votes
+    checks:
+    - saluran_ballots
+- id: saluran_stats_ge15
+  name: Saluran stats, GE15 (federal)
+  publisher: ElectionData.MY
+  category: elections
+  priority: P1
+  audit_status: V2
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-stats-ge15
+  method: http
+  urls:
+  - https://lake.electiondata.my/results_saluran/ge15_stats.parquet
+  validate:
+    format: parquet
+    min_rows: 1000
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballots_issued
+    - ballots_not_returned
+    - votes_rejected
+    - votes_valid
+    - voters_total
+    checks:
+    - saluran_stats
+- id: saluran_ballots_ge14
+  name: Saluran ballots, GE14 (federal)
+  publisher: ElectionData.MY
+  category: elections
+  priority: P1
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-ballots-ge14
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - ge14
+    - ballots
+  validate:
+    format: parquet
+    min_rows: 1000
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballot_order
+    - candidate_uid
+    - party_uid
+    - coalition_uid
+    - votes
+    checks:
+    - saluran_ballots
+- id: saluran_stats_ge14
+  name: Saluran stats, GE14 (federal)
+  publisher: ElectionData.MY
+  category: elections
+  priority: P1
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-stats-ge14
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - ge14
+    - stats
+  validate:
+    format: parquet
+    min_rows: 1000
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballots_issued
+    - ballots_not_returned
+    - votes_rejected
+    - votes_valid
+    - voters_total
+    checks:
+    - saluran_stats
+- id: saluran_ballots_ge13
+  name: Saluran ballots, GE13 (federal)
+  publisher: ElectionData.MY
+  category: elections
+  priority: P1
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-ballots-ge13
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - ge13
+    - ballots
+  validate:
+    format: parquet
+    min_rows: 1000
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballot_order
+    - candidate_uid
+    - party_uid
+    - coalition_uid
+    - votes
+    checks:
+    - saluran_ballots
+- id: saluran_stats_ge13
+  name: Saluran stats, GE13 (federal)
+  publisher: ElectionData.MY
+  category: elections
+  priority: P1
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-stats-ge13
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - ge13
+    - stats
+  validate:
+    format: parquet
+    min_rows: 1000
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballots_issued
+    - ballots_not_returned
+    - votes_rejected
+    - votes_valid
+    - voters_total
+    checks:
+    - saluran_stats
+- id: saluran_ballots_ge12
+  name: Saluran ballots, GE12 (federal)
+  publisher: ElectionData.MY
+  category: elections
+  priority: P1
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-ballots-ge12
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - ge12
+    - ballots
+  validate:
+    format: parquet
+    min_rows: 1000
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballot_order
+    - candidate_uid
+    - party_uid
+    - coalition_uid
+    - votes
+    checks:
+    - saluran_ballots
+- id: saluran_stats_ge12
+  name: Saluran stats, GE12 (federal)
+  publisher: ElectionData.MY
+  category: elections
+  priority: P1
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-stats-ge12
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - ge12
+    - stats
+  validate:
+    format: parquet
+    min_rows: 1000
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballots_issued
+    - ballots_not_returned
+    - votes_rejected
+    - votes_valid
+    - voters_total
+    checks:
+    - saluran_stats
+- id: saluran_ballots_pls_se15
+  name: Saluran ballots, PLS SE-15
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-ballots-pls-se15
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - pls
+    - se15
+    - ballots
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballot_order
+    - candidate_uid
+    - party_uid
+    - coalition_uid
+    - votes
+    checks:
+    - saluran_ballots
+- id: saluran_stats_pls_se15
+  name: Saluran stats, PLS SE-15
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-stats-pls-se15
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - pls
+    - se15
+    - stats
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballots_issued
+    - ballots_not_returned
+    - votes_rejected
+    - votes_valid
+    - voters_total
+    checks:
+    - saluran_stats
+- id: saluran_ballots_pls_se14
+  name: Saluran ballots, PLS SE-14
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-ballots-pls-se14
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - pls
+    - se14
+    - ballots
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballot_order
+    - candidate_uid
+    - party_uid
+    - coalition_uid
+    - votes
+    checks:
+    - saluran_ballots
+- id: saluran_stats_pls_se14
+  name: Saluran stats, PLS SE-14
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-stats-pls-se14
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - pls
+    - se14
+    - stats
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballots_issued
+    - ballots_not_returned
+    - votes_rejected
+    - votes_valid
+    - voters_total
+    checks:
+    - saluran_stats
+- id: saluran_ballots_pls_se13
+  name: Saluran ballots, PLS SE-13
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-ballots-pls-se13
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - pls
+    - se13
+    - ballots
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballot_order
+    - candidate_uid
+    - party_uid
+    - coalition_uid
+    - votes
+    checks:
+    - saluran_ballots
+- id: saluran_stats_pls_se13
+  name: Saluran stats, PLS SE-13
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-stats-pls-se13
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - pls
+    - se13
+    - stats
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballots_issued
+    - ballots_not_returned
+    - votes_rejected
+    - votes_valid
+    - voters_total
+    checks:
+    - saluran_stats
+- id: saluran_ballots_pls_se12
+  name: Saluran ballots, PLS SE-12
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-ballots-pls-se12
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - pls
+    - se12
+    - ballots
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballot_order
+    - candidate_uid
+    - party_uid
+    - coalition_uid
+    - votes
+    checks:
+    - saluran_ballots
+- id: saluran_stats_pls_se12
+  name: Saluran stats, PLS SE-12
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-stats-pls-se12
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - pls
+    - se12
+    - stats
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballots_issued
+    - ballots_not_returned
+    - votes_rejected
+    - votes_valid
+    - voters_total
+    checks:
+    - saluran_stats
+- id: saluran_ballots_kdh_se15
+  name: Saluran ballots, KDH SE-15
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-ballots-kdh-se15
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - kdh
+    - se15
+    - ballots
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballot_order
+    - candidate_uid
+    - party_uid
+    - coalition_uid
+    - votes
+    checks:
+    - saluran_ballots
+- id: saluran_stats_kdh_se15
+  name: Saluran stats, KDH SE-15
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-stats-kdh-se15
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - kdh
+    - se15
+    - stats
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballots_issued
+    - ballots_not_returned
+    - votes_rejected
+    - votes_valid
+    - voters_total
+    checks:
+    - saluran_stats
+- id: saluran_ballots_kdh_se14
+  name: Saluran ballots, KDH SE-14
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-ballots-kdh-se14
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - kdh
+    - se14
+    - ballots
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballot_order
+    - candidate_uid
+    - party_uid
+    - coalition_uid
+    - votes
+    checks:
+    - saluran_ballots
+- id: saluran_stats_kdh_se14
+  name: Saluran stats, KDH SE-14
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-stats-kdh-se14
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - kdh
+    - se14
+    - stats
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballots_issued
+    - ballots_not_returned
+    - votes_rejected
+    - votes_valid
+    - voters_total
+    checks:
+    - saluran_stats
+- id: saluran_ballots_kdh_se13
+  name: Saluran ballots, KDH SE-13
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-ballots-kdh-se13
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - kdh
+    - se13
+    - ballots
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballot_order
+    - candidate_uid
+    - party_uid
+    - coalition_uid
+    - votes
+    checks:
+    - saluran_ballots
+- id: saluran_stats_kdh_se13
+  name: Saluran stats, KDH SE-13
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-stats-kdh-se13
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - kdh
+    - se13
+    - stats
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballots_issued
+    - ballots_not_returned
+    - votes_rejected
+    - votes_valid
+    - voters_total
+    checks:
+    - saluran_stats
+- id: saluran_ballots_kdh_se12
+  name: Saluran ballots, KDH SE-12
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-ballots-kdh-se12
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - kdh
+    - se12
+    - ballots
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballot_order
+    - candidate_uid
+    - party_uid
+    - coalition_uid
+    - votes
+    checks:
+    - saluran_ballots
+- id: saluran_stats_kdh_se12
+  name: Saluran stats, KDH SE-12
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-stats-kdh-se12
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - kdh
+    - se12
+    - stats
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballots_issued
+    - ballots_not_returned
+    - votes_rejected
+    - votes_valid
+    - voters_total
+    checks:
+    - saluran_stats
+- id: saluran_ballots_ktn_se15
+  name: Saluran ballots, KTN SE-15
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-ballots-ktn-se15
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - ktn
+    - se15
+    - ballots
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballot_order
+    - candidate_uid
+    - party_uid
+    - coalition_uid
+    - votes
+    checks:
+    - saluran_ballots
+- id: saluran_stats_ktn_se15
+  name: Saluran stats, KTN SE-15
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-stats-ktn-se15
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - ktn
+    - se15
+    - stats
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballots_issued
+    - ballots_not_returned
+    - votes_rejected
+    - votes_valid
+    - voters_total
+    checks:
+    - saluran_stats
+- id: saluran_ballots_ktn_se14
+  name: Saluran ballots, KTN SE-14
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-ballots-ktn-se14
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - ktn
+    - se14
+    - ballots
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballot_order
+    - candidate_uid
+    - party_uid
+    - coalition_uid
+    - votes
+    checks:
+    - saluran_ballots
+- id: saluran_stats_ktn_se14
+  name: Saluran stats, KTN SE-14
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-stats-ktn-se14
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - ktn
+    - se14
+    - stats
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballots_issued
+    - ballots_not_returned
+    - votes_rejected
+    - votes_valid
+    - voters_total
+    checks:
+    - saluran_stats
+- id: saluran_ballots_ktn_se13
+  name: Saluran ballots, KTN SE-13
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-ballots-ktn-se13
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - ktn
+    - se13
+    - ballots
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballot_order
+    - candidate_uid
+    - party_uid
+    - coalition_uid
+    - votes
+    checks:
+    - saluran_ballots
+- id: saluran_stats_ktn_se13
+  name: Saluran stats, KTN SE-13
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-stats-ktn-se13
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - ktn
+    - se13
+    - stats
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballots_issued
+    - ballots_not_returned
+    - votes_rejected
+    - votes_valid
+    - voters_total
+    checks:
+    - saluran_stats
+- id: saluran_ballots_ktn_se12
+  name: Saluran ballots, KTN SE-12
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-ballots-ktn-se12
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - ktn
+    - se12
+    - ballots
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballot_order
+    - candidate_uid
+    - party_uid
+    - coalition_uid
+    - votes
+    checks:
+    - saluran_ballots
+- id: saluran_stats_ktn_se12
+  name: Saluran stats, KTN SE-12
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-stats-ktn-se12
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - ktn
+    - se12
+    - stats
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballots_issued
+    - ballots_not_returned
+    - votes_rejected
+    - votes_valid
+    - voters_total
+    checks:
+    - saluran_stats
+- id: saluran_ballots_trg_se15
+  name: Saluran ballots, TRG SE-15
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-ballots-trg-se15
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - trg
+    - se15
+    - ballots
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballot_order
+    - candidate_uid
+    - party_uid
+    - coalition_uid
+    - votes
+    checks:
+    - saluran_ballots
+- id: saluran_stats_trg_se15
+  name: Saluran stats, TRG SE-15
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-stats-trg-se15
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - trg
+    - se15
+    - stats
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballots_issued
+    - ballots_not_returned
+    - votes_rejected
+    - votes_valid
+    - voters_total
+    checks:
+    - saluran_stats
+- id: saluran_ballots_trg_se14
+  name: Saluran ballots, TRG SE-14
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-ballots-trg-se14
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - trg
+    - se14
+    - ballots
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballot_order
+    - candidate_uid
+    - party_uid
+    - coalition_uid
+    - votes
+    checks:
+    - saluran_ballots
+- id: saluran_stats_trg_se14
+  name: Saluran stats, TRG SE-14
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-stats-trg-se14
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - trg
+    - se14
+    - stats
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballots_issued
+    - ballots_not_returned
+    - votes_rejected
+    - votes_valid
+    - voters_total
+    checks:
+    - saluran_stats
+- id: saluran_ballots_trg_se13
+  name: Saluran ballots, TRG SE-13
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-ballots-trg-se13
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - trg
+    - se13
+    - ballots
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballot_order
+    - candidate_uid
+    - party_uid
+    - coalition_uid
+    - votes
+    checks:
+    - saluran_ballots
+- id: saluran_stats_trg_se13
+  name: Saluran stats, TRG SE-13
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-stats-trg-se13
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - trg
+    - se13
+    - stats
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballots_issued
+    - ballots_not_returned
+    - votes_rejected
+    - votes_valid
+    - voters_total
+    checks:
+    - saluran_stats
+- id: saluran_ballots_trg_se12
+  name: Saluran ballots, TRG SE-12
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-ballots-trg-se12
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - trg
+    - se12
+    - ballots
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballot_order
+    - candidate_uid
+    - party_uid
+    - coalition_uid
+    - votes
+    checks:
+    - saluran_ballots
+- id: saluran_stats_trg_se12
+  name: Saluran stats, TRG SE-12
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-stats-trg-se12
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - trg
+    - se12
+    - stats
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballots_issued
+    - ballots_not_returned
+    - votes_rejected
+    - votes_valid
+    - voters_total
+    checks:
+    - saluran_stats
+- id: saluran_ballots_png_se15
+  name: Saluran ballots, PNG SE-15
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-ballots-png-se15
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - png
+    - se15
+    - ballots
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballot_order
+    - candidate_uid
+    - party_uid
+    - coalition_uid
+    - votes
+    checks:
+    - saluran_ballots
+- id: saluran_stats_png_se15
+  name: Saluran stats, PNG SE-15
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-stats-png-se15
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - png
+    - se15
+    - stats
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballots_issued
+    - ballots_not_returned
+    - votes_rejected
+    - votes_valid
+    - voters_total
+    checks:
+    - saluran_stats
+- id: saluran_ballots_png_se14
+  name: Saluran ballots, PNG SE-14
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-ballots-png-se14
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - png
+    - se14
+    - ballots
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballot_order
+    - candidate_uid
+    - party_uid
+    - coalition_uid
+    - votes
+    checks:
+    - saluran_ballots
+- id: saluran_stats_png_se14
+  name: Saluran stats, PNG SE-14
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-stats-png-se14
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - png
+    - se14
+    - stats
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballots_issued
+    - ballots_not_returned
+    - votes_rejected
+    - votes_valid
+    - voters_total
+    checks:
+    - saluran_stats
+- id: saluran_ballots_png_se13
+  name: Saluran ballots, PNG SE-13
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-ballots-png-se13
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - png
+    - se13
+    - ballots
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballot_order
+    - candidate_uid
+    - party_uid
+    - coalition_uid
+    - votes
+    checks:
+    - saluran_ballots
+- id: saluran_stats_png_se13
+  name: Saluran stats, PNG SE-13
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-stats-png-se13
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - png
+    - se13
+    - stats
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballots_issued
+    - ballots_not_returned
+    - votes_rejected
+    - votes_valid
+    - voters_total
+    checks:
+    - saluran_stats
+- id: saluran_ballots_png_se12
+  name: Saluran ballots, PNG SE-12
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-ballots-png-se12
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - png
+    - se12
+    - ballots
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballot_order
+    - candidate_uid
+    - party_uid
+    - coalition_uid
+    - votes
+    checks:
+    - saluran_ballots
+- id: saluran_stats_png_se12
+  name: Saluran stats, PNG SE-12
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-stats-png-se12
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - png
+    - se12
+    - stats
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballots_issued
+    - ballots_not_returned
+    - votes_rejected
+    - votes_valid
+    - voters_total
+    checks:
+    - saluran_stats
+- id: saluran_ballots_prk_se15
+  name: Saluran ballots, PRK SE-15
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-ballots-prk-se15
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - prk
+    - se15
+    - ballots
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballot_order
+    - candidate_uid
+    - party_uid
+    - coalition_uid
+    - votes
+    checks:
+    - saluran_ballots
+- id: saluran_stats_prk_se15
+  name: Saluran stats, PRK SE-15
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-stats-prk-se15
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - prk
+    - se15
+    - stats
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballots_issued
+    - ballots_not_returned
+    - votes_rejected
+    - votes_valid
+    - voters_total
+    checks:
+    - saluran_stats
+- id: saluran_ballots_prk_se14
+  name: Saluran ballots, PRK SE-14
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-ballots-prk-se14
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - prk
+    - se14
+    - ballots
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballot_order
+    - candidate_uid
+    - party_uid
+    - coalition_uid
+    - votes
+    checks:
+    - saluran_ballots
+- id: saluran_stats_prk_se14
+  name: Saluran stats, PRK SE-14
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-stats-prk-se14
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - prk
+    - se14
+    - stats
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballots_issued
+    - ballots_not_returned
+    - votes_rejected
+    - votes_valid
+    - voters_total
+    checks:
+    - saluran_stats
+- id: saluran_ballots_prk_se13
+  name: Saluran ballots, PRK SE-13
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-ballots-prk-se13
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - prk
+    - se13
+    - ballots
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballot_order
+    - candidate_uid
+    - party_uid
+    - coalition_uid
+    - votes
+    checks:
+    - saluran_ballots
+- id: saluran_stats_prk_se13
+  name: Saluran stats, PRK SE-13
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-stats-prk-se13
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - prk
+    - se13
+    - stats
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballots_issued
+    - ballots_not_returned
+    - votes_rejected
+    - votes_valid
+    - voters_total
+    checks:
+    - saluran_stats
+- id: saluran_ballots_prk_se12
+  name: Saluran ballots, PRK SE-12
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-ballots-prk-se12
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - prk
+    - se12
+    - ballots
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballot_order
+    - candidate_uid
+    - party_uid
+    - coalition_uid
+    - votes
+    checks:
+    - saluran_ballots
+- id: saluran_stats_prk_se12
+  name: Saluran stats, PRK SE-12
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-stats-prk-se12
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - prk
+    - se12
+    - stats
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballots_issued
+    - ballots_not_returned
+    - votes_rejected
+    - votes_valid
+    - voters_total
+    checks:
+    - saluran_stats
+- id: saluran_ballots_phg_se15
+  name: Saluran ballots, PHG SE-15
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-ballots-phg-se15
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - phg
+    - se15
+    - ballots
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballot_order
+    - candidate_uid
+    - party_uid
+    - coalition_uid
+    - votes
+    checks:
+    - saluran_ballots
+- id: saluran_stats_phg_se15
+  name: Saluran stats, PHG SE-15
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-stats-phg-se15
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - phg
+    - se15
+    - stats
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballots_issued
+    - ballots_not_returned
+    - votes_rejected
+    - votes_valid
+    - voters_total
+    checks:
+    - saluran_stats
+- id: saluran_ballots_phg_se14
+  name: Saluran ballots, PHG SE-14
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-ballots-phg-se14
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - phg
+    - se14
+    - ballots
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballot_order
+    - candidate_uid
+    - party_uid
+    - coalition_uid
+    - votes
+    checks:
+    - saluran_ballots
+- id: saluran_stats_phg_se14
+  name: Saluran stats, PHG SE-14
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-stats-phg-se14
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - phg
+    - se14
+    - stats
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballots_issued
+    - ballots_not_returned
+    - votes_rejected
+    - votes_valid
+    - voters_total
+    checks:
+    - saluran_stats
+- id: saluran_ballots_phg_se13
+  name: Saluran ballots, PHG SE-13
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-ballots-phg-se13
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - phg
+    - se13
+    - ballots
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballot_order
+    - candidate_uid
+    - party_uid
+    - coalition_uid
+    - votes
+    checks:
+    - saluran_ballots
+- id: saluran_stats_phg_se13
+  name: Saluran stats, PHG SE-13
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-stats-phg-se13
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - phg
+    - se13
+    - stats
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballots_issued
+    - ballots_not_returned
+    - votes_rejected
+    - votes_valid
+    - voters_total
+    checks:
+    - saluran_stats
+- id: saluran_ballots_phg_se12
+  name: Saluran ballots, PHG SE-12
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-ballots-phg-se12
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - phg
+    - se12
+    - ballots
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballot_order
+    - candidate_uid
+    - party_uid
+    - coalition_uid
+    - votes
+    checks:
+    - saluran_ballots
+- id: saluran_stats_phg_se12
+  name: Saluran stats, PHG SE-12
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-stats-phg-se12
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - phg
+    - se12
+    - stats
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballots_issued
+    - ballots_not_returned
+    - votes_rejected
+    - votes_valid
+    - voters_total
+    checks:
+    - saluran_stats
+- id: saluran_ballots_sgr_se15
+  name: Saluran ballots, SGR SE-15
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-ballots-sgr-se15
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - sgr
+    - se15
+    - ballots
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballot_order
+    - candidate_uid
+    - party_uid
+    - coalition_uid
+    - votes
+    checks:
+    - saluran_ballots
+- id: saluran_stats_sgr_se15
+  name: Saluran stats, SGR SE-15
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-stats-sgr-se15
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - sgr
+    - se15
+    - stats
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballots_issued
+    - ballots_not_returned
+    - votes_rejected
+    - votes_valid
+    - voters_total
+    checks:
+    - saluran_stats
+- id: saluran_ballots_sgr_se14
+  name: Saluran ballots, SGR SE-14
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-ballots-sgr-se14
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - sgr
+    - se14
+    - ballots
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballot_order
+    - candidate_uid
+    - party_uid
+    - coalition_uid
+    - votes
+    checks:
+    - saluran_ballots
+- id: saluran_stats_sgr_se14
+  name: Saluran stats, SGR SE-14
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-stats-sgr-se14
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - sgr
+    - se14
+    - stats
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballots_issued
+    - ballots_not_returned
+    - votes_rejected
+    - votes_valid
+    - voters_total
+    checks:
+    - saluran_stats
+- id: saluran_ballots_sgr_se13
+  name: Saluran ballots, SGR SE-13
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-ballots-sgr-se13
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - sgr
+    - se13
+    - ballots
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballot_order
+    - candidate_uid
+    - party_uid
+    - coalition_uid
+    - votes
+    checks:
+    - saluran_ballots
+- id: saluran_stats_sgr_se13
+  name: Saluran stats, SGR SE-13
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-stats-sgr-se13
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - sgr
+    - se13
+    - stats
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballots_issued
+    - ballots_not_returned
+    - votes_rejected
+    - votes_valid
+    - voters_total
+    checks:
+    - saluran_stats
+- id: saluran_ballots_sgr_se12
+  name: Saluran ballots, SGR SE-12
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-ballots-sgr-se12
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - sgr
+    - se12
+    - ballots
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballot_order
+    - candidate_uid
+    - party_uid
+    - coalition_uid
+    - votes
+    checks:
+    - saluran_ballots
+- id: saluran_stats_sgr_se12
+  name: Saluran stats, SGR SE-12
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-stats-sgr-se12
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - sgr
+    - se12
+    - stats
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballots_issued
+    - ballots_not_returned
+    - votes_rejected
+    - votes_valid
+    - voters_total
+    checks:
+    - saluran_stats
+- id: saluran_ballots_nsn_se16
+  name: Saluran ballots, NSN SE-16
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-ballots-nsn-se16
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - nsn
+    - se16
+    - ballots
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballot_order
+    - candidate_uid
+    - party_uid
+    - coalition_uid
+    - votes
+    checks:
+    - saluran_ballots
+- id: saluran_stats_nsn_se16
+  name: Saluran stats, NSN SE-16
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-stats-nsn-se16
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - nsn
+    - se16
+    - stats
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballots_issued
+    - ballots_not_returned
+    - votes_rejected
+    - votes_valid
+    - voters_total
+    checks:
+    - saluran_stats
+- id: saluran_ballots_nsn_se15
+  name: Saluran ballots, NSN SE-15
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-ballots-nsn-se15
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - nsn
+    - se15
+    - ballots
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballot_order
+    - candidate_uid
+    - party_uid
+    - coalition_uid
+    - votes
+    checks:
+    - saluran_ballots
+- id: saluran_stats_nsn_se15
+  name: Saluran stats, NSN SE-15
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-stats-nsn-se15
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - nsn
+    - se15
+    - stats
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballots_issued
+    - ballots_not_returned
+    - votes_rejected
+    - votes_valid
+    - voters_total
+    checks:
+    - saluran_stats
+- id: saluran_ballots_nsn_se14
+  name: Saluran ballots, NSN SE-14
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-ballots-nsn-se14
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - nsn
+    - se14
+    - ballots
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballot_order
+    - candidate_uid
+    - party_uid
+    - coalition_uid
+    - votes
+    checks:
+    - saluran_ballots
+- id: saluran_stats_nsn_se14
+  name: Saluran stats, NSN SE-14
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-stats-nsn-se14
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - nsn
+    - se14
+    - stats
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballots_issued
+    - ballots_not_returned
+    - votes_rejected
+    - votes_valid
+    - voters_total
+    checks:
+    - saluran_stats
+- id: saluran_ballots_nsn_se13
+  name: Saluran ballots, NSN SE-13
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-ballots-nsn-se13
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - nsn
+    - se13
+    - ballots
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballot_order
+    - candidate_uid
+    - party_uid
+    - coalition_uid
+    - votes
+    checks:
+    - saluran_ballots
+- id: saluran_stats_nsn_se13
+  name: Saluran stats, NSN SE-13
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-stats-nsn-se13
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - nsn
+    - se13
+    - stats
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballots_issued
+    - ballots_not_returned
+    - votes_rejected
+    - votes_valid
+    - voters_total
+    checks:
+    - saluran_stats
+- id: saluran_ballots_nsn_se12
+  name: Saluran ballots, NSN SE-12
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-ballots-nsn-se12
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - nsn
+    - se12
+    - ballots
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballot_order
+    - candidate_uid
+    - party_uid
+    - coalition_uid
+    - votes
+    checks:
+    - saluran_ballots
+- id: saluran_stats_nsn_se12
+  name: Saluran stats, NSN SE-12
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-stats-nsn-se12
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - nsn
+    - se12
+    - stats
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballots_issued
+    - ballots_not_returned
+    - votes_rejected
+    - votes_valid
+    - voters_total
+    checks:
+    - saluran_stats
+- id: saluran_ballots_mlk_se15
+  name: Saluran ballots, MLK SE-15
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-ballots-mlk-se15
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - mlk
+    - se15
+    - ballots
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballot_order
+    - candidate_uid
+    - party_uid
+    - coalition_uid
+    - votes
+    checks:
+    - saluran_ballots
+- id: saluran_stats_mlk_se15
+  name: Saluran stats, MLK SE-15
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-stats-mlk-se15
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - mlk
+    - se15
+    - stats
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballots_issued
+    - ballots_not_returned
+    - votes_rejected
+    - votes_valid
+    - voters_total
+    checks:
+    - saluran_stats
+- id: saluran_ballots_mlk_se14
+  name: Saluran ballots, MLK SE-14
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-ballots-mlk-se14
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - mlk
+    - se14
+    - ballots
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballot_order
+    - candidate_uid
+    - party_uid
+    - coalition_uid
+    - votes
+    checks:
+    - saluran_ballots
+- id: saluran_stats_mlk_se14
+  name: Saluran stats, MLK SE-14
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-stats-mlk-se14
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - mlk
+    - se14
+    - stats
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballots_issued
+    - ballots_not_returned
+    - votes_rejected
+    - votes_valid
+    - voters_total
+    checks:
+    - saluran_stats
+- id: saluran_ballots_mlk_se13
+  name: Saluran ballots, MLK SE-13
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-ballots-mlk-se13
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - mlk
+    - se13
+    - ballots
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballot_order
+    - candidate_uid
+    - party_uid
+    - coalition_uid
+    - votes
+    checks:
+    - saluran_ballots
+- id: saluran_stats_mlk_se13
+  name: Saluran stats, MLK SE-13
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-stats-mlk-se13
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - mlk
+    - se13
+    - stats
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballots_issued
+    - ballots_not_returned
+    - votes_rejected
+    - votes_valid
+    - voters_total
+    checks:
+    - saluran_stats
+- id: saluran_ballots_mlk_se12
+  name: Saluran ballots, MLK SE-12
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-ballots-mlk-se12
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - mlk
+    - se12
+    - ballots
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballot_order
+    - candidate_uid
+    - party_uid
+    - coalition_uid
+    - votes
+    checks:
+    - saluran_ballots
+- id: saluran_stats_mlk_se12
+  name: Saluran stats, MLK SE-12
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-stats-mlk-se12
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - mlk
+    - se12
+    - stats
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballots_issued
+    - ballots_not_returned
+    - votes_rejected
+    - votes_valid
+    - voters_total
+    checks:
+    - saluran_stats
+- id: saluran_ballots_jhr_se16
+  name: Saluran ballots, JHR SE-16
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-ballots-jhr-se16
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - jhr
+    - se16
+    - ballots
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballot_order
+    - candidate_uid
+    - party_uid
+    - coalition_uid
+    - votes
+    checks:
+    - saluran_ballots
+- id: saluran_stats_jhr_se16
+  name: Saluran stats, JHR SE-16
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-stats-jhr-se16
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - jhr
+    - se16
+    - stats
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballots_issued
+    - ballots_not_returned
+    - votes_rejected
+    - votes_valid
+    - voters_total
+    checks:
+    - saluran_stats
+- id: saluran_ballots_jhr_se15
+  name: Saluran ballots, JHR SE-15
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-ballots-jhr-se15
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - jhr
+    - se15
+    - ballots
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballot_order
+    - candidate_uid
+    - party_uid
+    - coalition_uid
+    - votes
+    checks:
+    - saluran_ballots
+- id: saluran_stats_jhr_se15
+  name: Saluran stats, JHR SE-15
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-stats-jhr-se15
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - jhr
+    - se15
+    - stats
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballots_issued
+    - ballots_not_returned
+    - votes_rejected
+    - votes_valid
+    - voters_total
+    checks:
+    - saluran_stats
+- id: saluran_ballots_jhr_se14
+  name: Saluran ballots, JHR SE-14
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-ballots-jhr-se14
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - jhr
+    - se14
+    - ballots
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballot_order
+    - candidate_uid
+    - party_uid
+    - coalition_uid
+    - votes
+    checks:
+    - saluran_ballots
+- id: saluran_stats_jhr_se14
+  name: Saluran stats, JHR SE-14
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-stats-jhr-se14
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - jhr
+    - se14
+    - stats
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballots_issued
+    - ballots_not_returned
+    - votes_rejected
+    - votes_valid
+    - voters_total
+    checks:
+    - saluran_stats
+- id: saluran_ballots_jhr_se13
+  name: Saluran ballots, JHR SE-13
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-ballots-jhr-se13
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - jhr
+    - se13
+    - ballots
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballot_order
+    - candidate_uid
+    - party_uid
+    - coalition_uid
+    - votes
+    checks:
+    - saluran_ballots
+- id: saluran_stats_jhr_se13
+  name: Saluran stats, JHR SE-13
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-stats-jhr-se13
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - jhr
+    - se13
+    - stats
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballots_issued
+    - ballots_not_returned
+    - votes_rejected
+    - votes_valid
+    - voters_total
+    checks:
+    - saluran_stats
+- id: saluran_ballots_jhr_se12
+  name: Saluran ballots, JHR SE-12
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-ballots-jhr-se12
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - jhr
+    - se12
+    - ballots
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballot_order
+    - candidate_uid
+    - party_uid
+    - coalition_uid
+    - votes
+    checks:
+    - saluran_ballots
+- id: saluran_stats_jhr_se12
+  name: Saluran stats, JHR SE-12
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-stats-jhr-se12
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - jhr
+    - se12
+    - stats
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballots_issued
+    - ballots_not_returned
+    - votes_rejected
+    - votes_valid
+    - voters_total
+    checks:
+    - saluran_stats
+- id: saluran_ballots_sbh_se15
+  name: Saluran ballots, SBH SE-15
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-ballots-sbh-se15
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - sbh
+    - se15
+    - ballots
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballot_order
+    - candidate_uid
+    - party_uid
+    - coalition_uid
+    - votes
+    checks:
+    - saluran_ballots
+- id: saluran_stats_sbh_se15
+  name: Saluran stats, SBH SE-15
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-stats-sbh-se15
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - sbh
+    - se15
+    - stats
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballots_issued
+    - ballots_not_returned
+    - votes_rejected
+    - votes_valid
+    - voters_total
+    checks:
+    - saluran_stats
+- id: saluran_ballots_sbh_se14
+  name: Saluran ballots, SBH SE-14
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-ballots-sbh-se14
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - sbh
+    - se14
+    - ballots
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballot_order
+    - candidate_uid
+    - party_uid
+    - coalition_uid
+    - votes
+    checks:
+    - saluran_ballots
+- id: saluran_stats_sbh_se14
+  name: Saluran stats, SBH SE-14
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-stats-sbh-se14
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - sbh
+    - se14
+    - stats
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballots_issued
+    - ballots_not_returned
+    - votes_rejected
+    - votes_valid
+    - voters_total
+    checks:
+    - saluran_stats
+- id: saluran_ballots_sbh_se13
+  name: Saluran ballots, SBH SE-13
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-ballots-sbh-se13
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - sbh
+    - se13
+    - ballots
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballot_order
+    - candidate_uid
+    - party_uid
+    - coalition_uid
+    - votes
+    checks:
+    - saluran_ballots
+- id: saluran_stats_sbh_se13
+  name: Saluran stats, SBH SE-13
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-stats-sbh-se13
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - sbh
+    - se13
+    - stats
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballots_issued
+    - ballots_not_returned
+    - votes_rejected
+    - votes_valid
+    - voters_total
+    checks:
+    - saluran_stats
+- id: saluran_ballots_sbh_se12
+  name: Saluran ballots, SBH SE-12
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-ballots-sbh-se12
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - sbh
+    - se12
+    - ballots
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballot_order
+    - candidate_uid
+    - party_uid
+    - coalition_uid
+    - votes
+    checks:
+    - saluran_ballots
+- id: saluran_stats_sbh_se12
+  name: Saluran stats, SBH SE-12
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-stats-sbh-se12
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - sbh
+    - se12
+    - stats
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballots_issued
+    - ballots_not_returned
+    - votes_rejected
+    - votes_valid
+    - voters_total
+    checks:
+    - saluran_stats
+- id: saluran_ballots_sbh_se11
+  name: Saluran ballots, SBH SE-11
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-ballots-sbh-se11
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - sbh
+    - se11
+    - ballots
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballot_order
+    - candidate_uid
+    - party_uid
+    - coalition_uid
+    - votes
+    checks:
+    - saluran_ballots
+- id: saluran_stats_sbh_se11
+  name: Saluran stats, SBH SE-11
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-stats-sbh-se11
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - sbh
+    - se11
+    - stats
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballots_issued
+    - ballots_not_returned
+    - votes_rejected
+    - votes_valid
+    - voters_total
+    checks:
+    - saluran_stats
+- id: saluran_ballots_swk_se12
+  name: Saluran ballots, SWK SE-12
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-ballots-swk-se12
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - swk
+    - se12
+    - ballots
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballot_order
+    - candidate_uid
+    - party_uid
+    - coalition_uid
+    - votes
+    checks:
+    - saluran_ballots
+- id: saluran_stats_swk_se12
+  name: Saluran stats, SWK SE-12
+  publisher: ElectionData.MY
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/saluran-stats-swk-se12
+  method: resolve_page
+  resolve:
+    link_pattern: https://lake\.electiondata\.my/results_saluran/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - swk
+    - se12
+    - stats
+  validate:
+    format: parquet
+    min_rows: 100
+    required_columns:
+    - date
+    - election
+    - state
+    - seat
+    - dm
+    - pm
+    - saluran
+    - ballots_issued
+    - ballots_not_returned
+    - votes_rejected
+    - votes_valid
+    - voters_total
+    checks:
+    - saluran_stats
+- id: spr_results_official
+  name: SPR official results files (PRU, PRN, PRK)
+  publisher: Suruhanjaya Pilihan Raya (SPR)
+  category: elections
+  priority: P1
+  audit_status: V3
+  licence: Government open data (check portal terms)
+  page_url: https://opendata.spr.gov.my/katalog
+  method: manual
+  validate:
+    format: auto
+  notes: The SPR portal is script-rendered and has no documented API. Download files by hand in your browser, put them in
+    data/manual_inbox/<this id>/, then run the collector to register them.
+- id: spr_voter_statistics
+  name: SPR registered voter statistics (aggregate, by state/sex/age)
+  publisher: Suruhanjaya Pilihan Raya (SPR)
+  category: elections
+  priority: P1
+  audit_status: V3
+  licence: Government open data (check portal terms)
+  page_url: https://opendata.spr.gov.my/katalog
+  method: manual
+  validate:
+    format: auto
+  notes: The SPR portal is script-rendered and has no documented API. Download files by hand in your browser, put them in
+    data/manual_inbox/<this id>/, then run the collector to register them.
+- id: spr_boundaries_kmz
+  name: SPR KMZ boundaries (222 parliament, 600 DUN)
+  publisher: Suruhanjaya Pilihan Raya (SPR)
+  category: boundaries
+  priority: P1
+  audit_status: V3
+  licence: Government open data (check portal terms)
+  page_url: https://opendata.spr.gov.my/katalog
+  method: manual
+  validate:
+    format: auto
+  notes: The SPR portal is script-rendered and has no documented API. Download files by hand in your browser, put them in
+    data/manual_inbox/<this id>/, then run the collector to register them.
+- id: spr_gazette_pdf
+  name: SPR gazetted results (PDF), for validation samples
+  publisher: Suruhanjaya Pilihan Raya (SPR)
+  category: elections
+  priority: P2
+  audit_status: V3
+  licence: Government open data (check portal terms)
+  page_url: https://opendata.spr.gov.my/katalog
+  method: manual
+  validate:
+    format: auto
+  notes: The SPR portal is script-rendered and has no documented API. Download files by hand in your browser, put them in
+    data/manual_inbox/<this id>/, then run the collector to register them.
+- id: dosm_population_parlimen
+  name: 'Population by parliament: sex, age, ethnicity'
+  publisher: Department of Statistics Malaysia (OpenDOSM)
+  category: demographic
+  priority: P1
+  audit_status: V2
+  licence: Open (data.gov.my terms)
+  page_url: https://open.dosm.gov.my/data-catalogue/population_parlimen
+  method: http
+  urls:
+  - https://storage.dosm.gov.my/population/population_parlimen.parquet
+  validate:
+    format: parquet
+    min_rows: 222
+    required_columns:
+    - date
+    - state
+    - parlimen
+    - sex
+    - age
+    - ethnicity
+    - population
+- id: dosm_population_dun
+  name: 'Population by DUN: sex, age, ethnicity'
+  publisher: Department of Statistics Malaysia (OpenDOSM)
+  category: demographic
+  priority: P1
+  audit_status: V2
+  licence: Open (data.gov.my terms)
+  page_url: https://open.dosm.gov.my/data-catalogue/population_dun
+  method: http
+  urls:
+  - https://storage.dosm.gov.my/population/population_dun.parquet
+  validate:
+    format: parquet
+    min_rows: 600
+    required_columns:
+    - date
+    - state
+    - parlimen
+    - dun
+    - sex
+    - age
+    - ethnicity
+    - population
+- id: dosm_hh_income_parlimen
+  name: Household income by parliament
+  publisher: Department of Statistics Malaysia (OpenDOSM)
+  category: socioeconomic
+  priority: P1
+  audit_status: V2
+  licence: Open (data.gov.my terms)
+  page_url: https://open.dosm.gov.my/data-catalogue/hh_income_parlimen
+  method: http
+  urls:
+  - https://storage.dosm.gov.my/hies/hh_income_parlimen.parquet
+  validate:
+    format: parquet
+    min_rows: 222
+    required_columns:
+    - state
+    - parlimen
+    - date
+    - income_mean
+    - income_median
+- id: dosm_hh_income_dun
+  name: Household income by DUN
+  publisher: Department of Statistics Malaysia (OpenDOSM)
+  category: socioeconomic
+  priority: P1
+  audit_status: V2
+  licence: Open (data.gov.my terms)
+  page_url: https://open.dosm.gov.my/data-catalogue/hh_income_dun
+  method: http
+  urls:
+  - https://storage.dosm.gov.my/hies/hh_income_dun.parquet
+  validate:
+    format: parquet
+    min_rows: 600
+    required_columns:
+    - state
+    - parlimen
+    - dun
+    - date
+    - income_mean
+    - income_median
+- id: dosm_hh_poverty_parlimen
+  name: Absolute poverty by parliament
+  publisher: Department of Statistics Malaysia (OpenDOSM)
+  category: socioeconomic
+  priority: P1
+  audit_status: V3
+  licence: Open (data.gov.my terms)
+  page_url: https://open.dosm.gov.my/data-catalogue/hh_poverty_parlimen
+  method: resolve_page
+  resolve:
+    link_pattern: https://storage\.dosm\.gov\.my/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - hh_poverty_parlimen
+  validate:
+    format: parquet
+    min_rows: 222
+    required_columns:
+    - state
+    - parlimen
+    - date
+- id: dosm_hh_poverty_dun
+  name: Absolute poverty by DUN
+  publisher: Department of Statistics Malaysia (OpenDOSM)
+  category: socioeconomic
+  priority: P1
+  audit_status: V2
+  licence: Open (data.gov.my terms)
+  page_url: https://open.dosm.gov.my/data-catalogue/hh_poverty_dun
+  method: http
+  urls:
+  - https://storage.dosm.gov.my/hies/hh_poverty_dun.parquet
+  validate:
+    format: parquet
+    min_rows: 600
+    required_columns:
+    - state
+    - parlimen
+    - dun
+    - date
+    - poverty_absolute
+- id: dosm_hh_inequality_parlimen
+  name: Gini by parliament
+  publisher: Department of Statistics Malaysia (OpenDOSM)
+  category: socioeconomic
+  priority: P2
+  audit_status: V3
+  licence: Open (data.gov.my terms)
+  page_url: https://open.dosm.gov.my/data-catalogue/hh_inequality_parlimen
+  method: resolve_page
+  resolve:
+    link_pattern: https://storage\.dosm\.gov\.my/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - hh_inequality_parlimen
+  validate:
+    format: parquet
+    min_rows: 222
+    required_columns:
+    - state
+    - parlimen
+    - date
+- id: dosm_hh_inequality_dun
+  name: Gini by DUN
+  publisher: Department of Statistics Malaysia (OpenDOSM)
+  category: socioeconomic
+  priority: P2
+  audit_status: V2
+  licence: Open (data.gov.my terms)
+  page_url: https://open.dosm.gov.my/data-catalogue/hh_inequality_dun
+  method: http
+  urls:
+  - https://storage.dosm.gov.my/hies/hh_inequality_dun.parquet
+  validate:
+    format: parquet
+    min_rows: 600
+    required_columns:
+    - state
+    - parlimen
+    - dun
+    - date
+    - gini
+- id: dosm_hh_expenditure_parlimen
+  name: Household expenditure by parliament
+  publisher: Department of Statistics Malaysia (OpenDOSM)
+  category: socioeconomic
+  priority: P2
+  audit_status: V3
+  licence: Open (data.gov.my terms)
+  page_url: https://open.dosm.gov.my/data-catalogue/hh_expenditure_parlimen
+  method: resolve_page
+  resolve:
+    link_pattern: https://storage\.dosm\.gov\.my/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - hh_expenditure_parlimen
+  validate:
+    format: parquet
+    min_rows: 222
+    required_columns:
+    - state
+    - parlimen
+    - date
+- id: dosm_hh_expenditure_dun
+  name: Household expenditure by DUN
+  publisher: Department of Statistics Malaysia (OpenDOSM)
+  category: socioeconomic
+  priority: P2
+  audit_status: V2
+  licence: Open (data.gov.my terms)
+  page_url: https://open.dosm.gov.my/data-catalogue/hh_expenditure_dun
+  method: http
+  urls:
+  - https://storage.dosm.gov.my/hies/hh_expenditure_dun.parquet
+  validate:
+    format: parquet
+    min_rows: 600
+    required_columns:
+    - state
+    - parlimen
+    - dun
+    - date
+    - expenditure
+- id: dosm_lfs_parlimen
+  name: Labour force by parliament
+  publisher: Department of Statistics Malaysia (OpenDOSM)
+  category: socioeconomic
+  priority: P2
+  audit_status: V3
+  licence: Open (data.gov.my terms)
+  page_url: https://open.dosm.gov.my/data-catalogue/lfs_parlimen
+  method: resolve_page
+  resolve:
+    link_pattern: https://storage\.dosm\.gov\.my/[^\"'\s<>\\]+\.parquet
+    match_tokens:
+    - lfs_parlimen
+  validate:
+    format: parquet
+    min_rows: 222
+    required_columns:
+    - state
+    - parlimen
+    - date
+- id: dosm_lfs_dun
+  name: Labour force by DUN
+  publisher: Department of Statistics Malaysia (OpenDOSM)
+  category: socioeconomic
+  priority: P2
+  audit_status: V2
+  licence: Open (data.gov.my terms)
+  page_url: https://open.dosm.gov.my/data-catalogue/lfs_dun
+  method: http
+  urls:
+  - https://storage.dosm.gov.my/labour/lfs_dun.parquet
+  validate:
+    format: parquet
+    min_rows: 600
+    required_columns:
+    - state
+    - parlimen
+    - dun
+    - date
+    - lf
+    - lf_employed
+    - lf_unemployed
+    - u_rate
+    - p_rate
+- id: boundary_sarawak_2026_parlimen
+  name: Sarawak 2026 parlimen boundaries
+  publisher: ElectionData.MY / MECo maps
+  category: boundaries
+  priority: P1
+  audit_status: V2
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/sarawak-2026-parlimen
+  method: http
+  urls:
+  - https://lake.electiondata.my/maps/delimitations/sarawak_2026_parlimen_p1.parquet
+  validate:
+    format: geoparquet
+    min_rows: 1
+    required_columns:
+    - state
+    - parlimen
+    - code_parlimen
+  notes: Proposal (first public display). Not gazetted; may change.
+- id: boundary_sabah_2019_parlimen
+  name: Sabah 2019 parlimen boundaries
+  publisher: ElectionData.MY / MECo maps
+  category: boundaries
+  priority: P1
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/sabah-2019-parlimen
+  method: resolve_page
+  resolve:
+    link_pattern: 'https://lake\.electiondata\.my/maps/delimitations/[A-Za-z0-9_-]+\.parquet(?![A-Za-z0-9_.-])'
+    match_tokens:
+    - sabah
+    - '2019'
+    - parlimen
+    - parquet
+  validate:
+    format: geoparquet
+    min_rows: 1
+    required_columns:
+    - state
+    - parlimen
+    - code_parlimen
+- id: boundary_peninsular_2018_parlimen
+  name: Peninsular 2018 parlimen boundaries
+  publisher: ElectionData.MY / MECo maps
+  category: boundaries
+  priority: P1
+  audit_status: V2
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/peninsular-2018-parlimen
+  method: http
+  urls:
+  - https://lake.electiondata.my/maps/delimitations/peninsular_2018_parlimen.parquet
+  validate:
+    format: geoparquet
+    min_rows: 1
+    required_columns:
+    - state
+    - parlimen
+    - code_parlimen
+- id: boundary_sarawak_2015_parlimen
+  name: Sarawak 2015 parlimen boundaries
+  publisher: ElectionData.MY / MECo maps
+  category: boundaries
+  priority: P1
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/sarawak-2015-parlimen
+  method: resolve_page
+  resolve:
+    link_pattern: 'https://lake\.electiondata\.my/maps/delimitations/[A-Za-z0-9_-]+\.parquet(?![A-Za-z0-9_.-])'
+    match_tokens:
+    - sarawak
+    - '2015'
+    - parlimen
+    - parquet
+  validate:
+    format: geoparquet
+    min_rows: 1
+    required_columns:
+    - state
+    - parlimen
+    - code_parlimen
+- id: boundary_sarawak_2005_parlimen
+  name: Sarawak 2005 parlimen boundaries
+  publisher: ElectionData.MY / MECo maps
+  category: boundaries
+  priority: P1
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/sarawak-2005-parlimen
+  method: resolve_page
+  resolve:
+    link_pattern: 'https://lake\.electiondata\.my/maps/delimitations/[A-Za-z0-9_-]+\.parquet(?![A-Za-z0-9_.-])'
+    match_tokens:
+    - sarawak
+    - '2005'
+    - parlimen
+    - parquet
+  validate:
+    format: geoparquet
+    min_rows: 1
+    required_columns:
+    - state
+    - parlimen
+    - code_parlimen
+- id: boundary_peninsular_2003_parlimen
+  name: Peninsular 2003 parlimen boundaries
+  publisher: ElectionData.MY / MECo maps
+  category: boundaries
+  priority: P1
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/peninsular-2003-parlimen
+  method: resolve_page
+  resolve:
+    link_pattern: 'https://lake\.electiondata\.my/maps/delimitations/[A-Za-z0-9_-]+\.parquet(?![A-Za-z0-9_.-])'
+    match_tokens:
+    - peninsular
+    - '2003'
+    - parlimen
+    - parquet
+  validate:
+    format: geoparquet
+    min_rows: 1
+    required_columns:
+    - state
+    - parlimen
+    - code_parlimen
+- id: boundary_sabah_2003_parlimen
+  name: Sabah 2003 parlimen boundaries
+  publisher: ElectionData.MY / MECo maps
+  category: boundaries
+  priority: P1
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/sabah-2003-parlimen
+  method: resolve_page
+  resolve:
+    link_pattern: 'https://lake\.electiondata\.my/maps/delimitations/[A-Za-z0-9_-]+\.parquet(?![A-Za-z0-9_.-])'
+    match_tokens:
+    - sabah
+    - '2003'
+    - parlimen
+    - parquet
+  validate:
+    format: geoparquet
+    min_rows: 1
+    required_columns:
+    - state
+    - parlimen
+    - code_parlimen
+- id: boundary_sarawak_1996_parlimen
+  name: Sarawak 1996 parlimen boundaries
+  publisher: ElectionData.MY / MECo maps
+  category: boundaries
+  priority: P1
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/sarawak-1996-parlimen
+  method: resolve_page
+  resolve:
+    link_pattern: 'https://lake\.electiondata\.my/maps/delimitations/[A-Za-z0-9_-]+\.parquet(?![A-Za-z0-9_.-])'
+    match_tokens:
+    - sarawak
+    - '1996'
+    - parlimen
+    - parquet
+  validate:
+    format: geoparquet
+    min_rows: 1
+    required_columns:
+    - state
+    - parlimen
+    - code_parlimen
+- id: boundary_peninsular_1994_parlimen
+  name: Peninsular 1994 parlimen boundaries
+  publisher: ElectionData.MY / MECo maps
+  category: boundaries
+  priority: P1
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/peninsular-1994-parlimen
+  method: resolve_page
+  resolve:
+    link_pattern: 'https://lake\.electiondata\.my/maps/delimitations/[A-Za-z0-9_-]+\.parquet(?![A-Za-z0-9_.-])'
+    match_tokens:
+    - peninsular
+    - '1994'
+    - parlimen
+    - parquet
+  validate:
+    format: geoparquet
+    min_rows: 1
+    required_columns:
+    - state
+    - parlimen
+    - code_parlimen
+- id: boundary_sabah_1994_parlimen
+  name: Sabah 1994 parlimen boundaries
+  publisher: ElectionData.MY / MECo maps
+  category: boundaries
+  priority: P1
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/sabah-1994-parlimen
+  method: resolve_page
+  resolve:
+    link_pattern: 'https://lake\.electiondata\.my/maps/delimitations/[A-Za-z0-9_-]+\.parquet(?![A-Za-z0-9_.-])'
+    match_tokens:
+    - sabah
+    - '1994'
+    - parlimen
+    - parquet
+  validate:
+    format: geoparquet
+    min_rows: 1
+    required_columns:
+    - state
+    - parlimen
+    - code_parlimen
+- id: boundary_sarawak_1987_parlimen
+  name: Sarawak 1987 parlimen boundaries
+  publisher: ElectionData.MY / MECo maps
+  category: boundaries
+  priority: P1
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/sarawak-1987-parlimen
+  method: resolve_page
+  resolve:
+    link_pattern: 'https://lake\.electiondata\.my/maps/delimitations/[A-Za-z0-9_-]+\.parquet(?![A-Za-z0-9_.-])'
+    match_tokens:
+    - sarawak
+    - '1987'
+    - parlimen
+    - parquet
+  validate:
+    format: geoparquet
+    min_rows: 1
+    required_columns:
+    - state
+    - parlimen
+    - code_parlimen
+- id: boundary_peninsular_1984_parlimen
+  name: Peninsular 1984 parlimen boundaries
+  publisher: ElectionData.MY / MECo maps
+  category: boundaries
+  priority: P1
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/peninsular-1984-parlimen
+  method: resolve_page
+  resolve:
+    link_pattern: 'https://lake\.electiondata\.my/maps/delimitations/[A-Za-z0-9_-]+\.parquet(?![A-Za-z0-9_.-])'
+    match_tokens:
+    - peninsular
+    - '1984'
+    - parlimen
+    - parquet
+  validate:
+    format: geoparquet
+    min_rows: 1
+    required_columns:
+    - state
+    - parlimen
+    - code_parlimen
+- id: boundary_sabah_1984_parlimen
+  name: Sabah 1984 parlimen boundaries
+  publisher: ElectionData.MY / MECo maps
+  category: boundaries
+  priority: P1
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/sabah-1984-parlimen
+  method: resolve_page
+  resolve:
+    link_pattern: 'https://lake\.electiondata\.my/maps/delimitations/[A-Za-z0-9_-]+\.parquet(?![A-Za-z0-9_.-])'
+    match_tokens:
+    - sabah
+    - '1984'
+    - parlimen
+    - parquet
+  validate:
+    format: geoparquet
+    min_rows: 1
+    required_columns:
+    - state
+    - parlimen
+    - code_parlimen
+- id: boundary_sarawak_1977_parlimen
+  name: Sarawak 1977 parlimen boundaries
+  publisher: ElectionData.MY / MECo maps
+  category: boundaries
+  priority: P1
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/sarawak-1977-parlimen
+  method: resolve_page
+  resolve:
+    link_pattern: 'https://lake\.electiondata\.my/maps/delimitations/[A-Za-z0-9_-]+\.parquet(?![A-Za-z0-9_.-])'
+    match_tokens:
+    - sarawak
+    - '1977'
+    - parlimen
+    - parquet
+  validate:
+    format: geoparquet
+    min_rows: 1
+    required_columns:
+    - state
+    - parlimen
+    - code_parlimen
+- id: boundary_peninsular_1974_parlimen
+  name: Peninsular 1974 parlimen boundaries
+  publisher: ElectionData.MY / MECo maps
+  category: boundaries
+  priority: P1
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/peninsular-1974-parlimen
+  method: resolve_page
+  resolve:
+    link_pattern: 'https://lake\.electiondata\.my/maps/delimitations/[A-Za-z0-9_-]+\.parquet(?![A-Za-z0-9_.-])'
+    match_tokens:
+    - peninsular
+    - '1974'
+    - parlimen
+    - parquet
+  validate:
+    format: geoparquet
+    min_rows: 1
+    required_columns:
+    - state
+    - parlimen
+    - code_parlimen
+- id: boundary_sabah_1974_parlimen
+  name: Sabah 1974 parlimen boundaries
+  publisher: ElectionData.MY / MECo maps
+  category: boundaries
+  priority: P1
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/sabah-1974-parlimen
+  method: resolve_page
+  resolve:
+    link_pattern: 'https://lake\.electiondata\.my/maps/delimitations/[A-Za-z0-9_-]+\.parquet(?![A-Za-z0-9_.-])'
+    match_tokens:
+    - sabah
+    - '1974'
+    - parlimen
+    - parquet
+  validate:
+    format: geoparquet
+    min_rows: 1
+    required_columns:
+    - state
+    - parlimen
+    - code_parlimen
+- id: boundary_sarawak_1968_parlimen
+  name: Sarawak 1968 parlimen boundaries
+  publisher: ElectionData.MY / MECo maps
+  category: boundaries
+  priority: P1
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/sarawak-1968-parlimen
+  method: resolve_page
+  resolve:
+    link_pattern: 'https://lake\.electiondata\.my/maps/delimitations/[A-Za-z0-9_-]+\.parquet(?![A-Za-z0-9_.-])'
+    match_tokens:
+    - sarawak
+    - '1968'
+    - parlimen
+    - parquet
+  validate:
+    format: geoparquet
+    min_rows: 1
+    required_columns:
+    - state
+    - parlimen
+    - code_parlimen
+- id: boundary_sabah_1966_parlimen
+  name: Sabah 1966 parlimen boundaries
+  publisher: ElectionData.MY / MECo maps
+  category: boundaries
+  priority: P1
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/sabah-1966-parlimen
+  method: resolve_page
+  resolve:
+    link_pattern: 'https://lake\.electiondata\.my/maps/delimitations/[A-Za-z0-9_-]+\.parquet(?![A-Za-z0-9_.-])'
+    match_tokens:
+    - sabah
+    - '1966'
+    - parlimen
+    - parquet
+  validate:
+    format: geoparquet
+    min_rows: 1
+    required_columns:
+    - state
+    - parlimen
+    - code_parlimen
+- id: boundary_peninsular_1958_parlimen
+  name: Peninsular 1958 parlimen boundaries
+  publisher: ElectionData.MY / MECo maps
+  category: boundaries
+  priority: P1
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/peninsular-1958-parlimen
+  method: resolve_page
+  resolve:
+    link_pattern: 'https://lake\.electiondata\.my/maps/delimitations/[A-Za-z0-9_-]+\.parquet(?![A-Za-z0-9_.-])'
+    match_tokens:
+    - peninsular
+    - '1958'
+    - parlimen
+    - parquet
+  validate:
+    format: geoparquet
+    min_rows: 1
+    required_columns:
+    - state
+    - parlimen
+    - code_parlimen
+- id: boundary_peninsular_1954_parlimen
+  name: Peninsular 1954 parlimen boundaries
+  publisher: ElectionData.MY / MECo maps
+  category: boundaries
+  priority: P1
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/peninsular-1954-parlimen
+  method: resolve_page
+  resolve:
+    link_pattern: 'https://lake\.electiondata\.my/maps/delimitations/[A-Za-z0-9_-]+\.parquet(?![A-Za-z0-9_.-])'
+    match_tokens:
+    - peninsular
+    - '1954'
+    - parlimen
+    - parquet
+  validate:
+    format: geoparquet
+    min_rows: 1
+    required_columns:
+    - state
+    - parlimen
+    - code_parlimen
+- id: boundary_sarawak_2026_dun
+  name: Sarawak 2026 dun boundaries
+  publisher: ElectionData.MY / MECo maps
+  category: boundaries
+  priority: P1
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/sarawak-2026-dun
+  method: resolve_page
+  resolve:
+    link_pattern: 'https://lake\.electiondata\.my/maps/delimitations/[A-Za-z0-9_-]+\.parquet(?![A-Za-z0-9_.-])'
+    match_tokens:
+    - sarawak
+    - '2026'
+    - dun
+    - p1
+    - parquet
+  validate:
+    format: geoparquet
+    min_rows: 1
+    required_columns:
+    - state
+    - dun
+  notes: Proposal (first public display). Not gazetted; may change.
+- id: boundary_sabah_2019_dun
+  name: Sabah 2019 dun boundaries
+  publisher: ElectionData.MY / MECo maps
+  category: boundaries
+  priority: P1
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/sabah-2019-dun
+  method: resolve_page
+  resolve:
+    link_pattern: 'https://lake\.electiondata\.my/maps/delimitations/[A-Za-z0-9_-]+\.parquet(?![A-Za-z0-9_.-])'
+    match_tokens:
+    - sabah
+    - '2019'
+    - dun
+    - parquet
+  validate:
+    format: geoparquet
+    min_rows: 1
+    required_columns:
+    - state
+    - dun
+- id: boundary_peninsular_2018_dun
+  name: Peninsular 2018 dun boundaries
+  publisher: ElectionData.MY / MECo maps
+  category: boundaries
+  priority: P1
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/peninsular-2018-dun
+  method: resolve_page
+  resolve:
+    link_pattern: 'https://lake\.electiondata\.my/maps/delimitations/[A-Za-z0-9_-]+\.parquet(?![A-Za-z0-9_.-])'
+    match_tokens:
+    - peninsular
+    - '2018'
+    - dun
+    - parquet
+  validate:
+    format: geoparquet
+    min_rows: 1
+    required_columns:
+    - state
+    - dun
+- id: boundary_sarawak_2015_dun
+  name: Sarawak 2015 dun boundaries
+  publisher: ElectionData.MY / MECo maps
+  category: boundaries
+  priority: P1
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/sarawak-2015-dun
+  method: resolve_page
+  resolve:
+    link_pattern: 'https://lake\.electiondata\.my/maps/delimitations/[A-Za-z0-9_-]+\.parquet(?![A-Za-z0-9_.-])'
+    match_tokens:
+    - sarawak
+    - '2015'
+    - dun
+    - parquet
+  validate:
+    format: geoparquet
+    min_rows: 1
+    required_columns:
+    - state
+    - dun
+- id: boundary_sarawak_2005_dun
+  name: Sarawak 2005 dun boundaries
+  publisher: ElectionData.MY / MECo maps
+  category: boundaries
+  priority: P1
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/sarawak-2005-dun
+  method: resolve_page
+  resolve:
+    link_pattern: 'https://lake\.electiondata\.my/maps/delimitations/[A-Za-z0-9_-]+\.parquet(?![A-Za-z0-9_.-])'
+    match_tokens:
+    - sarawak
+    - '2005'
+    - dun
+    - parquet
+  validate:
+    format: geoparquet
+    min_rows: 1
+    required_columns:
+    - state
+    - dun
+- id: boundary_peninsular_2003_dun
+  name: Peninsular 2003 dun boundaries
+  publisher: ElectionData.MY / MECo maps
+  category: boundaries
+  priority: P1
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/peninsular-2003-dun
+  method: resolve_page
+  resolve:
+    link_pattern: 'https://lake\.electiondata\.my/maps/delimitations/[A-Za-z0-9_-]+\.parquet(?![A-Za-z0-9_.-])'
+    match_tokens:
+    - peninsular
+    - '2003'
+    - dun
+    - parquet
+  validate:
+    format: geoparquet
+    min_rows: 1
+    required_columns:
+    - state
+    - dun
+- id: boundary_sabah_2003_dun
+  name: Sabah 2003 dun boundaries
+  publisher: ElectionData.MY / MECo maps
+  category: boundaries
+  priority: P1
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/sabah-2003-dun
+  method: resolve_page
+  resolve:
+    link_pattern: 'https://lake\.electiondata\.my/maps/delimitations/[A-Za-z0-9_-]+\.parquet(?![A-Za-z0-9_.-])'
+    match_tokens:
+    - sabah
+    - '2003'
+    - dun
+    - parquet
+  validate:
+    format: geoparquet
+    min_rows: 1
+    required_columns:
+    - state
+    - dun
+- id: boundary_sarawak_1996_dun
+  name: Sarawak 1996 dun boundaries
+  publisher: ElectionData.MY / MECo maps
+  category: boundaries
+  priority: P1
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/sarawak-1996-dun
+  method: resolve_page
+  resolve:
+    link_pattern: 'https://lake\.electiondata\.my/maps/delimitations/[A-Za-z0-9_-]+\.parquet(?![A-Za-z0-9_.-])'
+    match_tokens:
+    - sarawak
+    - '1996'
+    - dun
+    - parquet
+  validate:
+    format: geoparquet
+    min_rows: 1
+    required_columns:
+    - state
+    - dun
+- id: boundary_peninsular_1994_dun
+  name: Peninsular 1994 dun boundaries
+  publisher: ElectionData.MY / MECo maps
+  category: boundaries
+  priority: P1
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/peninsular-1994-dun
+  method: resolve_page
+  resolve:
+    link_pattern: 'https://lake\.electiondata\.my/maps/delimitations/[A-Za-z0-9_-]+\.parquet(?![A-Za-z0-9_.-])'
+    match_tokens:
+    - peninsular
+    - '1994'
+    - dun
+    - parquet
+  validate:
+    format: geoparquet
+    min_rows: 1
+    required_columns:
+    - state
+    - dun
+- id: boundary_sabah_1994_dun
+  name: Sabah 1994 dun boundaries
+  publisher: ElectionData.MY / MECo maps
+  category: boundaries
+  priority: P1
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/sabah-1994-dun
+  method: resolve_page
+  resolve:
+    link_pattern: 'https://lake\.electiondata\.my/maps/delimitations/[A-Za-z0-9_-]+\.parquet(?![A-Za-z0-9_.-])'
+    match_tokens:
+    - sabah
+    - '1994'
+    - dun
+    - parquet
+  validate:
+    format: geoparquet
+    min_rows: 1
+    required_columns:
+    - state
+    - dun
+- id: boundary_sarawak_1987_dun
+  name: Sarawak 1987 dun boundaries
+  publisher: ElectionData.MY / MECo maps
+  category: boundaries
+  priority: P1
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/sarawak-1987-dun
+  method: resolve_page
+  resolve:
+    link_pattern: 'https://lake\.electiondata\.my/maps/delimitations/[A-Za-z0-9_-]+\.parquet(?![A-Za-z0-9_.-])'
+    match_tokens:
+    - sarawak
+    - '1987'
+    - dun
+    - parquet
+  validate:
+    format: geoparquet
+    min_rows: 1
+    required_columns:
+    - state
+    - dun
+- id: boundary_peninsular_1984_dun
+  name: Peninsular 1984 dun boundaries
+  publisher: ElectionData.MY / MECo maps
+  category: boundaries
+  priority: P1
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/peninsular-1984-dun
+  method: resolve_page
+  resolve:
+    link_pattern: 'https://lake\.electiondata\.my/maps/delimitations/[A-Za-z0-9_-]+\.parquet(?![A-Za-z0-9_.-])'
+    match_tokens:
+    - peninsular
+    - '1984'
+    - dun
+    - parquet
+  validate:
+    format: geoparquet
+    min_rows: 1
+    required_columns:
+    - state
+    - dun
+- id: boundary_sabah_1984_dun
+  name: Sabah 1984 dun boundaries
+  publisher: ElectionData.MY / MECo maps
+  category: boundaries
+  priority: P1
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/sabah-1984-dun
+  method: resolve_page
+  resolve:
+    link_pattern: 'https://lake\.electiondata\.my/maps/delimitations/[A-Za-z0-9_-]+\.parquet(?![A-Za-z0-9_.-])'
+    match_tokens:
+    - sabah
+    - '1984'
+    - dun
+    - parquet
+  validate:
+    format: geoparquet
+    min_rows: 1
+    required_columns:
+    - state
+    - dun
+- id: boundary_sarawak_1977_dun
+  name: Sarawak 1977 dun boundaries
+  publisher: ElectionData.MY / MECo maps
+  category: boundaries
+  priority: P1
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/sarawak-1977-dun
+  method: resolve_page
+  resolve:
+    link_pattern: 'https://lake\.electiondata\.my/maps/delimitations/[A-Za-z0-9_-]+\.parquet(?![A-Za-z0-9_.-])'
+    match_tokens:
+    - sarawak
+    - '1977'
+    - dun
+    - parquet
+  validate:
+    format: geoparquet
+    min_rows: 1
+    required_columns:
+    - state
+    - dun
+- id: boundary_peninsular_1974_dun
+  name: Peninsular 1974 dun boundaries
+  publisher: ElectionData.MY / MECo maps
+  category: boundaries
+  priority: P1
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/peninsular-1974-dun
+  method: resolve_page
+  resolve:
+    link_pattern: 'https://lake\.electiondata\.my/maps/delimitations/[A-Za-z0-9_-]+\.parquet(?![A-Za-z0-9_.-])'
+    match_tokens:
+    - peninsular
+    - '1974'
+    - dun
+    - parquet
+  validate:
+    format: geoparquet
+    min_rows: 1
+    required_columns:
+    - state
+    - dun
+- id: boundary_sabah_1974_dun
+  name: Sabah 1974 dun boundaries
+  publisher: ElectionData.MY / MECo maps
+  category: boundaries
+  priority: P1
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/sabah-1974-dun
+  method: resolve_page
+  resolve:
+    link_pattern: 'https://lake\.electiondata\.my/maps/delimitations/[A-Za-z0-9_-]+\.parquet(?![A-Za-z0-9_.-])'
+    match_tokens:
+    - sabah
+    - '1974'
+    - dun
+    - parquet
+  validate:
+    format: geoparquet
+    min_rows: 1
+    required_columns:
+    - state
+    - dun
+- id: boundary_sarawak_1968_dun
+  name: Sarawak 1968 dun boundaries
+  publisher: ElectionData.MY / MECo maps
+  category: boundaries
+  priority: P1
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/sarawak-1968-dun
+  method: resolve_page
+  resolve:
+    link_pattern: 'https://lake\.electiondata\.my/maps/delimitations/[A-Za-z0-9_-]+\.parquet(?![A-Za-z0-9_.-])'
+    match_tokens:
+    - sarawak
+    - '1968'
+    - dun
+    - parquet
+  validate:
+    format: geoparquet
+    min_rows: 1
+    required_columns:
+    - state
+    - dun
+- id: boundary_sabah_1966_dun
+  name: Sabah 1966 dun boundaries
+  publisher: ElectionData.MY / MECo maps
+  category: boundaries
+  priority: P1
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/sabah-1966-dun
+  method: resolve_page
+  resolve:
+    link_pattern: 'https://lake\.electiondata\.my/maps/delimitations/[A-Za-z0-9_-]+\.parquet(?![A-Za-z0-9_.-])'
+    match_tokens:
+    - sabah
+    - '1966'
+    - dun
+    - parquet
+  validate:
+    format: geoparquet
+    min_rows: 1
+    required_columns:
+    - state
+    - dun
+- id: boundary_peninsular_1958_dun
+  name: Peninsular 1958 dun boundaries
+  publisher: ElectionData.MY / MECo maps
+  category: boundaries
+  priority: P1
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/peninsular-1958-dun
+  method: resolve_page
+  resolve:
+    link_pattern: 'https://lake\.electiondata\.my/maps/delimitations/[A-Za-z0-9_-]+\.parquet(?![A-Za-z0-9_.-])'
+    match_tokens:
+    - peninsular
+    - '1958'
+    - dun
+    - parquet
+  validate:
+    format: geoparquet
+    min_rows: 1
+    required_columns:
+    - state
+    - dun
+- id: boundary_sarawak_2026_dm
+  name: Sarawak 2026 dm boundaries
+  publisher: ElectionData.MY / MECo maps
+  category: boundaries
+  priority: P1
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/sarawak-2026-dm
+  method: resolve_page
+  resolve:
+    link_pattern: 'https://lake\.electiondata\.my/maps/subdivisions/[A-Za-z0-9_-]+\.parquet(?![A-Za-z0-9_.-])'
+    match_tokens:
+    - sarawak
+    - '2026'
+    - dm
+    - p1
+    - parquet
+  validate:
+    format: geoparquet
+    min_rows: 1
+    required_columns:
+    - state
+    - parlimen
+    - dun
+    - dm
+    - code_dm
+  notes: Proposal (first public display). Not gazetted; may change.
+- id: boundary_sabah_2019_dm
+  name: Sabah 2019 dm boundaries
+  publisher: ElectionData.MY / MECo maps
+  category: boundaries
+  priority: P1
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/sabah-2019-dm
+  method: resolve_page
+  resolve:
+    link_pattern: 'https://lake\.electiondata\.my/maps/subdivisions/[A-Za-z0-9_-]+\.parquet(?![A-Za-z0-9_.-])'
+    match_tokens:
+    - sabah
+    - '2019'
+    - dm
+    - parquet
+  validate:
+    format: geoparquet
+    min_rows: 1
+    required_columns:
+    - state
+    - parlimen
+    - dun
+    - dm
+    - code_dm
+- id: boundary_peninsular_2018_dm
+  name: Peninsular 2018 dm boundaries
+  publisher: ElectionData.MY / MECo maps
+  category: boundaries
+  priority: P1
+  audit_status: V2
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/peninsular-2018-dm
+  method: http
+  urls:
+  - https://lake.electiondata.my/maps/subdivisions/peninsular_2018_dm.parquet
+  validate:
+    format: geoparquet
+    min_rows: 1
+    required_columns:
+    - state
+    - parlimen
+    - dun
+    - dm
+    - code_dm
+- id: boundary_sarawak_2015_dm
+  name: Sarawak 2015 dm boundaries
+  publisher: ElectionData.MY / MECo maps
+  category: boundaries
+  priority: P1
+  audit_status: V3
+  licence: CC0
+  page_url: https://electiondata.my/data-catalogue/sarawak-2015-dm
+  method: resolve_page
+  resolve:
+    link_pattern: 'https://lake\.electiondata\.my/maps/subdivisions/[A-Za-z0-9_-]+\.parquet(?![A-Za-z0-9_.-])'
+    match_tokens:
+    - sarawak
+    - '2015'
+    - dm
+    - parquet
+  validate:
+    format: geoparquet
+    min_rows: 1
+    required_columns:
+    - state
+    - parlimen
+    - dun
+    - dm
+    - code_dm
+# ---------------------------------------------------------------------
+# Added in 0.2.0: economic, employment, education, infrastructure,
+# urbanisation, demographic, socioeconomic and opinion sources.
+# V2 = URL copied from the dataset page; nothing here has been downloaded yet.
+# ---------------------------------------------------------------------
+- id: dosm_gdp_annual_real
+  name: Annual real GDP and GNI, 1970 to present (national)
+  publisher: Department of Statistics Malaysia (OpenDOSM)
+  category: economic
+  priority: P2
+  audit_status: V2
+  audit_checked_on: '2026-12-08'
+  audit_evidence: Dataset page read 2026-12-08 with a web page fetch; parquet and CSV links copied from the page. File not
+    yet downloaded (host blocked from the cloud machine).
+  added_in: 0.2.0
+  licence: Open (data.gov.my terms)
+  page_url: https://open.dosm.gov.my/data-catalogue/gdp_gni_annual_real
+  method: http
+  urls:
+  - https://storage.dosm.gov.my/gdp/gdp_gni_annual_real.parquet
+  validate:
+    format: parquet
+    min_rows: 1
+  notes: 'Page: data as of 2025, last updated 13 Feb 2026. Figures are revised; the file holds the latest vintage only, so
+    use the release date (published_at), not the reference date, when building features for past elections.'
+- id: dosm_gdp_quarterly_real
+  name: Quarterly real GDP (national)
+  publisher: Department of Statistics Malaysia (OpenDOSM)
+  category: economic
+  priority: P2
+  audit_status: V2
+  audit_checked_on: '2026-12-08'
+  audit_evidence: Dataset page read 2026-12-08 with a web page fetch (fetch served a copy cached 2026-12-07); parquet and
+    CSV links copied from the page. File not yet downloaded (host blocked from the cloud machine).
+  added_in: 0.2.0
+  licence: Open (data.gov.my terms)
+  page_url: https://open.dosm.gov.my/data-catalogue/gdp_qtr_real
+  method: http
+  urls:
+  - https://storage.dosm.gov.my/gdp/gdp_qtr_real.parquet
+  validate:
+    format: parquet
+    min_rows: 1
+  notes: 'Page: data as of 3Q 2026, last updated 18 Nov 2026. Figures are revised; the file holds the latest vintage only,
+    so use the release date (published_at), not the reference date, when building features for past elections.'
+- id: dosm_gdp_state_sector_real
+  name: Annual real GDP by state and economic sector
+  publisher: Department of Statistics Malaysia (OpenDOSM)
+  category: economic
+  priority: P2
+  audit_status: V2
+  audit_checked_on: '2026-12-08'
+  audit_evidence: Dataset page read 2026-12-08 with a web page fetch; parquet and CSV links copied from the page. File not
+    yet downloaded (host blocked from the cloud machine).
+  added_in: 0.2.0
+  licence: Open (data.gov.my terms)
+  page_url: https://open.dosm.gov.my/data-catalogue/gdp_state_real_supply
+  method: http
+  urls:
+  - https://storage.dosm.gov.my/gdp/gdp_state_real_supply.parquet
+  validate:
+    format: parquet
+    min_rows: 1
+  notes: 'Page: data as of 2025, last updated 1 Jul 2026. State level only. Figures are revised; the file holds the latest
+    vintage only, so use the release date (published_at), not the reference date, when building features for past elections.'
+- id: dosm_gdp_district_sector_real
+  name: Annual real GDP by administrative district and sector
+  publisher: Department of Statistics Malaysia (OpenDOSM)
+  category: economic
+  priority: P3
+  audit_status: V2
+  audit_checked_on: '2026-12-08'
+  audit_evidence: Dataset page read 2026-12-08 with a web page fetch (fetch served a copy cached 2026-12-05); parquet and
+    CSV links copied from the page. File not yet downloaded (host blocked from the cloud machine).
+  added_in: 0.2.0
+  licence: Open (data.gov.my terms)
+  page_url: https://open.dosm.gov.my/data-catalogue/gdp_district_real_supply
+  method: http
+  urls:
+  - https://storage.dosm.gov.my/gdp/gdp_district_real_supply.parquet
+  validate:
+    format: parquet
+    min_rows: 1
+  notes: 'Page: data as of 2020 (single benchmark publication ''GDP by District, 2020''). District geography: needs areal
+    or population weights to reach parliament/DUN; label results as modelled.'
+- id: dosm_cpi_inflation_division
+  name: Monthly CPI inflation by division (2-digit), national
+  publisher: Department of Statistics Malaysia (OpenDOSM)
+  category: economic
+  priority: P2
+  audit_status: V2
+  audit_checked_on: '2026-12-08'
+  audit_evidence: Dataset page read 2026-12-08 with a web page fetch (fetch served a copy cached 2026-12-08); parquet and
+    CSV links copied from the page. File not yet downloaded (host blocked from the cloud machine).
+  added_in: 0.2.0
+  licence: Open (data.gov.my terms)
+  page_url: https://open.dosm.gov.my/data-catalogue/cpi_headline_inflation
+  method: http
+  urls:
+  - https://storage.dosm.gov.my/cpi/cpi_2d_inflation.parquet
+  validate:
+    format: parquet
+    min_rows: 1
+  notes: The page id is cpi_headline_inflation but the file it links is cpi_2d_inflation and the title read was 'Monthly CPI
+    Inflation by Division (2-digit)'. Confirm on first download that the headline (overall) series is included. Data as of
+    Oct 2026. Figures are revised; the file holds the latest vintage only, so use the release date (published_at), not the
+    reference date, when building features for past elections.
+- id: dosm_cpi_state
+  name: Monthly CPI by state and division (2-digit)
+  publisher: Department of Statistics Malaysia (OpenDOSM)
+  category: economic
+  priority: P2
+  audit_status: V2
+  audit_checked_on: '2026-12-08'
+  audit_evidence: 'Audit 2026-12-07 (inventory S12): dataset page read, URL copied. File not yet downloaded.'
+  added_in: 0.2.0
+  licence: Open (data.gov.my terms)
+  page_url: https://open.dosm.gov.my/data-catalogue/cpi_state
+  method: http
+  urls:
+  - https://storage.dosm.gov.my/cpi/cpi_2d_state.parquet
+  validate:
+    format: parquet
+    min_rows: 1
+  notes: File name differs from the dataset id (cpi_state is served as cpi_2d_state). No CPI below state level. Figures are
+    revised; the file holds the latest vintage only, so use the release date (published_at), not the reference date, when
+    building features for past elections.
+- id: dosm_cpi_strata
+  name: Monthly CPI by urban/rural strata and division (2-digit)
+  publisher: Department of Statistics Malaysia (OpenDOSM)
+  category: economic
+  priority: P3
+  audit_status: V2
+  audit_checked_on: '2026-12-08'
+  audit_evidence: Dataset page read 2026-12-08 with a web page fetch; parquet and CSV links copied from the page. File not
+    yet downloaded (host blocked from the cloud machine).
+  added_in: 0.2.0
+  licence: Open (data.gov.my terms)
+  page_url: https://open.dosm.gov.my/data-catalogue/cpi_strata
+  method: http
+  urls:
+  - https://storage.dosm.gov.my/cpi/cpi_2d_strata.parquet
+  validate:
+    format: parquet
+    min_rows: 1
+  notes: Urban and rural strata (district-level strata classification). Data as of Oct 2026. Figures are revised; the file
+    holds the latest vintage only, so use the release date (published_at), not the reference date, when building features
+    for past elections.
+- id: mof_fuel_prices
+  name: Weekly retail fuel prices (RON95, RON97, diesel)
+  publisher: Ministry of Finance via data.gov.my
+  category: economic
+  priority: P2
+  audit_status: V2
+  audit_checked_on: '2026-12-08'
+  audit_evidence: 'Audit 2026-12-07 (inventory X04): dataset page read, URL copied. File not yet downloaded.'
+  added_in: 0.2.0
+  licence: Open (data.gov.my terms)
+  page_url: https://data.gov.my/data-catalogue/fuelprice
+  method: http
+  urls:
+  - https://storage.data.gov.my/commodities/fuelprice.parquet
+  validate:
+    format: parquet
+    min_rows: 1
+  notes: Subsidy regime changes (targeted RON95, diesel rationalisation) create structural breaks.
+- id: bnm_exchange_rates_monthly
+  name: Monthly exchange rates (BNM)
+  publisher: Bank Negara Malaysia via data.gov.my
+  category: economic
+  priority: P3
+  audit_status: V2
+  audit_checked_on: '2026-12-08'
+  audit_evidence: 'Audit 2026-12-07 (inventory X05): dataset page read, URL copied. File not yet downloaded.'
+  added_in: 0.2.0
+  licence: Open (data.gov.my terms)
+  page_url: https://data.gov.my/data-catalogue/exchangerates
+  method: http
+  urls:
+  - https://storage.data.gov.my/finsector/exr/monthly.parquet
+  validate:
+    format: parquet
+    min_rows: 1
+  notes: National series.
+- id: bnm_interest_rates_monthly
+  name: Monthly interest rates (BNM)
+  publisher: Bank Negara Malaysia via data.gov.my
+  category: economic
+  priority: P3
+  audit_status: V2
+  audit_checked_on: '2026-12-08'
+  audit_evidence: 'Audit 2026-12-07 (inventory X06): dataset page read, URL copied. File not yet downloaded.'
+  added_in: 0.2.0
+  licence: Open (data.gov.my terms)
+  page_url: https://data.gov.my/data-catalogue/interestrates
+  method: http
+  urls:
+  - https://storage.data.gov.my/finsector/interest_rates.parquet
+  validate:
+    format: parquet
+    min_rows: 1
+  notes: The audit did not confirm that the OPR is in this file.
+- id: bnm_opr_history
+  name: Overnight Policy Rate history (BNM OpenAPI)
+  publisher: Bank Negara Malaysia
+  category: economic
+  priority: P3
+  audit_status: U
+  audit_checked_on: '2026-12-07'
+  audit_evidence: 'Audit 2026-12-07 (X07): OpenAPI page and base URL read; endpoint paths and Accept header not verified (portal
+    unreachable).'
+  added_in: 0.2.0
+  licence: Open (BNM terms)
+  page_url: https://www.bnm.gov.my/-/bnm-openapi
+  method: manual
+  validate:
+    format: auto
+  notes: 'Unverified endpoint: export the OPR history by hand, drop it in the inbox and record the URL in SOURCES.csv. Do
+    not hard-code API paths until they are verified.'
+- id: minimum_wage_orders
+  name: Minimum wage history (Minimum Wages Orders, PU(A) gazettes)
+  publisher: Ministry of Human Resources / Federal Gazette
+  category: economic
+  priority: P3
+  audit_status: V3
+  audit_checked_on: '2026-12-07'
+  audit_evidence: 'Audit 2026-12-07 (X08): no dataset; current rate and the proposed 2027 order seen in news. Earlier values
+    must be compiled from gazettes.'
+  added_in: 0.2.0
+  licence: Public
+  method: manual
+  validate:
+    format: auto
+  notes: Curated table built by hand from the gazetted orders; record each gazette URL in SOURCES.csv. Rates historically
+    differed for Peninsular, Sabah/Sarawak/Labuan and city councils.
+- id: dosm_lfs_monthly
+  name: Monthly principal labour force statistics (national)
+  publisher: Department of Statistics Malaysia (OpenDOSM)
+  category: employment
+  priority: P2
+  audit_status: V2
+  audit_checked_on: '2026-12-08'
+  audit_evidence: Dataset page read 2026-12-08 with a web page fetch (fetch served a copy cached 2026-12-08); parquet and
+    CSV links copied from the page. File not yet downloaded (host blocked from the cloud machine).
+  added_in: 0.2.0
+  licence: Open (data.gov.my terms)
+  page_url: https://open.dosm.gov.my/data-catalogue/lfs_month
+  method: http
+  urls:
+  - https://storage.dosm.gov.my/labour/lfs_month.parquet
+  validate:
+    format: parquet
+    min_rows: 1
+  notes: 'Page: data as of Sep 2026, last updated 11 Nov 2026. Figures are revised; the file holds the latest vintage only,
+    so use the release date (published_at), not the reference date, when building features for past elections.'
+- id: dosm_lfs_quarterly_state
+  name: Quarterly principal labour force statistics by state
+  publisher: Department of Statistics Malaysia (OpenDOSM)
+  category: employment
+  priority: P2
+  audit_status: V2
+  audit_checked_on: '2026-12-08'
+  audit_evidence: Dataset page read 2026-12-08 with a web page fetch (fetch served a copy cached 2026-12-05); parquet and
+    CSV links copied from the page. File not yet downloaded (host blocked from the cloud machine).
+  added_in: 0.2.0
+  licence: Open (data.gov.my terms)
+  page_url: https://open.dosm.gov.my/data-catalogue/lfs_qtr_state
+  method: http
+  urls:
+  - https://storage.dosm.gov.my/labour/lfs_qtr_state.parquet
+  validate:
+    format: parquet
+    min_rows: 1
+  notes: 'Page: data as of 3Q 2026, last updated 11 Nov 2026. Figures are revised; the file holds the latest vintage only,
+    so use the release date (published_at), not the reference date, when building features for past elections.'
+- id: dosm_lfs_district
+  name: Annual principal labour force statistics by district
+  publisher: Department of Statistics Malaysia (OpenDOSM)
+  category: employment
+  priority: P2
+  audit_status: V2
+  audit_checked_on: '2026-12-08'
+  audit_evidence: Dataset page read 2026-12-08 with a web page fetch (fetch served a copy cached 2026-12-07); parquet and
+    CSV links copied from the page. File not yet downloaded (host blocked from the cloud machine).
+  added_in: 0.2.0
+  licence: Open (data.gov.my terms)
+  page_url: https://open.dosm.gov.my/data-catalogue/lfs_district
+  method: http
+  urls:
+  - https://storage.dosm.gov.my/labour/lfs_district.parquet
+  validate:
+    format: parquet
+    min_rows: 1
+  notes: 'Page: data as of 2024; 1991 and 1994 missing; W.P. Labuan from 1992, W.P. Putrajaya from 2011; the page lists 160
+    districts but says only 140 appear in the data. District geography: needs weights to reach parliament/DUN.'
+- id: dosm_wages_state
+  name: Annual salaries and wages by state and sex
+  publisher: Department of Statistics Malaysia (OpenDOSM)
+  category: employment
+  priority: P3
+  audit_status: V2
+  audit_checked_on: '2026-12-08'
+  audit_evidence: Dataset page read 2026-12-08 with a web page fetch; parquet and CSV links copied from the page. File not
+    yet downloaded (host blocked from the cloud machine).
+  added_in: 0.2.0
+  licence: Open (data.gov.my terms)
+  page_url: https://open.dosm.gov.my/data-catalogue/wages_state
+  method: http
+  urls:
+  - https://storage.dosm.gov.my/labour/wages_state.parquet
+  validate:
+    format: parquet
+    min_rows: 1
+  notes: 'Page: data as of 2025, last updated 21 Sep 2026. State level only.'
+- id: moe_schools_district
+  name: Public education institutions by district
+  publisher: Ministry of Education via data.gov.my
+  category: education
+  priority: P3
+  audit_status: V2
+  audit_checked_on: '2026-12-08'
+  audit_evidence: Dataset page read 2026-12-08 with a web page fetch (fetch served a copy cached 2026-12-07); parquet and
+    CSV links copied from the page. File not yet downloaded (host blocked from the cloud machine).
+  added_in: 0.2.0
+  licence: Open (data.gov.my terms)
+  page_url: https://open.dosm.gov.my/data-catalogue/schools_district
+  method: http
+  urls:
+  - https://storage.data.gov.my/education/schools_district.parquet
+  validate:
+    format: parquet
+    min_rows: 1
+  notes: National, state and district; data as of 2025.
+- id: moe_teachers_district
+  name: Teachers in government schools by district
+  publisher: Ministry of Education via data.gov.my
+  category: education
+  priority: P3
+  audit_status: V2
+  audit_checked_on: '2026-12-08'
+  audit_evidence: Dataset page read 2026-12-08 with a web page fetch (fetch served a copy cached 2026-12-08); parquet and
+    CSV links copied from the page. File not yet downloaded (host blocked from the cloud machine).
+  added_in: 0.2.0
+  licence: Open (data.gov.my terms)
+  page_url: https://open.dosm.gov.my/data-catalogue/teachers_district
+  method: http
+  urls:
+  - https://storage.data.gov.my/education/teachers_district.parquet
+  validate:
+    format: parquet
+    min_rows: 1
+  notes: National, state and district; data as of 2025.
+- id: moe_enrolment_district
+  name: Enrolment in government schools by district
+  publisher: Ministry of Education via data.gov.my
+  category: education
+  priority: P3
+  audit_status: V2
+  audit_checked_on: '2026-12-08'
+  audit_evidence: Dataset page read 2026-12-08 with a web page fetch (fetch served a copy cached 2026-12-08); parquet and
+    CSV links copied from the page. File not yet downloaded (host blocked from the cloud machine).
+  added_in: 0.2.0
+  licence: Open (data.gov.my terms)
+  page_url: https://open.dosm.gov.my/data-catalogue/enrolment_school_district
+  method: http
+  urls:
+  - https://storage.data.gov.my/education/enrolment_school_district.parquet
+  validate:
+    format: parquet
+    min_rows: 1
+  notes: Data as of 2025.
+- id: moe_completion_district
+  name: School completion rates by district
+  publisher: Ministry of Education via data.gov.my
+  category: education
+  priority: P2
+  audit_status: V2
+  audit_checked_on: '2026-12-08'
+  audit_evidence: Dataset page read 2026-12-08 with a web page fetch; parquet and CSV links copied from the page. File not
+    yet downloaded (host blocked from the cloud machine).
+  added_in: 0.2.0
+  licence: Open (data.gov.my terms)
+  page_url: https://open.dosm.gov.my/data-catalogue/completion_school_district
+  method: http
+  urls:
+  - https://storage.data.gov.my/education/completion_school_district.parquet
+  validate:
+    format: parquet
+    min_rows: 1
+  notes: Data as of 2025. Adult educational attainment at parliament/DUN level is NOT in the open catalogue (Census 2020 publications
+    only).
+- id: dosm_hh_access_amenities
+  name: Household access to piped water, sanitation and electricity by state and district
+  publisher: Department of Statistics Malaysia (OpenDOSM)
+  category: infrastructure
+  priority: P2
+  audit_status: V2
+  audit_checked_on: '2026-12-08'
+  audit_evidence: Dataset page read 2026-12-08 with a web page fetch; parquet and CSV links copied from the page. File not
+    yet downloaded (host blocked from the cloud machine).
+  added_in: 0.2.0
+  licence: Open (data.gov.my terms)
+  page_url: https://open.dosm.gov.my/data-catalogue/hh_access_amenities
+  method: http
+  urls:
+  - https://storage.dosm.gov.my/hies/hh_access_amenities.parquet
+  validate:
+    format: parquet
+    min_rows: 1
+  notes: 'Page: state and 166 districts (''All Districts'' = state total), annual, data as of 2024. No urban/rural split.'
+- id: water_access_state_strata
+  name: Access to treated water by state and urban/rural strata
+  publisher: data.gov.my
+  category: infrastructure
+  priority: P3
+  audit_status: V2
+  audit_checked_on: '2026-12-08'
+  audit_evidence: Dataset page read 2026-12-08 with a web page fetch (fetch served a copy cached 2026-12-08); parquet and
+    CSV links copied from the page. File not yet downloaded (host blocked from the cloud machine).
+  added_in: 0.2.0
+  licence: Open (data.gov.my terms)
+  page_url: https://open.dosm.gov.my/data-catalogue/water_access
+  method: http
+  urls:
+  - https://storage.data.gov.my/water/water_access.parquet
+  validate:
+    format: parquet
+    min_rows: 1
+  notes: 'Page: for 2025 only Peninsular Malaysia and W.P. Labuan have figures.'
+- id: electricity_access_region
+  name: Households with access to electricity (Peninsular, Sabah, Sarawak)
+  publisher: data.gov.my (utility data)
+  category: infrastructure
+  priority: P3
+  audit_status: V2
+  audit_checked_on: '2026-12-08'
+  audit_evidence: Dataset page read 2026-12-08 with a web page fetch; parquet and CSV links copied from the page. File not
+    yet downloaded (host blocked from the cloud machine).
+  added_in: 0.2.0
+  licence: Open (data.gov.my terms)
+  page_url: https://data.gov.my/data-catalogue/electricity_access
+  method: http
+  urls:
+  - https://storage.data.gov.my/energy/electricity_access.parquet
+  validate:
+    format: parquet
+    min_rows: 1
+  notes: Country and utility-region level only (TNB, SESB, SEB).
+- id: dosm_hh_internet_access
+  name: Household access to internet by state and urban/rural strata
+  publisher: Department of Statistics Malaysia (OpenDOSM)
+  category: infrastructure
+  priority: P2
+  audit_status: V2
+  audit_checked_on: '2026-12-08'
+  audit_evidence: Dataset page read 2026-12-08 with a web page fetch; parquet and CSV links copied from the page. File not
+    yet downloaded (host blocked from the cloud machine).
+  added_in: 0.2.0
+  licence: Open (data.gov.my terms)
+  page_url: https://open.dosm.gov.my/data-catalogue/hh_access_internet
+  method: http
+  urls:
+  - https://storage.dosm.gov.my/icths/hh_access_internet.parquet
+  validate:
+    format: parquet
+    min_rows: 1
+  notes: 'Page: data as of 2025; W.P. Kuala Lumpur and Putrajaya have no rural data.'
+- id: moh_hospital_beds
+  name: Hospital beds by state, district and hospital type
+  publisher: data.gov.my (health facility data; owner agency not recorded in the audit)
+  category: infrastructure
+  priority: P3
+  audit_status: V2
+  audit_checked_on: '2026-12-08'
+  audit_evidence: Dataset page read 2026-12-08 with a web page fetch; parquet and CSV links copied from the page. File not
+    yet downloaded (host blocked from the cloud machine).
+  added_in: 0.2.0
+  licence: Open (data.gov.my terms)
+  page_url: https://open.dosm.gov.my/data-catalogue/hospital_beds
+  method: http
+  urls:
+  - https://storage.data.gov.my/healthcare/hospital_beds.parquet
+  validate:
+    format: parquet
+    min_rows: 1
+  notes: 'Page: national, state and district; data as of 2024.'
+- id: osm_geofabrik_malaysia
+  name: OpenStreetMap extract for Malaysia, Singapore, Brunei (roads, schools, clinics, land use)
+  publisher: OpenStreetMap contributors via Geofabrik
+  category: infrastructure
+  priority: P3
+  audit_status: U
+  audit_checked_on: '2026-12-07'
+  audit_evidence: 'Audit 2026-12-07 (G06): host not reachable from the cloud machine; not verified.'
+  added_in: 0.2.0
+  licence: ODbL
+  page_url: https://download.geofabrik.de/asia/malaysia-singapore-brunei.html
+  method: manual
+  validate:
+    format: auto
+  notes: 'Large PBF file. A current snapshot leaks today''s infrastructure into past elections: use dated history extracts
+    for back-testing.'
+- id: ghsl_degree_of_urbanisation
+  name: GHSL settlement model (Degree of Urbanisation), GHS-SMOD R2023A, 1975-2030
+  publisher: European Commission JRC (GHSL)
+  category: urbanisation
+  priority: P2
+  audit_status: V3
+  audit_checked_on: '2026-12-08'
+  audit_evidence: 'Product page read 2026-12-08 with a web page fetch: describes GHS-SMOD R2023A, multitemporal 1975-2030.
+    No file link on that page; resolution and licence not stated on it.'
+  added_in: 0.2.0
+  licence: See GHSL legal notice (not read)
+  page_url: https://human-settlement.emergency.copernicus.eu/ghs_smod2023.php
+  method: manual
+  validate:
+    format: auto
+  notes: Gridded urban/rural classification to aggregate to constituencies (label as derived). Download the Malaysia tiles
+    by hand and record each file URL in SOURCES.csv. Epochs are 5-yearly; projected epochs (after 2020) are model outputs
+    and must not be used for past elections.
+- id: worldpop_population_100m
+  name: WorldPop constrained population counts, 100 m, 2015-2030 (R2025A)
+  publisher: WorldPop (University of Southampton)
+  category: urbanisation
+  priority: P3
+  audit_status: U
+  audit_checked_on: '2026-12-08'
+  audit_evidence: 'Listing page read 2026-12-08: R2025A v1 constrained 100 m, 2015-2030, marked alpha. The Malaysia row was
+    not visible in the fetched page, so the Malaysia file is unverified.'
+  added_in: 0.2.0
+  licence: Not stated on the page read (WorldPop data is usually CC BY 4.0; confirm)
+  page_url: https://hub.worldpop.org/geodata/listing?id=135
+  method: manual
+  validate:
+    format: auto
+  notes: Modelled surface, not census counts. Use for population-weighted crosswalks only, labelled modelled_by_project.
+- id: dosm_population_state
+  name: Population by state, sex, age and ethnicity, 1970-2026
+  publisher: Department of Statistics Malaysia (OpenDOSM)
+  category: demographic
+  priority: P2
+  audit_status: V2
+  audit_checked_on: '2026-12-08'
+  audit_evidence: Dataset page read 2026-12-08 with a web page fetch (fetch served a copy cached 2026-12-08); parquet and
+    CSV links copied from the page. File not yet downloaded (host blocked from the cloud machine).
+  added_in: 0.2.0
+  licence: Open (data.gov.my terms)
+  page_url: https://open.dosm.gov.my/data-catalogue/population_state
+  method: http
+  urls:
+  - https://storage.dosm.gov.my/population/population_state.parquet
+  validate:
+    format: parquet
+    min_rows: 1
+  notes: 'Page: 1970 to 2026, last updated 31 Jul 2026. Intercensal values are estimates. Figures are revised; the file holds
+    the latest vintage only, so use the release date (published_at), not the reference date, when building features for past
+    elections.'
+- id: dosm_population_district
+  name: Population by administrative district, 2020-2026
+  publisher: Department of Statistics Malaysia (OpenDOSM)
+  category: demographic
+  priority: P2
+  audit_status: V2
+  audit_checked_on: '2026-12-08'
+  audit_evidence: Dataset page read 2026-12-08 with a web page fetch; parquet and CSV links copied from the page. File not
+    yet downloaded (host blocked from the cloud machine).
+  added_in: 0.2.0
+  licence: Open (data.gov.my terms)
+  page_url: https://open.dosm.gov.my/data-catalogue/population_district
+  method: http
+  urls:
+  - https://storage.dosm.gov.my/population/population_district.parquet
+  validate:
+    format: parquet
+    min_rows: 1
+  notes: 'Page: 2020 to 2026, last updated 7 Oct 2026. Figures are revised; the file holds the latest vintage only, so use
+    the release date (published_at), not the reference date, when building features for past elections.'
+- id: dosm_hies_district
+  name: Household income, expenditure, Gini and poverty by district (HIES)
+  publisher: Department of Statistics Malaysia (OpenDOSM)
+  category: socioeconomic
+  priority: P2
+  audit_status: V2
+  audit_checked_on: '2026-12-08'
+  audit_evidence: 'Audit 2026-12-07 (inventory S07): dataset page read, URL copied. File not yet downloaded.'
+  added_in: 0.2.0
+  licence: Open (data.gov.my terms)
+  page_url: https://open.dosm.gov.my/data-catalogue/hies_district
+  method: http
+  urls:
+  - https://storage.dosm.gov.my/hies/hies_district.parquet
+  validate:
+    format: parquet
+    min_rows: 1
+  notes: 'Survey years only. District geography: needs weights to reach parliament/DUN.'
+- id: dosm_hies_state_percentile
+  name: Household income by state and percentile (B40/M40/T20 thresholds)
+  publisher: Department of Statistics Malaysia (OpenDOSM)
+  category: socioeconomic
+  priority: P2
+  audit_status: V2
+  audit_checked_on: '2026-12-08'
+  audit_evidence: Dataset page read 2026-12-08 with a web page fetch (fetch served a copy cached 2026-12-08); parquet and
+    CSV links copied from the page. File not yet downloaded (host blocked from the cloud machine).
+  added_in: 0.2.0
+  licence: Open (data.gov.my terms)
+  page_url: https://open.dosm.gov.my/data-catalogue/hies_state_percentile
+  method: http
+  urls:
+  - https://storage.dosm.gov.my/hies/hies_state_percentile.parquet
+  validate:
+    format: parquet
+    min_rows: 1
+  notes: 'Page: data as of 2024. B40/M40/T20 shares by parliament or DUN are not published.'
+- id: merdeka_center_toplines
+  name: Merdeka Center national survey toplines (curated by hand)
+  publisher: Merdeka Center for Opinion Research
+  category: opinion
+  priority: P3
+  audit_status: V3
+  audit_checked_on: '2026-12-08'
+  audit_evidence: 'Release coverage confirmed 2026-12-08 by web search: June 2026 national survey reported by The Star (https://www.thestar.com.my/news/nation/2026/06/25/pm-anwar-remains-nation039s-most-favoured-political-leader-says-merdeka-center-survey),
+    Bernama and Malay Mail. No dataset or microdata exists.'
+  added_in: 0.2.0
+  licence: Copyright; cite figures only
+  method: manual
+  validate:
+    format: auto
+  notes: Toplines only, entered into opinion.poll_release / poll_value with fieldwork and publication dates; use publication
+    date for leakage control. Prefer the pollster's own release; record each release URL in SOURCES.csv. Exclude leaked or
+    unattributed surveys.
+- id: other_polls_toplines
+  name: Other published polls (e.g. ILHAM Centre, O2 Research, IIDS)
+  publisher: Various
+  category: opinion
+  priority: P3
+  audit_status: U
+  audit_checked_on: '2026-12-07'
+  audit_evidence: 'Audit 2026-12-07 (P03): not checked yet.'
+  added_in: 0.2.0
+  licence: Varies
+  method: manual
+  validate:
+    format: auto
+  notes: Assess reliability and terms per pollster before use. Social-media scraping is out of scope.

@@ -1,0 +1,95 @@
+model,model_label,bloc,projected_seats
+persistence,Persistence (last result carried forward),PH,82
+persistence,Persistence (last result carried forward),PN,74
+persistence,Persistence (last result carried forward),BN,30
+persistence,Persistence (last result carried forward),GPS,23
+persistence,Persistence (last result carried forward),GRS,6
+persistence,Persistence (last result carried forward),WARISAN,3
+persistence,Persistence (last result carried forward),IND,2
+persistence,Persistence (last result carried forward),KDM,1
+persistence,Persistence (last result carried forward),PBM,1
+national_swing,National swing continuation,PN,98
+national_swing,National swing continuation,PH,61
+national_swing,National swing continuation,GPS,26
+national_swing,National swing continuation,BN,25
+national_swing,National swing continuation,GRS,8
+national_swing,National swing continuation,KDM,1
+national_swing,National swing continuation,IND,1
+national_swing,National swing continuation,WARISAN,1
+national_swing,National swing continuation,PBM,1
+state_swing,State swing continuation,PN,97
+state_swing,State swing continuation,PH,61
+state_swing,State swing continuation,BN,26
+state_swing,State swing continuation,GPS,26
+state_swing,State swing continuation,GRS,8
+state_swing,State swing continuation,KDM,1
+state_swing,State swing continuation,IND,1
+state_swing,State swing continuation,WARISAN,1
+state_swing,State swing continuation,PBM,1
+seat_swing,Constituency swing continuation,PN,97
+seat_swing,Constituency swing continuation,PH,63
+seat_swing,Constituency swing continuation,BN,25
+seat_swing,Constituency swing continuation,GPS,24
+seat_swing,Constituency swing continuation,GRS,5
+seat_swing,Constituency swing continuation,WARISAN,4
+seat_swing,Constituency swing continuation,IND,2
+seat_swing,Constituency swing continuation,KDM,1
+seat_swing,Constituency swing continuation,PBM,1
+linear,Linear regression (ML),PH,93
+linear,Linear regression (ML),PN,66
+linear,Linear regression (ML),GPS,29
+linear,Linear regression (ML),BN,23
+linear,Linear regression (ML),GRS,7
+linear,Linear regression (ML),WARISAN,3
+linear,Linear regression (ML),KDM,1
+ridge,Ridge regression (ML),PH,93
+ridge,Ridge regression (ML),PN,66
+ridge,Ridge regression (ML),GPS,29
+ridge,Ridge regression (ML),BN,23
+ridge,Ridge regression (ML),GRS,7
+ridge,Ridge regression (ML),WARISAN,3
+ridge,Ridge regression (ML),KDM,1
+lasso,Lasso regression (ML),PH,93
+lasso,Lasso regression (ML),PN,65
+lasso,Lasso regression (ML),GPS,29
+lasso,Lasso regression (ML),BN,24
+lasso,Lasso regression (ML),GRS,7
+lasso,Lasso regression (ML),WARISAN,3
+lasso,Lasso regression (ML),KDM,1
+multilevel,"Multilevel model, seats within states (ML)",PH,92
+multilevel,"Multilevel model, seats within states (ML)",PN,65
+multilevel,"Multilevel model, seats within states (ML)",GPS,28
+multilevel,"Multilevel model, seats within states (ML)",BN,26
+multilevel,"Multilevel model, seats within states (ML)",GRS,7
+multilevel,"Multilevel model, seats within states (ML)",WARISAN,3
+multilevel,"Multilevel model, seats within states (ML)",KDM,1
+rf,Random forest (ML),PH,96
+rf,Random forest (ML),PN,64
+rf,Random forest (ML),BN,25
+rf,Random forest (ML),GPS,25
+rf,Random forest (ML),GRS,7
+rf,Random forest (ML),WARISAN,5
+gbm,Gradient boosting (ML),PH,98
+gbm,Gradient boosting (ML),PN,59
+gbm,Gradient boosting (ML),BN,28
+gbm,Gradient boosting (ML),GPS,25
+gbm,Gradient boosting (ML),WARISAN,6
+gbm,Gradient boosting (ML),GRS,6
+xgb,XGBoost (ML),PH,103
+xgb,XGBoost (ML),PN,63
+xgb,XGBoost (ML),GPS,25
+xgb,XGBoost (ML),BN,19
+xgb,XGBoost (ML),GRS,7
+xgb,XGBoost (ML),WARISAN,5
+lgbm,LightGBM (ML),PH,100
+lgbm,LightGBM (ML),PN,60
+lgbm,LightGBM (ML),BN,25
+lgbm,LightGBM (ML),GPS,25
+lgbm,LightGBM (ML),WARISAN,6
+lgbm,LightGBM (ML),GRS,6
+cat,CatBoost (ML),PH,92
+cat,CatBoost (ML),PN,67
+cat,CatBoost (ML),BN,27
+cat,CatBoost (ML),GPS,25
+cat,CatBoost (ML),GRS,8
+cat,CatBoost (ML),WARISAN,3

@@ -1,0 +1,141 @@
+outcome,outcome_label,variant,variable,label,coef_pp_per_sd,p_cluster,seats,same_sign_everywhere,variants_p_below_05
+share_PH,PH vote share,Main (pre-election data),log_income,Median income (log),-2.7044032466064616,0.6014028037355437,220,True,0
+share_PH,PH vote share,Main (pre-election data),poverty_log,Poverty (log),-9.281716245497526,0.017087769784968926,220,True,3
+share_PH,PH vote share,Main (pre-election data),gini,Inequality (Gini),1.0726014632504342,0.3810871456795178,220,True,1
+share_PH,PH vote share,Main (pre-election data),unemployment,Unemployment,-2.707597086472285,0.11810094373993704,220,True,1
+share_PH,PH vote share,Main (pre-election data),participation,Labour participation,-0.13082984074326776,0.8953102879384875,220,False,0
+share_PH,PH vote share,Main (pre-election data),log_density,Population density (log),10.715311960419678,0.002969479305666095,220,True,5
+share_PH,PH vote share,Main (pre-election data),noncitizen,Non-citizen share,2.759391988396767,0.32395269534092214,220,True,1
+share_PH,PH vote share,2022 conditions instead,log_income,Median income (log),-3.684083790767289,0.35375961271387,220,True,0
+share_PH,PH vote share,2022 conditions instead,poverty_log,Poverty (log),-9.82452458766312,0.0043046924312151015,220,True,3
+share_PH,PH vote share,2022 conditions instead,gini,Inequality (Gini),2.466238354297401,0.023717543513019006,220,True,1
+share_PH,PH vote share,2022 conditions instead,unemployment,Unemployment,-1.5866193925020302,0.147147403641813,220,True,1
+share_PH,PH vote share,2022 conditions instead,participation,Labour participation,0.45341421523863623,0.7421429874385743,220,False,0
+share_PH,PH vote share,2022 conditions instead,log_density,Population density (log),10.817110038988588,0.0015248923809137336,220,True,5
+share_PH,PH vote share,2022 conditions instead,noncitizen,Non-citizen share,2.185624795320489,0.41286021884708013,220,True,1
+share_PH,PH vote share,Weighted by votes,log_income,Median income (log),-1.9772236630001774,0.7438465714958562,220,True,0
+share_PH,PH vote share,Weighted by votes,poverty_log,Poverty (log),-8.04311995211086,0.0782199838406481,220,True,3
+share_PH,PH vote share,Weighted by votes,gini,Inequality (Gini),1.410990143143648,0.3129006476761487,220,True,1
+share_PH,PH vote share,Weighted by votes,unemployment,Unemployment,-1.5789430130037374,0.37380411465903707,220,True,1
+share_PH,PH vote share,Weighted by votes,participation,Labour participation,-0.2023236605906482,0.8340283926291868,220,False,0
+share_PH,PH vote share,Weighted by votes,log_density,Population density (log),11.79901805463442,0.0011590964320508162,220,True,5
+share_PH,PH vote share,Weighted by votes,noncitizen,Non-citizen share,3.1114501490672897,0.28411369493938515,220,True,1
+share_PH,PH vote share,Peninsular only,log_income,Median income (log),-2.396214352268878,0.7198019654724739,166,True,0
+share_PH,PH vote share,Peninsular only,poverty_log,Poverty (log),-5.695711191936905,0.16027957880742744,166,True,3
+share_PH,PH vote share,Peninsular only,gini,Inequality (Gini),1.3690243738392747,0.31499673375151244,166,True,1
+share_PH,PH vote share,Peninsular only,unemployment,Unemployment,-1.4736000535133713,0.20581248719658246,166,True,1
+share_PH,PH vote share,Peninsular only,participation,Labour participation,0.3752969888486709,0.7921173476633707,166,False,0
+share_PH,PH vote share,Peninsular only,log_density,Population density (log),11.448462057570053,0.003218191302115618,166,True,5
+share_PH,PH vote share,Peninsular only,noncitizen,Non-citizen share,5.617221809867198,4.157071422764543e-05,166,True,1
+share_PH,PH vote share,Without densest 10%,log_income,Median income (log),-4.637291041076954,0.2299102786270454,197,True,0
+share_PH,PH vote share,Without densest 10%,poverty_log,Poverty (log),-9.578659032051968,0.0033088993947269535,197,True,3
+share_PH,PH vote share,Without densest 10%,gini,Inequality (Gini),1.2469263844242822,0.34095359190855334,197,True,1
+share_PH,PH vote share,Without densest 10%,unemployment,Unemployment,-3.5987548805603584,0.03473924630204875,197,True,1
+share_PH,PH vote share,Without densest 10%,participation,Labour participation,1.0611097424572882,0.4547068927068143,197,False,0
+share_PH,PH vote share,Without densest 10%,log_density,Population density (log),9.119057614854135,0.006365369405476064,197,True,5
+share_PH,PH vote share,Without densest 10%,noncitizen,Non-citizen share,2.0346658987886657,0.4515954644730147,197,True,1
+share_PN,PN vote share,Main (pre-election data),log_income,Median income (log),3.096296417226795,0.4118850204209368,171,True,0
+share_PN,PN vote share,Main (pre-election data),poverty_log,Poverty (log),5.038644146590359,0.0940134169602679,171,True,1
+share_PN,PN vote share,Main (pre-election data),gini,Inequality (Gini),-1.559234801124755,0.0720819213130894,171,True,1
+share_PN,PN vote share,Main (pre-election data),unemployment,Unemployment,-0.6244779279005286,0.6636848807357869,171,True,0
+share_PN,PN vote share,Main (pre-election data),participation,Labour participation,-0.6029777442918296,0.6658970952142074,171,False,0
+share_PN,PN vote share,Main (pre-election data),log_density,Population density (log),-3.024827459530972,0.15787629192163322,171,True,0
+share_PN,PN vote share,Main (pre-election data),noncitizen,Non-citizen share,-5.6277879275345635,0.000526333438149027,171,True,5
+share_PN,PN vote share,2022 conditions instead,log_income,Median income (log),1.7671035003820723,0.5143018616141588,171,True,0
+share_PN,PN vote share,2022 conditions instead,poverty_log,Poverty (log),2.0528693410387078,0.2578447970111013,171,True,1
+share_PN,PN vote share,2022 conditions instead,gini,Inequality (Gini),-0.13815040306379645,0.8206639149514461,171,True,1
+share_PN,PN vote share,2022 conditions instead,unemployment,Unemployment,-0.7273221852720675,0.5532995993836315,171,True,0
+share_PN,PN vote share,2022 conditions instead,participation,Labour participation,-1.4298459600786955,0.3601481978005147,171,False,0
+share_PN,PN vote share,2022 conditions instead,log_density,Population density (log),-3.839829703932001,0.06542649488782243,171,True,0
+share_PN,PN vote share,2022 conditions instead,noncitizen,Non-citizen share,-5.805219013749678,0.0013904743209860893,171,True,5
+share_PN,PN vote share,Weighted by votes,log_income,Median income (log),2.2695713613795903,0.5519549914424173,171,True,0
+share_PN,PN vote share,Weighted by votes,poverty_log,Poverty (log),4.398247837403741,0.15476936702978752,171,True,1
+share_PN,PN vote share,Weighted by votes,gini,Inequality (Gini),-1.9326301676719304,0.02367884933870176,171,True,1
+share_PN,PN vote share,Weighted by votes,unemployment,Unemployment,-1.1399189227621425,0.3632659020497316,171,True,0
+share_PN,PN vote share,Weighted by votes,participation,Labour participation,0.2737319737486772,0.8049814246330493,171,False,0
+share_PN,PN vote share,Weighted by votes,log_density,Population density (log),-3.675067770420199,0.07689279914750513,171,True,0
+share_PN,PN vote share,Weighted by votes,noncitizen,Non-citizen share,-4.88615589296169,0.0007730437105664012,171,True,5
+share_PN,PN vote share,Peninsular only,log_income,Median income (log),3.399416821300089,0.3887246228237822,166,True,0
+share_PN,PN vote share,Peninsular only,poverty_log,Poverty (log),4.953536207917574,0.1057708130501395,166,True,1
+share_PN,PN vote share,Peninsular only,gini,Inequality (Gini),-1.6877796645879573,0.05715143142205173,166,True,1
+share_PN,PN vote share,Peninsular only,unemployment,Unemployment,-0.8159245165670099,0.5452075647052498,166,True,0
+share_PN,PN vote share,Peninsular only,participation,Labour participation,-0.518759587941456,0.7118679977271607,166,False,0
+share_PN,PN vote share,Peninsular only,log_density,Population density (log),-3.1125688490127508,0.16074194301412745,166,True,0
+share_PN,PN vote share,Peninsular only,noncitizen,Non-citizen share,-4.338093205331571,0.0003942918213149463,166,True,5
+share_PN,PN vote share,Without densest 10%,log_income,Median income (log),5.078389060006823,0.06225767751621687,149,True,0
+share_PN,PN vote share,Without densest 10%,poverty_log,Poverty (log),5.785202400802931,0.029273965953147924,149,True,1
+share_PN,PN vote share,Without densest 10%,gini,Inequality (Gini),-1.7346689843093366,0.053735557572789486,149,True,1
+share_PN,PN vote share,Without densest 10%,unemployment,Unemployment,-0.1833113565265556,0.9012421419983786,149,True,0
+share_PN,PN vote share,Without densest 10%,participation,Labour participation,-1.6714647585716276,0.28651818813784163,149,False,0
+share_PN,PN vote share,Without densest 10%,log_density,Population density (log),-2.0828044776493218,0.19776919206733323,149,True,0
+share_PN,PN vote share,Without densest 10%,noncitizen,Non-citizen share,-6.352617363715543,0.00353851807763076,149,True,5
+share_BN,BN vote share,Main (pre-election data),log_income,Median income (log),0.3706263336385742,0.9112021148382882,179,False,0
+share_BN,BN vote share,Main (pre-election data),poverty_log,Poverty (log),2.1004216453359263,0.3774807606838133,179,True,1
+share_BN,BN vote share,Main (pre-election data),gini,Inequality (Gini),-0.32528611083950854,0.7313984980326751,179,False,0
+share_BN,BN vote share,Main (pre-election data),unemployment,Unemployment,1.9630029611128863,0.13786942002063116,179,True,1
+share_BN,BN vote share,Main (pre-election data),participation,Labour participation,-0.29667731208868253,0.795013291227344,179,False,0
+share_BN,BN vote share,Main (pre-election data),log_density,Population density (log),-7.612086468425293,0.0006809214719989329,179,True,5
+share_BN,BN vote share,Main (pre-election data),noncitizen,Non-citizen share,0.19557470095932014,0.8779126630074016,179,False,1
+share_BN,BN vote share,2022 conditions instead,log_income,Median income (log),2.4467551746797263,0.2156343180128576,179,False,0
+share_BN,BN vote share,2022 conditions instead,poverty_log,Poverty (log),4.5486888601214766,0.014051776157644868,179,True,1
+share_BN,BN vote share,2022 conditions instead,gini,Inequality (Gini),-1.2169503209372403,0.08253540710153072,179,False,0
+share_BN,BN vote share,2022 conditions instead,unemployment,Unemployment,1.4241492344718036,0.19023617884965865,179,True,1
+share_BN,BN vote share,2022 conditions instead,participation,Labour participation,-0.6400808572007611,0.6218294407893743,179,False,0
+share_BN,BN vote share,2022 conditions instead,log_density,Population density (log),-7.3249738907000985,0.0002594596681698853,179,True,5
+share_BN,BN vote share,2022 conditions instead,noncitizen,Non-citizen share,0.47999841461060816,0.5968832329404675,179,False,1
+share_BN,BN vote share,Weighted by votes,log_income,Median income (log),-1.2789583311957555,0.6771916212907497,179,False,0
+share_BN,BN vote share,Weighted by votes,poverty_log,Poverty (log),1.3552230259612297,0.5042461276610665,179,True,1
+share_BN,BN vote share,Weighted by votes,gini,Inequality (Gini),0.21893781360780076,0.832912689340565,179,False,0
+share_BN,BN vote share,Weighted by votes,unemployment,Unemployment,1.8478407893383748,0.09623596400536023,179,True,1
+share_BN,BN vote share,Weighted by votes,participation,Labour participation,-0.48265801659311297,0.6160642927246374,179,False,0
+share_BN,BN vote share,Weighted by votes,log_density,Population density (log),-7.361824700177327,8.978542599380288e-05,179,True,5
+share_BN,BN vote share,Weighted by votes,noncitizen,Non-citizen share,-0.2888513212765953,0.8293266591266352,179,False,1
+share_BN,BN vote share,Peninsular only,log_income,Median income (log),-0.9498376631281229,0.7347705316760597,166,False,0
+share_BN,BN vote share,Peninsular only,poverty_log,Poverty (log),0.8554480189749555,0.6302591030480886,166,True,1
+share_BN,BN vote share,Peninsular only,gini,Inequality (Gini),0.35887406449329085,0.5777892700580257,166,False,0
+share_BN,BN vote share,Peninsular only,unemployment,Unemployment,2.030044867717738,0.00869322098209837,166,True,1
+share_BN,BN vote share,Peninsular only,participation,Labour participation,0.143333639452934,0.8917966853166371,166,False,0
+share_BN,BN vote share,Peninsular only,log_density,Population density (log),-8.347068911238855,1.846863348331823e-05,166,True,5
+share_BN,BN vote share,Peninsular only,noncitizen,Non-citizen share,-1.3288392651105505,0.0016633238357682057,166,False,1
+share_BN,BN vote share,Without densest 10%,log_income,Median income (log),1.9964086057918173,0.43114096527835993,157,False,0
+share_BN,BN vote share,Without densest 10%,poverty_log,Poverty (log),2.6036916544294217,0.23913582505193676,157,True,1
+share_BN,BN vote share,Without densest 10%,gini,Inequality (Gini),-0.6732432411233563,0.5556308414663178,157,False,0
+share_BN,BN vote share,Without densest 10%,unemployment,Unemployment,2.383992950450112,0.11309838943816619,157,True,1
+share_BN,BN vote share,Without densest 10%,participation,Labour participation,-1.0356743039997904,0.4276569957183354,157,False,0
+share_BN,BN vote share,Without densest 10%,log_density,Population density (log),-6.784424404430324,0.002238393955267618,157,True,5
+share_BN,BN vote share,Without densest 10%,noncitizen,Non-citizen share,0.6500198201274655,0.5757781909939053,157,False,1
+turnout,Turnout (full roll),Main (pre-election data),log_income,Median income (log),1.6878120479658203,0.26871090708728423,222,True,2
+turnout,Turnout (full roll),Main (pre-election data),poverty_log,Poverty (log),2.8823561004167573,6.805242396820767e-05,222,True,4
+turnout,Turnout (full roll),Main (pre-election data),gini,Inequality (Gini),-0.932340748927508,0.006551469617119967,222,True,4
+turnout,Turnout (full roll),Main (pre-election data),unemployment,Unemployment,-0.7485232088584104,0.2974941792680766,222,False,0
+turnout,Turnout (full roll),Main (pre-election data),participation,Labour participation,-0.4903935008851956,0.18263122091686673,222,True,1
+turnout,Turnout (full roll),Main (pre-election data),log_density,Population density (log),-0.2261474304243758,0.8483993743296816,222,False,1
+turnout,Turnout (full roll),Main (pre-election data),noncitizen,Non-citizen share,-1.2740505384706655,0.0002757417811782382,222,True,5
+turnout,Turnout (full roll),2022 conditions instead,log_income,Median income (log),1.239089478002994,0.24845948115064947,222,True,2
+turnout,Turnout (full roll),2022 conditions instead,poverty_log,Poverty (log),1.403848960636467,0.08314932235361876,222,True,4
+turnout,Turnout (full roll),2022 conditions instead,gini,Inequality (Gini),-0.5926990615148817,0.07450237278522084,222,True,4
+turnout,Turnout (full roll),2022 conditions instead,unemployment,Unemployment,-0.8080806555181205,0.09164672596662857,222,False,0
+turnout,Turnout (full roll),2022 conditions instead,participation,Labour participation,-0.8227975723068921,0.004411157271530553,222,True,1
+turnout,Turnout (full roll),2022 conditions instead,log_density,Population density (log),-0.6230439741899316,0.4518035148749711,222,False,1
+turnout,Turnout (full roll),2022 conditions instead,noncitizen,Non-citizen share,-1.2884967566064538,0.00032188218422498743,222,True,5
+turnout,Turnout (full roll),Weighted by votes,log_income,Median income (log),2.3258092537017667,0.04720191357481432,222,True,2
+turnout,Turnout (full roll),Weighted by votes,poverty_log,Poverty (log),2.833941119181814,0.0006297271451774976,222,True,4
+turnout,Turnout (full roll),Weighted by votes,gini,Inequality (Gini),-0.8416988918307279,0.0016803501336433635,222,True,4
+turnout,Turnout (full roll),Weighted by votes,unemployment,Unemployment,-0.5887980144522909,0.27282847135373417,222,False,0
+turnout,Turnout (full roll),Weighted by votes,participation,Labour participation,-0.4414252150995833,0.1085203409258272,222,True,1
+turnout,Turnout (full roll),Weighted by votes,log_density,Population density (log),-1.0225008678261007,0.12259629231618838,222,False,1
+turnout,Turnout (full roll),Weighted by votes,noncitizen,Non-citizen share,-1.3636817195637718,8.067876664247304e-05,222,True,5
+turnout,Turnout (full roll),Peninsular only,log_income,Median income (log),2.894862407643256,0.04364771499648908,166,True,2
+turnout,Turnout (full roll),Peninsular only,poverty_log,Poverty (log),2.5911513555603136,0.006453188083709171,166,True,4
+turnout,Turnout (full roll),Peninsular only,gini,Inequality (Gini),-0.6826903122116257,0.016304008286893885,166,True,4
+turnout,Turnout (full roll),Peninsular only,unemployment,Unemployment,0.04168965577521411,0.9254680352516987,166,False,0
+turnout,Turnout (full roll),Peninsular only,participation,Labour participation,-0.40403418792282464,0.3434546385340361,166,True,1
+turnout,Turnout (full roll),Peninsular only,log_density,Population density (log),-1.1914508944189641,0.04718510725630412,166,False,1
+turnout,Turnout (full roll),Peninsular only,noncitizen,Non-citizen share,-0.8375119421953209,0.010591374831601946,166,True,5
+turnout,Turnout (full roll),Without densest 10%,log_income,Median income (log),1.744466730114699,0.2925395528086851,199,True,2
+turnout,Turnout (full roll),Without densest 10%,poverty_log,Poverty (log),2.8712964703283754,5.380499304765736e-05,199,True,4
+turnout,Turnout (full roll),Without densest 10%,gini,Inequality (Gini),-0.8648446097036989,0.03173848087237727,199,True,4
+turnout,Turnout (full roll),Without densest 10%,unemployment,Unemployment,-0.7817206901178979,0.2922961812243401,199,False,0
+turnout,Turnout (full roll),Without densest 10%,participation,Labour participation,-0.49417160695125817,0.17229800588479477,199,True,1
+turnout,Turnout (full roll),Without densest 10%,log_density,Population density (log),0.12144547534372852,0.9163742243345313,199,False,1
+turnout,Turnout (full roll),Without densest 10%,noncitizen,Non-citizen share,-1.111635211131394,0.002086051378031043,199,True,5

@@ -1,0 +1,17 @@
+# Data and logs stay out of git (raw files are large and kept locally)
+data/
+logs/
+.venv/
+__pycache__/
+*.pyc
+.env
+demo/logs/
+demo/models/trained/
+demo/outputs/rebuilt/
+.pytest_cache/
+.streamlit/secrets.toml
+# Copies of publishers' seat and state figures: rebuilt by `python -m demo.src.research.run`
+demo/outputs/research/socio_analysis_table.csv
+demo/outputs/research/socio_state_profile.csv
+# Large and rewritten on every run
+demo/outputs/backtest_predictions.csv

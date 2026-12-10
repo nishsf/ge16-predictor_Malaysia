@@ -1,0 +1,402 @@
+<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width'><title>How reliable is the data?</title><style>body{font:16px/1.55 system-ui,sans-serif;max-width:860px;margin:32px auto;padding:0 20px;color:#1c1c1c;background:#fff}
+h1{font-size:28px;margin-bottom:4px}h2{font-size:20px;margin-top:32px}table{border-collapse:collapse;font-size:14px;margin:12px 0}
+td,th{border-bottom:1px solid #ddd;padding:5px 10px;text-align:right}td:first-child,th:first-child,.t td,.t th{text-align:left}
+.n{color:#555;font-size:14px}.k{border-left:3px solid #257de0;padding:4px 14px;background:#f5f8fc}.w{overflow-x:auto}
+@media print{body{margin:0}}</style></head><body><h1>How reliable is the data?</h1><p class='k'><b>0 errors and 0 items for review in 108 checks</b> across GE12
+to GE15. 17 known conditions are listed below.</p><h2>Known conditions</h2><div class='w t'><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Election</th>
+      <th>Check</th>
+      <th>Records</th>
+      <th>Note</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>GE12</td>
+      <td>Vote percentage undefined (channel with no votes)</td>
+      <td>543</td>
+      <td>0 ÷ 0; kept, never treated as 0%</td>
+    </tr>
+    <tr>
+      <td>GE12</td>
+      <td>Seats with no votes counted (won unopposed)</td>
+      <td>8</td>
+      <td>P.157 Pengerang, P.182 Pensiangan, P.191 Kalabakan, P.206 Tanjong Manis, P.207 Igan, P.210 Kanowit, P.214 Selangau, P.215 Kapit</td>
+    </tr>
+    <tr>
+      <td>GE12</td>
+      <td>Candidate-channel records with zero votes (kept)</td>
+      <td>767</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>GE12</td>
+      <td>Postal channels with no voter count</td>
+      <td>222</td>
+      <td>Excluded from turnout; ballots kept</td>
+    </tr>
+    <tr>
+      <td>GE12</td>
+      <td>Seats where channels_recorded is not the number of polling channels</td>
+      <td>222</td>
+      <td>It counts distinct saluran numbers, not channels contested</td>
+    </tr>
+    <tr>
+      <td>GE13</td>
+      <td>Candidate-channel records with zero votes (kept)</td>
+      <td>2711</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>GE13</td>
+      <td>Postal channels with no voter count</td>
+      <td>222</td>
+      <td>Excluded from turnout; ballots kept</td>
+    </tr>
+    <tr>
+      <td>GE13</td>
+      <td>Seats where channels_recorded is not the number of polling channels</td>
+      <td>222</td>
+      <td>It counts distinct saluran numbers, not channels contested</td>
+    </tr>
+    <tr>
+      <td>GE14</td>
+      <td>Vote percentage undefined (channel with no votes)</td>
+      <td>7</td>
+      <td>0 ÷ 0; kept, never treated as 0%</td>
+    </tr>
+    <tr>
+      <td>GE14</td>
+      <td>Candidate-channel records with zero votes (kept)</td>
+      <td>2503</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>GE14</td>
+      <td>Postal channels with no voter count</td>
+      <td>222</td>
+      <td>Excluded from turnout; ballots kept</td>
+    </tr>
+    <tr>
+      <td>GE14</td>
+      <td>Seats where channels_recorded is not the number of polling channels</td>
+      <td>222</td>
+      <td>It counts distinct saluran numbers, not channels contested</td>
+    </tr>
+    <tr>
+      <td>GE15</td>
+      <td>Independents standing under a coalition (kept with that coalition)</td>
+      <td>6</td>
+      <td>GRS</td>
+    </tr>
+    <tr>
+      <td>GE15</td>
+      <td>Vote percentage undefined (channel with no votes)</td>
+      <td>8</td>
+      <td>0 ÷ 0; kept, never treated as 0%</td>
+    </tr>
+    <tr>
+      <td>GE15</td>
+      <td>Candidate-channel records with zero votes (kept)</td>
+      <td>14628</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>GE15</td>
+      <td>Postal channels with no voter count</td>
+      <td>222</td>
+      <td>Excluded from turnout; ballots kept</td>
+    </tr>
+    <tr>
+      <td>GE15</td>
+      <td>Seats where channels_recorded is not the number of polling channels</td>
+      <td>222</td>
+      <td>It counts distinct saluran numbers, not channels contested</td>
+    </tr>
+  </tbody>
+</table></div>
+<h2>All checks</h2><div class='w t'><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>election</th>
+      <th>Check</th>
+      <th>GE12</th>
+      <th>GE13</th>
+      <th>GE14</th>
+      <th>GE15</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th></th>
+      <td>Ballots issued ≠ valid + rejected + not returned</td>
+      <td>OK</td>
+      <td>OK</td>
+      <td>OK</td>
+      <td>OK</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>Candidate votes do not sum to valid votes</td>
+      <td>OK</td>
+      <td>OK</td>
+      <td>OK</td>
+      <td>OK</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>Candidate-channel records with zero votes (kept)</td>
+      <td>INFO</td>
+      <td>INFO</td>
+      <td>INFO</td>
+      <td>INFO</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>Channels in only one of the two files</td>
+      <td>OK</td>
+      <td>OK</td>
+      <td>OK</td>
+      <td>OK</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>Coalition identifier with more than one name</td>
+      <td>OK</td>
+      <td>OK</td>
+      <td>OK</td>
+      <td>OK</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>Constituency code not in the form P.nnn</td>
+      <td>OK</td>
+      <td>OK</td>
+      <td>OK</td>
+      <td>OK</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>Duplicate candidate records in one channel</td>
+      <td>OK</td>
+      <td>OK</td>
+      <td>OK</td>
+      <td>OK</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>Duplicate channels in the statistics file</td>
+      <td>OK</td>
+      <td>OK</td>
+      <td>OK</td>
+      <td>OK</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>Independents standing under a coalition (kept with that coalition)</td>
+      <td>OK</td>
+      <td>OK</td>
+      <td>OK</td>
+      <td>INFO</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>Missing candidate identifier</td>
+      <td>OK</td>
+      <td>OK</td>
+      <td>OK</td>
+      <td>OK</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>Missing party or coalition identifier</td>
+      <td>OK</td>
+      <td>OK</td>
+      <td>OK</td>
+      <td>OK</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>Missing votes</td>
+      <td>OK</td>
+      <td>OK</td>
+      <td>OK</td>
+      <td>OK</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>Negative votes</td>
+      <td>OK</td>
+      <td>OK</td>
+      <td>OK</td>
+      <td>OK</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>One seat code with more than one name</td>
+      <td>OK</td>
+      <td>OK</td>
+      <td>OK</td>
+      <td>OK</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>Ordinary channels with more ballots than voters</td>
+      <td>OK</td>
+      <td>OK</td>
+      <td>OK</td>
+      <td>OK</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>Ordinary channels with no voter count</td>
+      <td>OK</td>
+      <td>OK</td>
+      <td>OK</td>
+      <td>OK</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>Party identifier with more than one name</td>
+      <td>OK</td>
+      <td>OK</td>
+      <td>OK</td>
+      <td>OK</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>Party standing under more than one coalition</td>
+      <td>OK</td>
+      <td>OK</td>
+      <td>OK</td>
+      <td>OK</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>Postal channels with no voter count</td>
+      <td>INFO</td>
+      <td>INFO</td>
+      <td>INFO</td>
+      <td>INFO</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>Processed candidate totals differ from the raw channels</td>
+      <td>OK</td>
+      <td>OK</td>
+      <td>OK</td>
+      <td>OK</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>Processed vote share is wrong (over 0.01 pp)</td>
+      <td>OK</td>
+      <td>OK</td>
+      <td>OK</td>
+      <td>OK</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>Seat codes missing from, or outside, P.001 to P.222</td>
+      <td>OK</td>
+      <td>OK</td>
+      <td>OK</td>
+      <td>OK</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>Seats where channels_recorded is not the number of polling channels</td>
+      <td>INFO</td>
+      <td>INFO</td>
+      <td>INFO</td>
+      <td>INFO</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>Seats with no votes counted (won unopposed)</td>
+      <td>INFO</td>
+      <td>OK</td>
+      <td>OK</td>
+      <td>OK</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>Vote percentage does not match the votes (over 0.1 pp)</td>
+      <td>OK</td>
+      <td>OK</td>
+      <td>OK</td>
+      <td>OK</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>Vote percentage missing although votes were cast</td>
+      <td>OK</td>
+      <td>OK</td>
+      <td>OK</td>
+      <td>OK</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>Vote percentage undefined (channel with no votes)</td>
+      <td>INFO</td>
+      <td>OK</td>
+      <td>INFO</td>
+      <td>INFO</td>
+    </tr>
+  </tbody>
+</table></div>
+<h2>Sources</h2><p>153 of 208 listed sources have been collected. Full registry: docs/data_dictionary/source_registry.csv.</p>
+<div class='w t'><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Topic</th>
+      <th>Organisation</th>
+      <th>Files</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>boundaries</td>
+      <td>ElectionData.MY / MECo maps</td>
+      <td>15</td>
+    </tr>
+    <tr>
+      <td>demographic</td>
+      <td>Department of Statistics Malaysia (OpenDOSM)</td>
+      <td>4</td>
+    </tr>
+    <tr>
+      <td>economic</td>
+      <td>Department of Statistics Malaysia (OpenDOSM)</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <td>education</td>
+      <td>Ministry of Education via data.gov.my</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>elections</td>
+      <td>ElectionData.MY</td>
+      <td>114</td>
+    </tr>
+    <tr>
+      <td>employment</td>
+      <td>Department of Statistics Malaysia (OpenDOSM)</td>
+      <td>3</td>
+    </tr>
+    <tr>
+      <td>infrastructure</td>
+      <td>Department of Statistics Malaysia (OpenDOSM)</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <td>socioeconomic</td>
+      <td>Department of Statistics Malaysia (OpenDOSM)</td>
+      <td>12</td>
+    </tr>
+  </tbody>
+</table></div><p class='n'>Election results come mainly from ElectionData.MY, an independent research project. They were checked
+against the Election Commission's open list of winners; the Data Reliability page lists the differences.</p><p class='n'>Malaysia GE16 Predictor, engine 0.8.0. Run 20261210T130430Z, data d6b72e0ba667, code 43c874554958. To reproduce: <code>python -m demo.src.research.run</code></p></body></html>

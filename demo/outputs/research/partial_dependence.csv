@@ -1,0 +1,631 @@
+model,feature,label,value,mean_prediction
+ridge,lin_state_share,Past share across the state,0.0,21.90790563196341
+ridge,lin_state_share,Past share across the state,3.2448972550102098,23.068030156133954
+ridge,lin_state_share,Past share across the state,6.4897945100204195,24.228154680304502
+ridge,lin_state_share,Past share across the state,9.734691765030629,25.388279204475054
+ridge,lin_state_share,Past share across the state,12.979589020040839,26.548403728645603
+ridge,lin_state_share,Past share across the state,16.22448627505105,27.708528252816148
+ridge,lin_state_share,Past share across the state,19.469383530061258,28.8686527769867
+ridge,lin_state_share,Past share across the state,22.71428078507147,30.02877730115725
+ridge,lin_state_share,Past share across the state,25.959178040081678,31.188901825327793
+ridge,lin_state_share,Past share across the state,29.204075295091886,32.34902634949834
+ridge,lin_state_share,Past share across the state,32.4489725501021,33.509150873668894
+ridge,lin_state_share,Past share across the state,35.69386980511231,34.669275397839435
+ridge,lin_state_share,Past share across the state,38.938767060122515,35.82939992200998
+ridge,lin_state_share,Past share across the state,42.183664315132724,36.98952444618054
+ridge,lin_state_share,Past share across the state,45.42856157014294,38.14964897035108
+ridge,lin_state_share,Past share across the state,48.67345882515315,39.309773494521636
+ridge,lin_state_share,Past share across the state,51.918356080163356,40.46989801869218
+ridge,lin_state_share,Past share across the state,55.163253335173565,41.630022542862726
+ridge,lin_state_share,Past share across the state,58.40815059018377,42.790147067033274
+ridge,lin_state_share,Past share across the state,61.65304784519399,43.95027159120383
+ridge,lin_state_share,Past share across the state,64.8979451002042,45.11039611537437
+ridge,lin_share,Bloc's past share here,0.0,13.92171931071538
+ridge,lin_share,Bloc's past share here,3.6652868954482933,16.124342514917757
+ridge,lin_share,Bloc's past share here,7.330573790896587,18.326965719120132
+ridge,lin_share,Bloc's past share here,10.99586068634488,20.529588923322514
+ridge,lin_share,Bloc's past share here,14.661147581793173,22.73221212752489
+ridge,lin_share,Bloc's past share here,18.326434477241467,24.934835331727268
+ridge,lin_share,Bloc's past share here,21.99172137268976,27.13745853592964
+ridge,lin_share,Bloc's past share here,25.657008268138053,29.340081740132018
+ridge,lin_share,Bloc's past share here,29.322295163586347,31.542704944334396
+ridge,lin_share,Bloc's past share here,32.98758205903464,33.74532814853677
+ridge,lin_share,Bloc's past share here,36.65286895448293,35.94795135273915
+ridge,lin_share,Bloc's past share here,40.31815584993123,38.150574556941535
+ridge,lin_share,Bloc's past share here,43.98344274537952,40.35319776114391
+ridge,lin_share,Bloc's past share here,47.64872964082781,42.55582096534628
+ridge,lin_share,Bloc's past share here,51.31401653627611,44.75844416954866
+ridge,lin_share,Bloc's past share here,54.979303431724404,46.96106737375104
+ridge,lin_share,Bloc's past share here,58.64459032717269,49.16369057795341
+ridge,lin_share,Bloc's past share here,62.30987722262098,51.3663137821558
+ridge,lin_share,Bloc's past share here,65.97516411806927,53.56893698635816
+ridge,lin_share,Bloc's past share here,69.64045101351758,55.77156019056056
+ridge,lin_share,Bloc's past share here,73.30573790896587,57.974183394762925
+ridge,lin_share_norm,"Past share, rescaled to the blocs standing",0.0,36.185921998278616
+ridge,lin_share_norm,"Past share, rescaled to the blocs standing",3.8947088316062803,35.859389451537396
+ridge,lin_share_norm,"Past share, rescaled to the blocs standing",7.789417663212561,35.532856904796176
+ridge,lin_share_norm,"Past share, rescaled to the blocs standing",11.684126494818841,35.20632435805496
+ridge,lin_share_norm,"Past share, rescaled to the blocs standing",15.578835326425121,34.87979181131374
+ridge,lin_share_norm,"Past share, rescaled to the blocs standing",19.4735441580314,34.55325926457252
+ridge,lin_share_norm,"Past share, rescaled to the blocs standing",23.368252989637682,34.2267267178313
+ridge,lin_share_norm,"Past share, rescaled to the blocs standing",27.262961821243962,33.90019417109008
+ridge,lin_share_norm,"Past share, rescaled to the blocs standing",31.157670652850243,33.57366162434886
+ridge,lin_share_norm,"Past share, rescaled to the blocs standing",35.05237948445652,33.247129077607646
+ridge,lin_share_norm,"Past share, rescaled to the blocs standing",38.9470883160628,32.920596530866426
+ridge,lin_share_norm,"Past share, rescaled to the blocs standing",42.841797147669084,32.5940639841252
+ridge,lin_share_norm,"Past share, rescaled to the blocs standing",46.736505979275364,32.26753143738399
+ridge,lin_share_norm,"Past share, rescaled to the blocs standing",50.631214810881644,31.940998890642767
+ridge,lin_share_norm,"Past share, rescaled to the blocs standing",54.525923642487925,31.614466343901544
+ridge,lin_share_norm,"Past share, rescaled to the blocs standing",58.420632474094205,31.287933797160328
+ridge,lin_share_norm,"Past share, rescaled to the blocs standing",62.315341305700485,30.961401250419105
+ridge,lin_share_norm,"Past share, rescaled to the blocs standing",66.21005013730677,30.63486870367789
+ridge,lin_share_norm,"Past share, rescaled to the blocs standing",70.10475896891305,30.308336156936672
+ridge,lin_share_norm,"Past share, rescaled to the blocs standing",73.99946780051933,29.98180361019545
+ridge,lin_share_norm,"Past share, rescaled to the blocs standing",77.8941766321256,29.65527106345423
+ridge,n_blocs_target,Blocs standing now,2.0,36.927107584146206
+ridge,n_blocs_target,Blocs standing now,2.2,36.4091871254863
+ridge,n_blocs_target,Blocs standing now,2.4,35.89126666682639
+ridge,n_blocs_target,Blocs standing now,2.6,35.37334620816647
+ridge,n_blocs_target,Blocs standing now,2.8,34.855425749506566
+ridge,n_blocs_target,Blocs standing now,3.0,34.33750529084665
+ridge,n_blocs_target,Blocs standing now,3.2,33.819584832186735
+ridge,n_blocs_target,Blocs standing now,3.4000000000000004,33.301664373526826
+ridge,n_blocs_target,Blocs standing now,3.6,32.78374391486692
+ridge,n_blocs_target,Blocs standing now,3.8,32.26582345620701
+ridge,n_blocs_target,Blocs standing now,4.0,31.747902997547094
+ridge,n_blocs_target,Blocs standing now,4.2,31.22998253888718
+ridge,n_blocs_target,Blocs standing now,4.4,30.71206208022727
+ridge,n_blocs_target,Blocs standing now,4.6,30.19414162156736
+ridge,n_blocs_target,Blocs standing now,4.800000000000001,29.676221162907442
+ridge,n_blocs_target,Blocs standing now,5.0,29.158300704247534
+ridge,n_blocs_target,Blocs standing now,5.2,28.64038024558762
+ridge,n_blocs_target,Blocs standing now,5.4,28.122459786927713
+ridge,n_blocs_target,Blocs standing now,5.6,27.6045393282678
+ridge,n_blocs_target,Blocs standing now,5.800000000000001,27.086618869607886
+ridge,n_blocs_target,Blocs standing now,6.0,26.568698410947974
+ridge,src_margin,Last winning margin,1.6257312896323186,33.900542731645864
+ridge,src_margin,Last winning margin,4.643937933832259,33.832020573086055
+ridge,src_margin,Last winning margin,7.662144578032198,33.76349841452626
+ridge,src_margin,Last winning margin,10.680351222232138,33.69497625596645
+ridge,src_margin,Last winning margin,13.698557866432077,33.62645409740665
+ridge,src_margin,Last winning margin,16.716764510632018,33.557931938846856
+ridge,src_margin,Last winning margin,19.73497115483196,33.48940978028705
+ridge,src_margin,Last winning margin,22.7531777990319,33.42088762172725
+ridge,src_margin,Last winning margin,25.771384443231838,33.35236546316745
+ridge,src_margin,Last winning margin,28.789591087431777,33.28384330460764
+ridge,src_margin,Last winning margin,31.807797731631716,33.21532114604784
+ridge,src_margin,Last winning margin,34.82600437583166,33.14679898748805
+ridge,src_margin,Last winning margin,37.8442110200316,33.078276828928246
+ridge,src_margin,Last winning margin,40.862417664231536,33.00975467036844
+ridge,src_margin,Last winning margin,43.88062430843148,32.94123251180864
+ridge,src_margin,Last winning margin,46.898830952631414,32.87271035324884
+ridge,src_margin,Last winning margin,49.917037596831356,32.80418819468903
+ridge,src_margin,Last winning margin,52.9352442410313,32.73566603612923
+ridge,src_margin,Last winning margin,55.953450885231234,32.66714387756943
+ridge,src_margin,Last winning margin,58.97165752943118,32.59862171900963
+ridge,src_margin,Last winning margin,61.98986417363111,32.53009956044983
+gbm,lin_state_share,Past share across the state,0.0,15.69226977576921
+gbm,lin_state_share,Past share across the state,3.2448972550102098,15.479690331195675
+gbm,lin_state_share,Past share across the state,6.4897945100204195,15.636721985004712
+gbm,lin_state_share,Past share across the state,9.734691765030629,17.68832054733829
+gbm,lin_state_share,Past share across the state,12.979589020040839,26.91670373298312
+gbm,lin_state_share,Past share across the state,16.22448627505105,28.33072916565143
+gbm,lin_state_share,Past share across the state,19.469383530061258,31.662604438295933
+gbm,lin_state_share,Past share across the state,22.71428078507147,33.38913670004108
+gbm,lin_state_share,Past share across the state,25.959178040081678,34.19992190193369
+gbm,lin_state_share,Past share across the state,29.204075295091886,34.5090514181072
+gbm,lin_state_share,Past share across the state,32.4489725501021,38.53532891444741
+gbm,lin_state_share,Past share across the state,35.69386980511231,48.63162328464226
+gbm,lin_state_share,Past share across the state,38.938767060122515,33.985966452202845
+gbm,lin_state_share,Past share across the state,42.183664315132724,43.805869825368966
+gbm,lin_state_share,Past share across the state,45.42856157014294,42.30983729160685
+gbm,lin_state_share,Past share across the state,48.67345882515315,43.660454694639576
+gbm,lin_state_share,Past share across the state,51.918356080163356,44.43985672827088
+gbm,lin_state_share,Past share across the state,55.163253335173565,42.272924444056834
+gbm,lin_state_share,Past share across the state,58.40815059018377,38.767366892107184
+gbm,lin_state_share,Past share across the state,61.65304784519399,40.5293377857897
+gbm,lin_state_share,Past share across the state,64.8979451002042,43.73206442113852
+gbm,lin_share,Bloc's past share here,0.0,26.199070960330882
+gbm,lin_share,Bloc's past share here,3.6652868954482933,26.104104949851127
+gbm,lin_share,Bloc's past share here,7.330573790896587,26.51014813910682
+gbm,lin_share,Bloc's past share here,10.99586068634488,26.570079317903577
+gbm,lin_share,Bloc's past share here,14.661147581793173,25.677777771374995
+gbm,lin_share,Bloc's past share here,18.326434477241467,25.677777771374995
+gbm,lin_share,Bloc's past share here,21.99172137268976,25.56906604327294
+gbm,lin_share,Bloc's past share here,25.657008268138053,25.560131530856637
+gbm,lin_share,Bloc's past share here,29.322295163586347,26.711649173764965
+gbm,lin_share,Bloc's past share here,32.98758205903464,26.855822950263377
+gbm,lin_share,Bloc's past share here,36.65286895448293,30.432303412857273
+gbm,lin_share,Bloc's past share here,40.31815584993123,30.76632413154926
+gbm,lin_share,Bloc's past share here,43.98344274537952,32.34331258999012
+gbm,lin_share,Bloc's past share here,47.64872964082781,32.42982080173095
+gbm,lin_share,Bloc's past share here,51.31401653627611,35.6035213710797
+gbm,lin_share,Bloc's past share here,54.979303431724404,37.667798157051344
+gbm,lin_share,Bloc's past share here,58.64459032717269,38.56285319969676
+gbm,lin_share,Bloc's past share here,62.30987722262098,40.29539542162304
+gbm,lin_share,Bloc's past share here,65.97516411806927,49.179734496501716
+gbm,lin_share,Bloc's past share here,69.64045101351758,49.948679434664975
+gbm,lin_share,Bloc's past share here,73.30573790896587,50.36368661839153
+gbm,lin_share_norm,"Past share, rescaled to the blocs standing",0.0,31.699673777612748
+gbm,lin_share_norm,"Past share, rescaled to the blocs standing",3.8947088316062803,31.699673777612748
+gbm,lin_share_norm,"Past share, rescaled to the blocs standing",7.789417663212561,32.0982958101655
+gbm,lin_share_norm,"Past share, rescaled to the blocs standing",11.684126494818841,32.14932061256397
+gbm,lin_share_norm,"Past share, rescaled to the blocs standing",15.578835326425121,32.32541005203631
+gbm,lin_share_norm,"Past share, rescaled to the blocs standing",19.4735441580314,32.682505707935604
+gbm,lin_share_norm,"Past share, rescaled to the blocs standing",23.368252989637682,32.83674165443342
+gbm,lin_share_norm,"Past share, rescaled to the blocs standing",27.262961821243962,32.77469283633645
+gbm,lin_share_norm,"Past share, rescaled to the blocs standing",31.157670652850243,31.75166031499998
+gbm,lin_share_norm,"Past share, rescaled to the blocs standing",35.05237948445652,31.92075753056226
+gbm,lin_share_norm,"Past share, rescaled to the blocs standing",38.9470883160628,31.942423671768804
+gbm,lin_share_norm,"Past share, rescaled to the blocs standing",42.841797147669084,32.37980881252811
+gbm,lin_share_norm,"Past share, rescaled to the blocs standing",46.736505979275364,34.88298897254355
+gbm,lin_share_norm,"Past share, rescaled to the blocs standing",50.631214810881644,35.250841066857454
+gbm,lin_share_norm,"Past share, rescaled to the blocs standing",54.525923642487925,35.250841066857454
+gbm,lin_share_norm,"Past share, rescaled to the blocs standing",58.420632474094205,35.441919803829116
+gbm,lin_share_norm,"Past share, rescaled to the blocs standing",62.315341305700485,34.645734552327816
+gbm,lin_share_norm,"Past share, rescaled to the blocs standing",66.21005013730677,34.33858853393268
+gbm,lin_share_norm,"Past share, rescaled to the blocs standing",70.10475896891305,34.44795063197946
+gbm,lin_share_norm,"Past share, rescaled to the blocs standing",73.99946780051933,34.9686056956088
+gbm,lin_share_norm,"Past share, rescaled to the blocs standing",77.8941766321256,33.19205817925027
+gbm,n_blocs_target,Blocs standing now,2.0,40.97902882006053
+gbm,n_blocs_target,Blocs standing now,2.2,40.97902882006053
+gbm,n_blocs_target,Blocs standing now,2.4,40.97902882006053
+gbm,n_blocs_target,Blocs standing now,2.6,33.176510395539744
+gbm,n_blocs_target,Blocs standing now,2.8,33.176510395539744
+gbm,n_blocs_target,Blocs standing now,3.0,33.176510395539744
+gbm,n_blocs_target,Blocs standing now,3.2,33.176510395539744
+gbm,n_blocs_target,Blocs standing now,3.4000000000000004,33.176510395539744
+gbm,n_blocs_target,Blocs standing now,3.6,31.79459322906808
+gbm,n_blocs_target,Blocs standing now,3.8,31.79459322906808
+gbm,n_blocs_target,Blocs standing now,4.0,31.79459322906808
+gbm,n_blocs_target,Blocs standing now,4.2,31.79459322906808
+gbm,n_blocs_target,Blocs standing now,4.4,31.79459322906808
+gbm,n_blocs_target,Blocs standing now,4.6,30.976343626225166
+gbm,n_blocs_target,Blocs standing now,4.800000000000001,30.976343626225166
+gbm,n_blocs_target,Blocs standing now,5.0,30.976343626225166
+gbm,n_blocs_target,Blocs standing now,5.2,30.976343626225166
+gbm,n_blocs_target,Blocs standing now,5.4,30.976343626225166
+gbm,n_blocs_target,Blocs standing now,5.6,30.976343626225166
+gbm,n_blocs_target,Blocs standing now,5.800000000000001,30.976343626225166
+gbm,n_blocs_target,Blocs standing now,6.0,30.976343626225166
+gbm,src_margin,Last winning margin,1.6257312896323186,34.1042176006484
+gbm,src_margin,Last winning margin,4.643937933832259,34.34736142427697
+gbm,src_margin,Last winning margin,7.662144578032198,34.246375761655955
+gbm,src_margin,Last winning margin,10.680351222232138,34.28461687163256
+gbm,src_margin,Last winning margin,13.698557866432077,33.99925597569835
+gbm,src_margin,Last winning margin,16.716764510632018,33.984514436128244
+gbm,src_margin,Last winning margin,19.73497115483196,33.82812487962474
+gbm,src_margin,Last winning margin,22.7531777990319,33.53069849170847
+gbm,src_margin,Last winning margin,25.771384443231838,33.46159705179484
+gbm,src_margin,Last winning margin,28.789591087431777,33.42300170751544
+gbm,src_margin,Last winning margin,31.807797731631716,33.18156610386899
+gbm,src_margin,Last winning margin,34.82600437583166,33.10599388737294
+gbm,src_margin,Last winning margin,37.8442110200316,33.097515447213496
+gbm,src_margin,Last winning margin,40.862417664231536,33.12573268430611
+gbm,src_margin,Last winning margin,43.88062430843148,33.011540337907476
+gbm,src_margin,Last winning margin,46.898830952631414,33.423914303852726
+gbm,src_margin,Last winning margin,49.917037596831356,32.891677165517784
+gbm,src_margin,Last winning margin,52.9352442410313,32.64684499871127
+gbm,src_margin,Last winning margin,55.953450885231234,32.22712916463927
+gbm,src_margin,Last winning margin,58.97165752943118,32.20428240927918
+gbm,src_margin,Last winning margin,61.98986417363111,31.882517169677122
+xgb,lin_state_share,Past share across the state,0.0,14.60234546661377
+xgb,lin_state_share,Past share across the state,3.2448972550102098,14.735097885131836
+xgb,lin_state_share,Past share across the state,6.4897945100204195,14.855143547058105
+xgb,lin_state_share,Past share across the state,9.734691765030629,17.241785049438477
+xgb,lin_state_share,Past share across the state,12.979589020040839,26.966529846191406
+xgb,lin_state_share,Past share across the state,16.22448627505105,28.022069931030273
+xgb,lin_state_share,Past share across the state,19.469383530061258,30.31593894958496
+xgb,lin_state_share,Past share across the state,22.71428078507147,33.205101013183594
+xgb,lin_state_share,Past share across the state,25.959178040081678,34.6521110534668
+xgb,lin_state_share,Past share across the state,29.204075295091886,34.432865142822266
+xgb,lin_state_share,Past share across the state,32.4489725501021,39.76865768432617
+xgb,lin_state_share,Past share across the state,35.69386980511231,45.7896614074707
+xgb,lin_state_share,Past share across the state,38.938767060122515,34.80705642700195
+xgb,lin_state_share,Past share across the state,42.183664315132724,41.637054443359375
+xgb,lin_state_share,Past share across the state,45.42856157014294,41.920284271240234
+xgb,lin_state_share,Past share across the state,48.67345882515315,41.941627502441406
+xgb,lin_state_share,Past share across the state,51.918356080163356,41.27664566040039
+xgb,lin_state_share,Past share across the state,55.163253335173565,42.00388717651367
+xgb,lin_state_share,Past share across the state,58.40815059018377,36.76443099975586
+xgb,lin_state_share,Past share across the state,61.65304784519399,43.34970474243164
+xgb,lin_state_share,Past share across the state,64.8979451002042,42.4371223449707
+xgb,lin_share,Bloc's past share here,0.0,27.084444046020508
+xgb,lin_share,Bloc's past share here,3.6652868954482933,26.050662994384766
+xgb,lin_share,Bloc's past share here,7.330573790896587,26.245637893676758
+xgb,lin_share,Bloc's past share here,10.99586068634488,26.327899932861328
+xgb,lin_share,Bloc's past share here,14.661147581793173,25.93609046936035
+xgb,lin_share,Bloc's past share here,18.326434477241467,25.93389892578125
+xgb,lin_share,Bloc's past share here,21.99172137268976,25.766630172729492
+xgb,lin_share,Bloc's past share here,25.657008268138053,25.756832122802734
+xgb,lin_share,Bloc's past share here,29.322295163586347,26.424955368041992
+xgb,lin_share,Bloc's past share here,32.98758205903464,27.694244384765625
+xgb,lin_share,Bloc's past share here,36.65286895448293,29.61690330505371
+xgb,lin_share,Bloc's past share here,40.31815584993123,29.66942024230957
+xgb,lin_share,Bloc's past share here,43.98344274537952,31.621334075927734
+xgb,lin_share,Bloc's past share here,47.64872964082781,31.350820541381836
+xgb,lin_share,Bloc's past share here,51.31401653627611,34.541019439697266
+xgb,lin_share,Bloc's past share here,54.979303431724404,36.04167175292969
+xgb,lin_share,Bloc's past share here,58.64459032717269,37.29106140136719
+xgb,lin_share,Bloc's past share here,62.30987722262098,38.57212829589844
+xgb,lin_share,Bloc's past share here,65.97516411806927,44.487300872802734
+xgb,lin_share,Bloc's past share here,69.64045101351758,44.88151168823242
+xgb,lin_share,Bloc's past share here,73.30573790896587,46.24820327758789
+xgb,lin_share_norm,"Past share, rescaled to the blocs standing",0.0,30.208993911743164
+xgb,lin_share_norm,"Past share, rescaled to the blocs standing",3.8947088316062803,29.989953994750977
+xgb,lin_share_norm,"Past share, rescaled to the blocs standing",7.789417663212561,30.540658950805664
+xgb,lin_share_norm,"Past share, rescaled to the blocs standing",11.684126494818841,30.60810089111328
+xgb,lin_share_norm,"Past share, rescaled to the blocs standing",15.578835326425121,30.60810089111328
+xgb,lin_share_norm,"Past share, rescaled to the blocs standing",19.4735441580314,30.936796188354492
+xgb,lin_share_norm,"Past share, rescaled to the blocs standing",23.368252989637682,31.125810623168945
+xgb,lin_share_norm,"Past share, rescaled to the blocs standing",27.262961821243962,32.68666076660156
+xgb,lin_share_norm,"Past share, rescaled to the blocs standing",31.157670652850243,32.58271789550781
+xgb,lin_share_norm,"Past share, rescaled to the blocs standing",35.05237948445652,32.42732238769531
+xgb,lin_share_norm,"Past share, rescaled to the blocs standing",38.9470883160628,33.142173767089844
+xgb,lin_share_norm,"Past share, rescaled to the blocs standing",42.841797147669084,34.16464614868164
+xgb,lin_share_norm,"Past share, rescaled to the blocs standing",46.736505979275364,35.0897102355957
+xgb,lin_share_norm,"Past share, rescaled to the blocs standing",50.631214810881644,35.24064254760742
+xgb,lin_share_norm,"Past share, rescaled to the blocs standing",54.525923642487925,36.00960159301758
+xgb,lin_share_norm,"Past share, rescaled to the blocs standing",58.420632474094205,36.22022247314453
+xgb,lin_share_norm,"Past share, rescaled to the blocs standing",62.315341305700485,35.92326354980469
+xgb,lin_share_norm,"Past share, rescaled to the blocs standing",66.21005013730677,36.09844970703125
+xgb,lin_share_norm,"Past share, rescaled to the blocs standing",70.10475896891305,36.0765266418457
+xgb,lin_share_norm,"Past share, rescaled to the blocs standing",73.99946780051933,36.224857330322266
+xgb,lin_share_norm,"Past share, rescaled to the blocs standing",77.8941766321256,35.992774963378906
+xgb,n_blocs_target,Blocs standing now,2.0,41.31084060668945
+xgb,n_blocs_target,Blocs standing now,2.2,41.31084060668945
+xgb,n_blocs_target,Blocs standing now,2.4,41.31084060668945
+xgb,n_blocs_target,Blocs standing now,2.6,41.31084060668945
+xgb,n_blocs_target,Blocs standing now,2.8,41.31084060668945
+xgb,n_blocs_target,Blocs standing now,3.0,33.141658782958984
+xgb,n_blocs_target,Blocs standing now,3.2,33.141658782958984
+xgb,n_blocs_target,Blocs standing now,3.4000000000000004,33.141658782958984
+xgb,n_blocs_target,Blocs standing now,3.6,33.141658782958984
+xgb,n_blocs_target,Blocs standing now,3.8,33.141658782958984
+xgb,n_blocs_target,Blocs standing now,4.0,31.69423484802246
+xgb,n_blocs_target,Blocs standing now,4.2,31.69423484802246
+xgb,n_blocs_target,Blocs standing now,4.4,31.69423484802246
+xgb,n_blocs_target,Blocs standing now,4.6,31.69423484802246
+xgb,n_blocs_target,Blocs standing now,4.800000000000001,31.69423484802246
+xgb,n_blocs_target,Blocs standing now,5.0,30.98648452758789
+xgb,n_blocs_target,Blocs standing now,5.2,30.98648452758789
+xgb,n_blocs_target,Blocs standing now,5.4,30.98648452758789
+xgb,n_blocs_target,Blocs standing now,5.6,30.98648452758789
+xgb,n_blocs_target,Blocs standing now,5.800000000000001,30.98648452758789
+xgb,n_blocs_target,Blocs standing now,6.0,30.897218704223633
+xgb,src_margin,Last winning margin,1.6257312896323186,34.10870361328125
+xgb,src_margin,Last winning margin,4.643937933832259,34.08096694946289
+xgb,src_margin,Last winning margin,7.662144578032198,34.12893295288086
+xgb,src_margin,Last winning margin,10.680351222232138,34.10062026977539
+xgb,src_margin,Last winning margin,13.698557866432077,33.79623794555664
+xgb,src_margin,Last winning margin,16.716764510632018,33.89219665527344
+xgb,src_margin,Last winning margin,19.73497115483196,33.7252082824707
+xgb,src_margin,Last winning margin,22.7531777990319,33.56985092163086
+xgb,src_margin,Last winning margin,25.771384443231838,33.46950912475586
+xgb,src_margin,Last winning margin,28.789591087431777,33.19183349609375
+xgb,src_margin,Last winning margin,31.807797731631716,32.99264144897461
+xgb,src_margin,Last winning margin,34.82600437583166,32.867977142333984
+xgb,src_margin,Last winning margin,37.8442110200316,32.66055679321289
+xgb,src_margin,Last winning margin,40.862417664231536,32.70376205444336
+xgb,src_margin,Last winning margin,43.88062430843148,32.70717239379883
+xgb,src_margin,Last winning margin,46.898830952631414,32.50408935546875
+xgb,src_margin,Last winning margin,49.917037596831356,32.30229949951172
+xgb,src_margin,Last winning margin,52.9352442410313,31.59103775024414
+xgb,src_margin,Last winning margin,55.953450885231234,31.0759334564209
+xgb,src_margin,Last winning margin,58.97165752943118,30.96539306640625
+xgb,src_margin,Last winning margin,61.98986417363111,30.92949104309082
+lgbm,lin_state_share,Past share across the state,0.0,14.988642635300629
+lgbm,lin_state_share,Past share across the state,3.2448972550102098,14.649833817483893
+lgbm,lin_state_share,Past share across the state,6.4897945100204195,14.67017249806486
+lgbm,lin_state_share,Past share across the state,9.734691765030629,18.4400223260375
+lgbm,lin_state_share,Past share across the state,12.979589020040839,26.974809124645933
+lgbm,lin_state_share,Past share across the state,16.22448627505105,28.318312958608225
+lgbm,lin_state_share,Past share across the state,19.469383530061258,29.88575190925784
+lgbm,lin_state_share,Past share across the state,22.71428078507147,32.819155239548515
+lgbm,lin_state_share,Past share across the state,25.959178040081678,34.25421433733803
+lgbm,lin_state_share,Past share across the state,29.204075295091886,34.5295432591513
+lgbm,lin_state_share,Past share across the state,32.4489725501021,38.88362593451617
+lgbm,lin_state_share,Past share across the state,35.69386980511231,46.734491559452636
+lgbm,lin_state_share,Past share across the state,38.938767060122515,35.07167270791837
+lgbm,lin_state_share,Past share across the state,42.183664315132724,42.028360394919375
+lgbm,lin_state_share,Past share across the state,45.42856157014294,41.685138405797936
+lgbm,lin_state_share,Past share across the state,48.67345882515315,42.58088456730386
+lgbm,lin_state_share,Past share across the state,51.918356080163356,43.245255124949146
+lgbm,lin_state_share,Past share across the state,55.163253335173565,42.21632643066191
+lgbm,lin_state_share,Past share across the state,58.40815059018377,36.33666655044914
+lgbm,lin_state_share,Past share across the state,61.65304784519399,42.519182093882094
+lgbm,lin_state_share,Past share across the state,64.8979451002042,42.908470373332236
+lgbm,lin_share,Bloc's past share here,0.0,26.075593064462137
+lgbm,lin_share,Bloc's past share here,3.6652868954482933,25.6641136161738
+lgbm,lin_share,Bloc's past share here,7.330573790896587,25.648008473595393
+lgbm,lin_share,Bloc's past share here,10.99586068634488,25.81019534671792
+lgbm,lin_share,Bloc's past share here,14.661147581793173,25.759063023185245
+lgbm,lin_share,Bloc's past share here,18.326434477241467,25.60452416182015
+lgbm,lin_share,Bloc's past share here,21.99172137268976,25.567858733588725
+lgbm,lin_share,Bloc's past share here,25.657008268138053,26.31144841869088
+lgbm,lin_share,Bloc's past share here,29.322295163586347,26.532963667250655
+lgbm,lin_share,Bloc's past share here,32.98758205903464,27.198486779938808
+lgbm,lin_share,Bloc's past share here,36.65286895448293,30.125872011713604
+lgbm,lin_share,Bloc's past share here,40.31815584993123,30.473527445310502
+lgbm,lin_share,Bloc's past share here,43.98344274537952,32.590388652257296
+lgbm,lin_share,Bloc's past share here,47.64872964082781,32.280893557094316
+lgbm,lin_share,Bloc's past share here,51.31401653627611,35.39274737120073
+lgbm,lin_share,Bloc's past share here,54.979303431724404,37.447031532928904
+lgbm,lin_share,Bloc's past share here,58.64459032717269,38.47344713392753
+lgbm,lin_share,Bloc's past share here,62.30987722262098,40.82814591465667
+lgbm,lin_share,Bloc's past share here,65.97516411806927,46.4545118926494
+lgbm,lin_share,Bloc's past share here,69.64045101351758,46.96807095494882
+lgbm,lin_share,Bloc's past share here,73.30573790896587,47.27925871658599
+lgbm,lin_share_norm,"Past share, rescaled to the blocs standing",0.0,31.120057097196906
+lgbm,lin_share_norm,"Past share, rescaled to the blocs standing",3.8947088316062803,31.04527081883392
+lgbm,lin_share_norm,"Past share, rescaled to the blocs standing",7.789417663212561,31.586144225257165
+lgbm,lin_share_norm,"Past share, rescaled to the blocs standing",11.684126494818841,31.4872679703522
+lgbm,lin_share_norm,"Past share, rescaled to the blocs standing",15.578835326425121,31.71780261395844
+lgbm,lin_share_norm,"Past share, rescaled to the blocs standing",19.4735441580314,31.8726790282235
+lgbm,lin_share_norm,"Past share, rescaled to the blocs standing",23.368252989637682,31.955927147112387
+lgbm,lin_share_norm,"Past share, rescaled to the blocs standing",27.262961821243962,33.12601894642639
+lgbm,lin_share_norm,"Past share, rescaled to the blocs standing",31.157670652850243,32.71935225958508
+lgbm,lin_share_norm,"Past share, rescaled to the blocs standing",35.05237948445652,32.62837105242427
+lgbm,lin_share_norm,"Past share, rescaled to the blocs standing",38.9470883160628,32.970484413472796
+lgbm,lin_share_norm,"Past share, rescaled to the blocs standing",42.841797147669084,33.51945058228487
+lgbm,lin_share_norm,"Past share, rescaled to the blocs standing",46.736505979275364,34.262116747984265
+lgbm,lin_share_norm,"Past share, rescaled to the blocs standing",50.631214810881644,34.85927316268428
+lgbm,lin_share_norm,"Past share, rescaled to the blocs standing",54.525923642487925,35.640836896300875
+lgbm,lin_share_norm,"Past share, rescaled to the blocs standing",58.420632474094205,35.872868174820255
+lgbm,lin_share_norm,"Past share, rescaled to the blocs standing",62.315341305700485,35.035212076174325
+lgbm,lin_share_norm,"Past share, rescaled to the blocs standing",66.21005013730677,35.201967174172886
+lgbm,lin_share_norm,"Past share, rescaled to the blocs standing",70.10475896891305,35.35062195641113
+lgbm,lin_share_norm,"Past share, rescaled to the blocs standing",73.99946780051933,35.17838327582586
+lgbm,lin_share_norm,"Past share, rescaled to the blocs standing",77.8941766321256,34.5009939235165
+lgbm,n_blocs_target,Blocs standing now,2.0,40.3797480710275
+lgbm,n_blocs_target,Blocs standing now,2.2,40.3797480710275
+lgbm,n_blocs_target,Blocs standing now,2.4,40.3797480710275
+lgbm,n_blocs_target,Blocs standing now,2.6,33.204297772840356
+lgbm,n_blocs_target,Blocs standing now,2.8,33.204297772840356
+lgbm,n_blocs_target,Blocs standing now,3.0,33.204297772840356
+lgbm,n_blocs_target,Blocs standing now,3.2,33.204297772840356
+lgbm,n_blocs_target,Blocs standing now,3.4000000000000004,33.204297772840356
+lgbm,n_blocs_target,Blocs standing now,3.6,31.694074158424375
+lgbm,n_blocs_target,Blocs standing now,3.8,31.694074158424375
+lgbm,n_blocs_target,Blocs standing now,4.0,31.694074158424375
+lgbm,n_blocs_target,Blocs standing now,4.2,31.694074158424375
+lgbm,n_blocs_target,Blocs standing now,4.4,31.694074158424375
+lgbm,n_blocs_target,Blocs standing now,4.6,30.766822140991383
+lgbm,n_blocs_target,Blocs standing now,4.800000000000001,30.766822140991383
+lgbm,n_blocs_target,Blocs standing now,5.0,30.766822140991383
+lgbm,n_blocs_target,Blocs standing now,5.2,30.766822140991383
+lgbm,n_blocs_target,Blocs standing now,5.4,30.766822140991383
+lgbm,n_blocs_target,Blocs standing now,5.6,30.30674724918199
+lgbm,n_blocs_target,Blocs standing now,5.800000000000001,30.30674724918199
+lgbm,n_blocs_target,Blocs standing now,6.0,30.30674724918199
+lgbm,src_margin,Last winning margin,1.6257312896323186,34.20076981786273
+lgbm,src_margin,Last winning margin,4.643937933832259,34.2811569361186
+lgbm,src_margin,Last winning margin,7.662144578032198,34.29422551723845
+lgbm,src_margin,Last winning margin,10.680351222232138,34.20149444969355
+lgbm,src_margin,Last winning margin,13.698557866432077,33.92533580338928
+lgbm,src_margin,Last winning margin,16.716764510632018,33.97163052923672
+lgbm,src_margin,Last winning margin,19.73497115483196,33.60744806634348
+lgbm,src_margin,Last winning margin,22.7531777990319,33.443399650288875
+lgbm,src_margin,Last winning margin,25.771384443231838,33.23715900095606
+lgbm,src_margin,Last winning margin,28.789591087431777,33.11332544041252
+lgbm,src_margin,Last winning margin,31.807797731631716,32.941039112088106
+lgbm,src_margin,Last winning margin,34.82600437583166,32.789868244424575
+lgbm,src_margin,Last winning margin,37.8442110200316,32.60844700387441
+lgbm,src_margin,Last winning margin,40.862417664231536,32.50773646966498
+lgbm,src_margin,Last winning margin,43.88062430843148,32.508850410769085
+lgbm,src_margin,Last winning margin,46.898830952631414,32.73225852704375
+lgbm,src_margin,Last winning margin,49.917037596831356,32.01903314354732
+lgbm,src_margin,Last winning margin,52.9352442410313,31.632607937008196
+lgbm,src_margin,Last winning margin,55.953450885231234,31.056288181644124
+lgbm,src_margin,Last winning margin,58.97165752943118,30.807633157491214
+lgbm,src_margin,Last winning margin,61.98986417363111,30.519199357502792
+cat,lin_state_share,Past share across the state,0.0,16.593435186834924
+cat,lin_state_share,Past share across the state,3.2448972550102098,17.14124457154748
+cat,lin_state_share,Past share across the state,6.4897945100204195,17.952471645092313
+cat,lin_state_share,Past share across the state,9.734691765030629,21.73678254803106
+cat,lin_state_share,Past share across the state,12.979589020040839,26.565342506628138
+cat,lin_state_share,Past share across the state,16.22448627505105,29.537676743017837
+cat,lin_state_share,Past share across the state,19.469383530061258,32.15795717562814
+cat,lin_state_share,Past share across the state,22.71428078507147,32.879460792753285
+cat,lin_state_share,Past share across the state,25.959178040081678,34.82254165625251
+cat,lin_state_share,Past share across the state,29.204075295091886,35.33033507916414
+cat,lin_state_share,Past share across the state,32.4489725501021,39.15603995707942
+cat,lin_state_share,Past share across the state,35.69386980511231,45.19856157258622
+cat,lin_state_share,Past share across the state,38.938767060122515,36.02622871162366
+cat,lin_state_share,Past share across the state,42.183664315132724,41.14556321783464
+cat,lin_state_share,Past share across the state,45.42856157014294,41.841747472158104
+cat,lin_state_share,Past share across the state,48.67345882515315,41.99084695912171
+cat,lin_state_share,Past share across the state,51.918356080163356,42.28035689152842
+cat,lin_state_share,Past share across the state,55.163253335173565,41.665808552276786
+cat,lin_state_share,Past share across the state,58.40815059018377,37.83472687824594
+cat,lin_state_share,Past share across the state,61.65304784519399,41.3762538654706
+cat,lin_state_share,Past share across the state,64.8979451002042,43.10729367699709
+cat,lin_share,Bloc's past share here,0.0,28.466413853445243
+cat,lin_share,Bloc's past share here,3.6652868954482933,28.20672870504851
+cat,lin_share,Bloc's past share here,7.330573790896587,28.20672870504851
+cat,lin_share,Bloc's past share here,10.99586068634488,28.074823603122685
+cat,lin_share,Bloc's past share here,14.661147581793173,28.080543403968473
+cat,lin_share,Bloc's past share here,18.326434477241467,28.080543403968473
+cat,lin_share,Bloc's past share here,21.99172137268976,28.117713774589536
+cat,lin_share,Bloc's past share here,25.657008268138053,29.004232019098172
+cat,lin_share,Bloc's past share here,29.322295163586347,28.930254570870925
+cat,lin_share,Bloc's past share here,32.98758205903464,29.852405096477902
+cat,lin_share,Bloc's past share here,36.65286895448293,30.870006767038344
+cat,lin_share,Bloc's past share here,40.31815584993123,31.305421152897313
+cat,lin_share,Bloc's past share here,43.98344274537952,32.94719286886056
+cat,lin_share,Bloc's past share here,47.64872964082781,33.838161993019945
+cat,lin_share,Bloc's past share here,51.31401653627611,34.39912928708074
+cat,lin_share,Bloc's past share here,54.979303431724404,35.4307063278064
+cat,lin_share,Bloc's past share here,58.64459032717269,36.39076495588227
+cat,lin_share,Bloc's past share here,62.30987722262098,37.11977712078181
+cat,lin_share,Bloc's past share here,65.97516411806927,39.46760557324356
+cat,lin_share,Bloc's past share here,69.64045101351758,40.25605657017786
+cat,lin_share,Bloc's past share here,73.30573790896587,40.710388062570736
+cat,lin_share_norm,"Past share, rescaled to the blocs standing",0.0,28.60336290816055
+cat,lin_share_norm,"Past share, rescaled to the blocs standing",3.8947088316062803,28.802178910192104
+cat,lin_share_norm,"Past share, rescaled to the blocs standing",7.789417663212561,28.8186370838956
+cat,lin_share_norm,"Past share, rescaled to the blocs standing",11.684126494818841,28.93629446074823
+cat,lin_share_norm,"Past share, rescaled to the blocs standing",15.578835326425121,28.92408224811464
+cat,lin_share_norm,"Past share, rescaled to the blocs standing",19.4735441580314,29.453799543527644
+cat,lin_share_norm,"Past share, rescaled to the blocs standing",23.368252989637682,30.471097598045034
+cat,lin_share_norm,"Past share, rescaled to the blocs standing",27.262961821243962,30.43100563092507
+cat,lin_share_norm,"Past share, rescaled to the blocs standing",31.157670652850243,30.724899935290996
+cat,lin_share_norm,"Past share, rescaled to the blocs standing",35.05237948445652,31.20753307332059
+cat,lin_share_norm,"Past share, rescaled to the blocs standing",38.9470883160628,31.626941234300915
+cat,lin_share_norm,"Past share, rescaled to the blocs standing",42.841797147669084,32.4722389932461
+cat,lin_share_norm,"Past share, rescaled to the blocs standing",46.736505979275364,34.01351195597644
+cat,lin_share_norm,"Past share, rescaled to the blocs standing",50.631214810881644,35.0134440188138
+cat,lin_share_norm,"Past share, rescaled to the blocs standing",54.525923642487925,36.76009867658314
+cat,lin_share_norm,"Past share, rescaled to the blocs standing",58.420632474094205,37.102739718894334
+cat,lin_share_norm,"Past share, rescaled to the blocs standing",62.315341305700485,37.483304391295476
+cat,lin_share_norm,"Past share, rescaled to the blocs standing",66.21005013730677,38.342357428189445
+cat,lin_share_norm,"Past share, rescaled to the blocs standing",70.10475896891305,38.64327360567287
+cat,lin_share_norm,"Past share, rescaled to the blocs standing",73.99946780051933,38.63856310852288
+cat,lin_share_norm,"Past share, rescaled to the blocs standing",77.8941766321256,38.48083976984947
+cat,n_blocs_target,Blocs standing now,2.0,42.46206424653076
+cat,n_blocs_target,Blocs standing now,2.2,42.46206424653076
+cat,n_blocs_target,Blocs standing now,2.4,42.46206424653076
+cat,n_blocs_target,Blocs standing now,2.6,33.18799570068895
+cat,n_blocs_target,Blocs standing now,2.8,33.18799570068895
+cat,n_blocs_target,Blocs standing now,3.0,33.18799570068895
+cat,n_blocs_target,Blocs standing now,3.2,33.18799570068895
+cat,n_blocs_target,Blocs standing now,3.4000000000000004,33.18799570068895
+cat,n_blocs_target,Blocs standing now,3.6,31.637794397095565
+cat,n_blocs_target,Blocs standing now,3.8,31.637794397095565
+cat,n_blocs_target,Blocs standing now,4.0,31.637794397095565
+cat,n_blocs_target,Blocs standing now,4.2,31.637794397095565
+cat,n_blocs_target,Blocs standing now,4.4,31.637794397095565
+cat,n_blocs_target,Blocs standing now,4.6,31.044085635889296
+cat,n_blocs_target,Blocs standing now,4.800000000000001,31.044085635889296
+cat,n_blocs_target,Blocs standing now,5.0,31.044085635889296
+cat,n_blocs_target,Blocs standing now,5.2,31.044085635889296
+cat,n_blocs_target,Blocs standing now,5.4,31.044085635889296
+cat,n_blocs_target,Blocs standing now,5.6,30.848082168010855
+cat,n_blocs_target,Blocs standing now,5.800000000000001,30.848082168010855
+cat,n_blocs_target,Blocs standing now,6.0,30.848082168010855
+cat,src_margin,Last winning margin,1.6257312896323186,33.33743821311771
+cat,src_margin,Last winning margin,4.643937933832259,33.38557467429178
+cat,src_margin,Last winning margin,7.662144578032198,33.416129007634794
+cat,src_margin,Last winning margin,10.680351222232138,33.41690479677402
+cat,src_margin,Last winning margin,13.698557866432077,33.4085993703589
+cat,src_margin,Last winning margin,16.716764510632018,33.40597898910989
+cat,src_margin,Last winning margin,19.73497115483196,33.483713220602034
+cat,src_margin,Last winning margin,22.7531777990319,33.407211514656666
+cat,src_margin,Last winning margin,25.771384443231838,33.45089219302289
+cat,src_margin,Last winning margin,28.789591087431777,33.52325628493393
+cat,src_margin,Last winning margin,31.807797731631716,33.38261361259228
+cat,src_margin,Last winning margin,34.82600437583166,33.34194496842891
+cat,src_margin,Last winning margin,37.8442110200316,33.238052446613175
+cat,src_margin,Last winning margin,40.862417664231536,33.364152908565806
+cat,src_margin,Last winning margin,43.88062430843148,33.58070604615036
+cat,src_margin,Last winning margin,46.898830952631414,33.597618508448825
+cat,src_margin,Last winning margin,49.917037596831356,33.42097406275042
+cat,src_margin,Last winning margin,52.9352442410313,33.39135449736546
+cat,src_margin,Last winning margin,55.953450885231234,33.45901550138782
+cat,src_margin,Last winning margin,58.97165752943118,33.50601206841422
+cat,src_margin,Last winning margin,61.98986417363111,33.85659520041887
+rf,lin_state_share,Past share across the state,0.0,19.32772985999237
+rf,lin_state_share,Past share across the state,3.2448972550102098,20.00981908813703
+rf,lin_state_share,Past share across the state,6.4897945100204195,20.149122933219047
+rf,lin_state_share,Past share across the state,9.734691765030629,21.920291563758884
+rf,lin_state_share,Past share across the state,12.979589020040839,27.830652478634335
+rf,lin_state_share,Past share across the state,16.22448627505105,28.69486223538535
+rf,lin_state_share,Past share across the state,19.469383530061258,30.04221909504355
+rf,lin_state_share,Past share across the state,22.71428078507147,33.48349895669686
+rf,lin_state_share,Past share across the state,25.959178040081678,34.3433273058601
+rf,lin_state_share,Past share across the state,29.204075295091886,34.691671069079774
+rf,lin_state_share,Past share across the state,32.4489725501021,37.37711353133298
+rf,lin_state_share,Past share across the state,35.69386980511231,40.49775187385236
+rf,lin_state_share,Past share across the state,38.938767060122515,39.72175869455334
+rf,lin_state_share,Past share across the state,42.183664315132724,40.16422914068498
+rf,lin_state_share,Past share across the state,45.42856157014294,42.294824857018696
+rf,lin_state_share,Past share across the state,48.67345882515315,42.2553713073498
+rf,lin_state_share,Past share across the state,51.918356080163356,42.277262102755536
+rf,lin_state_share,Past share across the state,55.163253335173565,41.862259491174484
+rf,lin_state_share,Past share across the state,58.40815059018377,41.05938902418136
+rf,lin_state_share,Past share across the state,61.65304784519399,41.38752106749209
+rf,lin_state_share,Past share across the state,64.8979451002042,41.27695131763342
+rf,lin_share,Bloc's past share here,0.0,26.477760813369596
+rf,lin_share,Bloc's past share here,3.6652868954482933,26.52072161058111
+rf,lin_share,Bloc's past share here,7.330573790896587,26.661221450122046
+rf,lin_share,Bloc's past share here,10.99586068634488,26.982017222376875
+rf,lin_share,Bloc's past share here,14.661147581793173,27.00859679823107
+rf,lin_share,Bloc's past share here,18.326434477241467,26.988044009382012
+rf,lin_share,Bloc's past share here,21.99172137268976,27.06729598087187
+rf,lin_share,Bloc's past share here,25.657008268138053,27.138973079688142
+rf,lin_share,Bloc's past share here,29.322295163586347,30.06027546547641
+rf,lin_share,Bloc's past share here,32.98758205903464,31.016222787559727
+rf,lin_share,Bloc's past share here,36.65286895448293,32.07613083519357
+rf,lin_share,Bloc's past share here,40.31815584993123,32.172054925043625
+rf,lin_share,Bloc's past share here,43.98344274537952,33.27367380999463
+rf,lin_share,Bloc's past share here,47.64872964082781,33.37767809802251
+rf,lin_share,Bloc's past share here,51.31401653627611,35.28752098024149
+rf,lin_share,Bloc's past share here,54.979303431724404,36.822826294354826
+rf,lin_share,Bloc's past share here,58.64459032717269,37.48296990450556
+rf,lin_share,Bloc's past share here,62.30987722262098,38.34765671476293
+rf,lin_share,Bloc's past share here,65.97516411806927,42.751556022542985
+rf,lin_share,Bloc's past share here,69.64045101351758,42.89755640305247
+rf,lin_share,Bloc's past share here,73.30573790896587,43.08208006959221
+rf,lin_share_norm,"Past share, rescaled to the blocs standing",0.0,28.37076058507596
+rf,lin_share_norm,"Past share, rescaled to the blocs standing",3.8947088316062803,28.455408359262083
+rf,lin_share_norm,"Past share, rescaled to the blocs standing",7.789417663212561,28.747300600199303
+rf,lin_share_norm,"Past share, rescaled to the blocs standing",11.684126494818841,29.045663195452082
+rf,lin_share_norm,"Past share, rescaled to the blocs standing",15.578835326425121,29.158316640592826
+rf,lin_share_norm,"Past share, rescaled to the blocs standing",19.4735441580314,29.413579001662065
+rf,lin_share_norm,"Past share, rescaled to the blocs standing",23.368252989637682,29.742409958636642
+rf,lin_share_norm,"Past share, rescaled to the blocs standing",27.262961821243962,31.928139015194834
+rf,lin_share_norm,"Past share, rescaled to the blocs standing",31.157670652850243,31.862629175727452
+rf,lin_share_norm,"Past share, rescaled to the blocs standing",35.05237948445652,32.671649427889406
+rf,lin_share_norm,"Past share, rescaled to the blocs standing",38.9470883160628,33.1990438262531
+rf,lin_share_norm,"Past share, rescaled to the blocs standing",42.841797147669084,33.9657828859751
+rf,lin_share_norm,"Past share, rescaled to the blocs standing",46.736505979275364,34.46059823194642
+rf,lin_share_norm,"Past share, rescaled to the blocs standing",50.631214810881644,35.29292390334538
+rf,lin_share_norm,"Past share, rescaled to the blocs standing",54.525923642487925,35.83627358943671
+rf,lin_share_norm,"Past share, rescaled to the blocs standing",58.420632474094205,36.0727670531634
+rf,lin_share_norm,"Past share, rescaled to the blocs standing",62.315341305700485,36.17549526086893
+rf,lin_share_norm,"Past share, rescaled to the blocs standing",66.21005013730677,36.89306661855953
+rf,lin_share_norm,"Past share, rescaled to the blocs standing",70.10475896891305,37.03816087521643
+rf,lin_share_norm,"Past share, rescaled to the blocs standing",73.99946780051933,36.93430084904496
+rf,lin_share_norm,"Past share, rescaled to the blocs standing",77.8941766321256,36.99835220249566
+rf,n_blocs_target,Blocs standing now,2.0,37.16079669184298
+rf,n_blocs_target,Blocs standing now,2.2,37.16079669184298
+rf,n_blocs_target,Blocs standing now,2.4,37.16079669184298
+rf,n_blocs_target,Blocs standing now,2.6,33.3183027561363
+rf,n_blocs_target,Blocs standing now,2.8,33.3183027561363
+rf,n_blocs_target,Blocs standing now,3.0,33.3183027561363
+rf,n_blocs_target,Blocs standing now,3.2,33.3183027561363
+rf,n_blocs_target,Blocs standing now,3.4000000000000004,33.31830275613629
+rf,n_blocs_target,Blocs standing now,3.6,32.11277592186328
+rf,n_blocs_target,Blocs standing now,3.8,32.11277592186328
+rf,n_blocs_target,Blocs standing now,4.0,32.11277592186328
+rf,n_blocs_target,Blocs standing now,4.2,32.11277592186328
+rf,n_blocs_target,Blocs standing now,4.4,32.11277592186328
+rf,n_blocs_target,Blocs standing now,4.6,31.737285268064863
+rf,n_blocs_target,Blocs standing now,4.800000000000001,31.737285268064863
+rf,n_blocs_target,Blocs standing now,5.0,31.737285268064863
+rf,n_blocs_target,Blocs standing now,5.2,31.737285268064866
+rf,n_blocs_target,Blocs standing now,5.4,31.737285268064866
+rf,n_blocs_target,Blocs standing now,5.6,31.693705305100032
+rf,n_blocs_target,Blocs standing now,5.800000000000001,31.693705305100032
+rf,n_blocs_target,Blocs standing now,6.0,31.693705305100032
+rf,src_margin,Last winning margin,1.6257312896323186,33.51146204546032
+rf,src_margin,Last winning margin,4.643937933832259,33.467844878324
+rf,src_margin,Last winning margin,7.662144578032198,33.45551604785691
+rf,src_margin,Last winning margin,10.680351222232138,33.444062736907284
+rf,src_margin,Last winning margin,13.698557866432077,33.40593725015326
+rf,src_margin,Last winning margin,16.716764510632018,33.364680892337766
+rf,src_margin,Last winning margin,19.73497115483196,33.334960642505806
+rf,src_margin,Last winning margin,22.7531777990319,33.305999707555834
+rf,src_margin,Last winning margin,25.771384443231838,33.27220646783835
+rf,src_margin,Last winning margin,28.789591087431777,33.18263559183007
+rf,src_margin,Last winning margin,31.807797731631716,33.10127498230439
+rf,src_margin,Last winning margin,34.82600437583166,33.09527612180151
+rf,src_margin,Last winning margin,37.8442110200316,33.09443222955287
+rf,src_margin,Last winning margin,40.862417664231536,33.09119263381683
+rf,src_margin,Last winning margin,43.88062430843148,33.28036867340716
+rf,src_margin,Last winning margin,46.898830952631414,33.556246264346534
+rf,src_margin,Last winning margin,49.917037596831356,34.79357437807102
+rf,src_margin,Last winning margin,52.9352442410313,34.52408192527621
+rf,src_margin,Last winning margin,55.953450885231234,34.65663674249388
+rf,src_margin,Last winning margin,58.97165752943118,34.51620372298694
+rf,src_margin,Last winning margin,61.98986417363111,34.44952932590591

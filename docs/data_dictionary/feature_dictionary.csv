@@ -1,0 +1,18 @@
+feature,definition,known_from,missing_values
+lin_share,Vote share won in this seat at T-1 by the parties that form the bloc at T,Election results at T-1,State share if the seat had no poll; 0 if its parties did not stand
+lin_share_norm,lin_share rescaled so the blocs standing at T sum to 100,Election results at T-1,Equal split if every bloc had 0
+lin_contested,1 if any of the bloc's parties stood here at T-1,Election results at T-1,none
+lin_won,1 if one of the bloc's parties won here at T-1,Election results at T-1,none
+lin_state_share,The bloc's parties' share of the state's votes at T-1,Election results at T-1,0
+lin_gap_to_top,lin_share minus the T-1 winner's share,Election results at T-1,0
+src_margin,"Winning margin at T-1, pp",Election results at T-1,"Median of the election, flagged by src_missing"
+src_turnout,"Turnout at T-1 (in person; full roll for GE11, where that is all that is recorded)",Election results at T-1,"Median, flagged by src_missing"
+n_blocs_target,Blocs standing at T,Nomination day of T,none
+n_blocs_source,Blocs standing at T-1,Election results at T-1,Median
+bloc_candidates_target,Candidates the bloc fields in the seat at T,Nomination day of T,none
+src_missing,1 if the seat had no poll at T-1,Election results at T-1,none
+region_sabah,1 if in Sabah,Geography,none
+region_sarawak,1 if in Sarawak,Geography,none
+boundary_changed,1 if the seat was redrawn between T-1 and T,Boundary files,none
+l4l_national_swing / l4l_state_swing / l4l_seat_swing,"Change in the bloc's parties' share, T-2 to T-1, over seats contested both times (swing models only)",Election results at T-1 and T-2,0
+log_src_roll,Log of registered voters at T-1 (turnout models only),Election results at T-1,Median

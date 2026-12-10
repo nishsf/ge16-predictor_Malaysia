@@ -1,0 +1,49 @@
+check,observed,expected,status,detail
+GE12: seats,222,222,PASS,
+GE12: unique P-codes,222,222,PASS,
+GE12: candidate records,479,-,PASS,
+GE12: candidate votes sum to seat valid votes,0,0,PASS,
+GE12: one rank-1 candidate per seat,0,0,PASS,
+GE12: seats with zero counted votes,8,8,PASS,"P.157 Pengerang, P.182 Pensiangan, P.191 Kalabakan, P.206 Tanjong Manis, P.207 Igan, P.210 Kanowit, P.214 Selangau, P.215 Kapit"
+GE12: zero-vote candidate records preserved,8,8,PASS,
+GE12: postal streams with voters_total = 0 (excluded from turnout),222,reported,PASS,222 postal streams in total
+GE12: non-postal streams with voters_total = 0,0,0,PASS,
+GE12: saluran stats valid votes = seat valid votes,0,0,PASS,
+GE13: seats,222,222,PASS,
+GE13: unique P-codes,222,222,PASS,
+GE13: candidate records,579,-,PASS,
+GE13: candidate votes sum to seat valid votes,0,0,PASS,
+GE13: one rank-1 candidate per seat,0,0,PASS,
+GE13: seats with zero counted votes,0,0,PASS,
+GE13: zero-vote candidate records preserved,0,0,PASS,
+GE13: postal streams with voters_total = 0 (excluded from turnout),222,reported,PASS,222 postal streams in total
+GE13: non-postal streams with voters_total = 0,0,0,PASS,
+GE13: saluran stats valid votes = seat valid votes,0,0,PASS,
+GE14: seats,222,222,PASS,
+GE14: unique P-codes,222,222,PASS,
+GE14: candidate records,687,-,PASS,
+GE14: candidate votes sum to seat valid votes,0,0,PASS,
+GE14: one rank-1 candidate per seat,0,0,PASS,
+GE14: seats with zero counted votes,0,0,PASS,
+GE14: zero-vote candidate records preserved,0,0,PASS,
+GE14: postal streams with voters_total = 0 (excluded from turnout),222,reported,PASS,222 postal streams in total
+GE14: non-postal streams with voters_total = 0,0,0,PASS,
+GE14: saluran stats valid votes = seat valid votes,0,0,PASS,
+GE15: seats,222,222,PASS,
+GE15: unique P-codes,222,222,PASS,
+GE15: candidate records,945,-,PASS,
+GE15: candidate votes sum to seat valid votes,0,0,PASS,
+GE15: one rank-1 candidate per seat,0,0,PASS,
+GE15: seats with zero counted votes,0,0,PASS,
+GE15: zero-vote candidate records preserved,0,0,PASS,
+GE15: postal streams with voters_total = 0 (excluded from turnout),222,222,PASS,222 postal streams in total
+GE15: non-postal streams with voters_total = 0,0,0,PASS,
+GE15: saluran stats valid votes = seat valid votes,0,0,PASS,
+GE12: existing ballots-vs-stats cross-validation (unmatched/mismatched groups),0/0,0/0,PASS,21917 groups matched
+GE13: existing ballots-vs-stats cross-validation (unmatched/mismatched groups),0/0,0/0,PASS,26350 groups matched
+GE14: existing ballots-vs-stats cross-validation (unmatched/mismatched groups),0/0,0/0,PASS,29240 groups matched
+GE15: existing ballots-vs-stats cross-validation (unmatched/mismatched groups),0/0,0/0,PASS,39536 groups matched
+GE12: winner votes match SPR open-data winner table (independent source),211/214,all listed,WARN,"214 seats listed by SPR. Winner votes differ for: P.052 BAYAN BARU, P.062 SUNGAI SIPUT, P.127 JEMPOL. Processed (MECo-derived) values are kept; differences are reported, not corrected."
+GE13: winner votes match SPR open-data winner table (independent source),222/224,all listed,WARN,"222 seats listed by SPR. SPR lists 2 winners for P.170, P.180. Processed (MECo-derived) values are kept; differences are reported, not corrected."
+GE14: winner votes match SPR open-data winner table (independent source),221/222,all listed,WARN,"222 seats listed by SPR. Winner votes differ for: P.075 BAGAN DATUK. Processed (MECo-derived) values are kept; differences are reported, not corrected."
+GE15: winner votes match SPR open-data winner table (independent source),221/221,all listed,PASS,"221 seats listed by SPR. Processed (MECo-derived) values are kept; differences are reported, not corrected."

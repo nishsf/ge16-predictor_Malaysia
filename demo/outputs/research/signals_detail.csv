@@ -1,0 +1,96 @@
+signal,target,source,weight,seats,correct,rows,mae_pp
+State elections,GE13,Sarawak Apr 2011,0.0,27,22,69,12.14040280492786
+State elections,GE13,Sarawak Apr 2011,0.25,27,24,69,9.71744688186808
+State elections,GE13,Sarawak Apr 2011,0.5,27,25,69,7.658179688721101
+State elections,GE13,Sarawak Apr 2011,0.75,27,26,69,5.93085085475654
+State elections,GE13,Sarawak Apr 2011,1.0,27,25,69,6.302721610895662
+State elections,GE14,Sarawak May 2016,0.0,18,15,42,17.274040617468625
+State elections,GE14,Sarawak May 2016,0.25,18,14,42,15.716425997016342
+State elections,GE14,Sarawak May 2016,0.5,18,14,42,14.507151658734504
+State elections,GE14,Sarawak May 2016,0.75,18,14,42,13.370693918216508
+State elections,GE14,Sarawak May 2016,1.0,18,13,42,13.548896947026462
+State elections,GE15,Johor Mar 2022,0.0,26,20,95,12.303479306701515
+State elections,GE15,Melaka Nov 2021,0.0,6,2,25,11.475416863675026
+State elections,GE15,Sabah Sep 2020,0.0,5,3,22,21.539708149286607
+State elections,GE15,Sarawak Dec 2021,0.0,14,12,40,7.329698450981285
+State elections,GE15,Johor Mar 2022,0.25,26,21,95,9.76036012579961
+State elections,GE15,Melaka Nov 2021,0.25,6,2,25,9.499080092106828
+State elections,GE15,Sabah Sep 2020,0.25,5,3,22,20.0974070603336
+State elections,GE15,Sarawak Dec 2021,0.25,14,13,40,4.561406725983731
+State elections,GE15,Johor Mar 2022,0.5,26,19,95,7.710340696839741
+State elections,GE15,Melaka Nov 2021,0.5,6,2,25,7.537969868106343
+State elections,GE15,Sabah Sep 2020,0.5,5,3,22,18.806145715802625
+State elections,GE15,Sarawak Dec 2021,0.5,14,11,40,7.455566804972202
+State elections,GE15,Johor Mar 2022,0.75,26,20,95,6.823073411567902
+State elections,GE15,Melaka Nov 2021,0.75,6,2,25,5.673943419946288
+State elections,GE15,Sabah Sep 2020,0.75,5,3,22,17.546161650092305
+State elections,GE15,Sarawak Dec 2021,0.75,14,10,40,12.158541125055981
+State elections,GE15,Johor Mar 2022,1.0,26,16,95,7.4002981332791
+State elections,GE15,Melaka Nov 2021,1.0,6,2,25,4.857941971925857
+State elections,GE15,Sabah Sep 2020,1.0,5,3,22,16.286177584381985
+State elections,GE15,Sarawak Dec 2021,1.0,14,9,40,17.341931452916022
+By-elections,GE13,P.036 Kuala Terengganu Jan 2009,0.0,1,0,3,5.031984870548211
+By-elections,GE13,P.044 Permatang Pauh Aug 2008,0.0,1,1,3,3.271215332307985
+By-elections,GE13,P.059 Bukit Gantang Apr 2009,0.0,1,1,2,1.2159158095890454
+By-elections,GE13,P.094 Hulu Selangor Apr 2010,0.0,1,0,3,2.61218097184709
+By-elections,GE13,P.185 Batu Sapi Nov 2010,0.0,1,1,3,28.1623821690079
+By-elections,GE13,P.212 Sibu May 2010,0.0,1,0,3,4.2075677015025
+By-elections,GE13,P.036 Kuala Terengganu Jan 2009,0.25,1,1,3,4.543302489348926
+By-elections,GE13,P.044 Permatang Pauh Aug 2008,0.25,1,1,3,3.7054524484916094
+By-elections,GE13,P.059 Bukit Gantang Apr 2009,0.25,1,1,2,1.558736671575197
+By-elections,GE13,P.094 Hulu Selangor Apr 2010,0.25,1,1,3,2.2789556766637857
+By-elections,GE13,P.185 Batu Sapi Nov 2010,0.25,1,1,3,23.886744197407467
+By-elections,GE13,P.212 Sibu May 2010,0.25,1,0,3,3.5133655908323163
+By-elections,GE13,P.036 Kuala Terengganu Jan 2009,0.5,1,1,3,4.054620108149641
+By-elections,GE13,P.044 Permatang Pauh Aug 2008,0.5,1,1,3,4.139689564675229
+By-elections,GE13,P.059 Bukit Gantang Apr 2009,0.5,1,1,2,1.9015575335613484
+By-elections,GE13,P.094 Hulu Selangor Apr 2010,0.5,1,1,3,1.9457303814804814
+By-elections,GE13,P.185 Batu Sapi Nov 2010,0.5,1,1,3,19.611106225807035
+By-elections,GE13,P.212 Sibu May 2010,0.5,1,0,3,2.8191634801621333
+By-elections,GE13,P.036 Kuala Terengganu Jan 2009,0.75,1,1,3,3.5659377269503523
+By-elections,GE13,P.044 Permatang Pauh Aug 2008,0.75,1,1,3,4.573926680858846
+By-elections,GE13,P.059 Bukit Gantang Apr 2009,0.75,1,1,2,2.2443783955474927
+By-elections,GE13,P.094 Hulu Selangor Apr 2010,0.75,1,1,3,1.8418938196885282
+By-elections,GE13,P.185 Batu Sapi Nov 2010,0.75,1,1,3,15.335468254206605
+By-elections,GE13,P.212 Sibu May 2010,0.75,1,0,3,2.185272877445617
+By-elections,GE13,P.036 Kuala Terengganu Jan 2009,1.0,1,1,3,3.0772553457510674
+By-elections,GE13,P.044 Permatang Pauh Aug 2008,1.0,1,1,3,5.00816379704247
+By-elections,GE13,P.059 Bukit Gantang Apr 2009,1.0,1,1,2,2.5871992575336478
+By-elections,GE13,P.094 Hulu Selangor Apr 2010,1.0,1,1,3,1.8418938196885304
+By-elections,GE13,P.185 Batu Sapi Nov 2010,1.0,1,1,3,11.059830282606177
+By-elections,GE13,P.212 Sibu May 2010,1.0,1,1,3,1.5774659123327153
+By-elections,GE14,P.044 Permatang Pauh May 2015,0.0,1,1,3,13.707984851785783
+By-elections,GE14,P.067 Kuala Kangsar Jun 2016,0.0,1,1,3,25.15412088681657
+By-elections,GE14,P.076 Telok Intan May 2014,0.0,1,1,3,8.001843855155315
+By-elections,GE14,P.091 Rompin May 2015,0.0,1,1,3,10.49026236311356
+By-elections,GE14,P.093 Sungai Besar Jun 2016,0.0,1,0,3,28.003745675929338
+By-elections,GE14,P.044 Permatang Pauh May 2015,0.25,1,1,3,13.707888076487423
+By-elections,GE14,P.067 Kuala Kangsar Jun 2016,0.25,1,1,3,21.666161860341763
+By-elections,GE14,P.076 Telok Intan May 2014,0.25,1,1,3,8.001941584684474
+By-elections,GE14,P.091 Rompin May 2015,0.25,1,1,3,10.490262363113562
+By-elections,GE14,P.093 Sungai Besar Jun 2016,0.25,1,0,3,23.970168402915448
+By-elections,GE14,P.044 Permatang Pauh May 2015,0.5,1,1,3,13.707791301189069
+By-elections,GE14,P.067 Kuala Kangsar Jun 2016,0.5,1,1,3,18.17820283386695
+By-elections,GE14,P.076 Telok Intan May 2014,0.5,1,1,3,8.480691214861288
+By-elections,GE14,P.091 Rompin May 2015,0.5,1,1,3,10.490262363113562
+By-elections,GE14,P.093 Sungai Besar Jun 2016,0.5,1,0,3,19.936591129901554
+By-elections,GE14,P.044 Permatang Pauh May 2015,0.75,1,1,3,13.707694525890709
+By-elections,GE14,P.067 Kuala Kangsar Jun 2016,0.75,1,1,3,14.690243807392143
+By-elections,GE14,P.076 Telok Intan May 2014,0.75,1,1,3,9.812278048773045
+By-elections,GE14,P.091 Rompin May 2015,0.75,1,1,3,10.490262363113564
+By-elections,GE14,P.093 Sungai Besar Jun 2016,0.75,1,0,3,15.903013856887661
+By-elections,GE14,P.044 Permatang Pauh May 2015,1.0,1,1,3,13.70759775059235
+By-elections,GE14,P.067 Kuala Kangsar Jun 2016,1.0,1,1,3,11.202284780917333
+By-elections,GE14,P.076 Telok Intan May 2014,1.0,1,0,3,11.143864882684802
+By-elections,GE14,P.091 Rompin May 2015,1.0,1,1,3,10.490262363113564
+By-elections,GE14,P.093 Sungai Besar Jun 2016,1.0,1,0,3,11.86943658387377
+By-elections,GE15,P.165 Tanjung Piai Nov 2019,0.0,1,0,3,20.979539500093466
+By-elections,GE15,P.176 Kimanis Jan 2020,0.0,1,1,5,10.298699222035543
+By-elections,GE15,P.165 Tanjung Piai Nov 2019,0.25,1,1,3,20.978980540090813
+By-elections,GE15,P.176 Kimanis Jan 2020,0.25,1,1,5,10.300332764560965
+By-elections,GE15,P.165 Tanjung Piai Nov 2019,0.5,1,1,3,20.978421580088153
+By-elections,GE15,P.176 Kimanis Jan 2020,0.5,1,1,5,10.301966307086385
+By-elections,GE15,P.165 Tanjung Piai Nov 2019,0.75,1,1,3,20.9778626200855
+By-elections,GE15,P.176 Kimanis Jan 2020,0.75,1,1,5,10.303599849611805
+By-elections,GE15,P.165 Tanjung Piai Nov 2019,1.0,1,1,3,20.97730366008284
+By-elections,GE15,P.176 Kimanis Jan 2020,1.0,1,1,5,10.305233392137223

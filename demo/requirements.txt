@@ -1,0 +1,19 @@
+# Exact versions used for the stored results: requirements.lock.txt
+# GE16 Predictor prototype (demo/). Install into the existing project venv:
+#   pip install -r demo/requirements.txt
+# Already required by the collector (../requirements.txt): pandas, pyarrow, PyYAML, pytest
+pandas>=2.1
+pyarrow>=14.0
+numpy>=1.26
+geopandas>=1.0        # boundary maps (already in the venv for the boundary audit)
+shapely>=2.0
+streamlit>=1.55       # app; brings altair and pydeck, used for charts and maps
+scikit-learn>=1.5     # linear, forest and boosting models
+xgboost>=3.0
+lightgbm>=4.5
+catboost>=1.2
+statsmodels>=0.14     # regression diagnostics and the multilevel model
+shap>=0.50
+scipy>=1.14
+PyYAML>=6.0
+pytest>=7.4

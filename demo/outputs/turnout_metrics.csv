@@ -1,0 +1,10 @@
+target,model,model_label,status,seats,excluded_seats,mae_pp,bias_pp,rmse_pp
+GE13,persistence,Persistence (previous turnout),evaluated,214.0,8.0,8.80915544777959,-8.80915544777959,9.408184690744491
+GE13,national_change,National change continuation,not evaluable,,,,,
+GE13,ridge,Ridge regression (ML),not evaluable,,,,,
+GE14,persistence,Persistence (previous turnout),evaluated,222.0,0.0,3.327389537759058,3.2273372572902534,3.803472370221393
+GE14,national_change,National change continuation,evaluated,222.0,0.0,11.80828956139471,11.80828956139471,11.978580828482439
+GE14,ridge,Ridge regression (ML),evaluated,222.0,0.0,6.547969266015886,6.547969266015886,7.019598194450436
+GE15,persistence,Persistence (previous turnout),evaluated,222.0,0.0,7.815316156403442,7.815316156403442,8.621780570907719
+GE15,national_change,National change continuation,evaluated,222.0,0.0,4.9491680841199654,4.899069425504113,6.103836074490395
+GE15,ridge,Ridge regression (ML),evaluated,222.0,0.0,8.306623859549113,8.306623859549113,9.402533860772508

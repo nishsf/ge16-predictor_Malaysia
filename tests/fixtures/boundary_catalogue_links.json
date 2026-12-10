@@ -1,0 +1,253 @@
+{
+ "read_on": "2026-12-08",
+ "method": "electiondata.my catalogue page read with a web page fetch (some served from the fetch tool's cache, dated 2025-09 to 2026-12); lake.electiondata.my itself is not reachable from the cloud machine, so no file was downloaded",
+ "formats_listed_on_every_page": [
+  "geojson",
+  "parquet",
+  "topojson",
+  "fgb",
+  "kml"
+ ],
+ "sources": {
+  "boundary_sabah_2019_parlimen": {
+   "page_url": "https://electiondata.my/data-catalogue/sabah-2019-parlimen",
+   "folder": "delimitations",
+   "stem": "sabah_2019_parlimen",
+   "parquet_url": "https://lake.electiondata.my/maps/delimitations/sabah_2019_parlimen.parquet"
+  },
+  "boundary_sarawak_2015_parlimen": {
+   "page_url": "https://electiondata.my/data-catalogue/sarawak-2015-parlimen",
+   "folder": "delimitations",
+   "stem": "sarawak_2015_parlimen",
+   "parquet_url": "https://lake.electiondata.my/maps/delimitations/sarawak_2015_parlimen.parquet"
+  },
+  "boundary_sarawak_2005_parlimen": {
+   "page_url": "https://electiondata.my/data-catalogue/sarawak-2005-parlimen",
+   "folder": "delimitations",
+   "stem": "sarawak_2005_parlimen",
+   "parquet_url": "https://lake.electiondata.my/maps/delimitations/sarawak_2005_parlimen.parquet"
+  },
+  "boundary_peninsular_2003_parlimen": {
+   "page_url": "https://electiondata.my/data-catalogue/peninsular-2003-parlimen",
+   "folder": "delimitations",
+   "stem": "peninsular_2003_parlimen",
+   "parquet_url": "https://lake.electiondata.my/maps/delimitations/peninsular_2003_parlimen.parquet"
+  },
+  "boundary_sabah_2003_parlimen": {
+   "page_url": "https://electiondata.my/data-catalogue/sabah-2003-parlimen",
+   "folder": "delimitations",
+   "stem": "sabah_2003_parlimen",
+   "parquet_url": "https://lake.electiondata.my/maps/delimitations/sabah_2003_parlimen.parquet"
+  },
+  "boundary_sarawak_1996_parlimen": {
+   "page_url": "https://electiondata.my/data-catalogue/sarawak-1996-parlimen",
+   "folder": "delimitations",
+   "stem": "sarawak_1996_parlimen",
+   "parquet_url": "https://lake.electiondata.my/maps/delimitations/sarawak_1996_parlimen.parquet"
+  },
+  "boundary_peninsular_1994_parlimen": {
+   "page_url": "https://electiondata.my/data-catalogue/peninsular-1994-parlimen",
+   "folder": "delimitations",
+   "stem": "peninsular_1994_parlimen",
+   "parquet_url": "https://lake.electiondata.my/maps/delimitations/peninsular_1994_parlimen.parquet"
+  },
+  "boundary_sabah_1994_parlimen": {
+   "page_url": "https://electiondata.my/data-catalogue/sabah-1994-parlimen",
+   "folder": "delimitations",
+   "stem": "sabah_1994_parlimen",
+   "parquet_url": "https://lake.electiondata.my/maps/delimitations/sabah_1994_parlimen.parquet"
+  },
+  "boundary_sarawak_1987_parlimen": {
+   "page_url": "https://electiondata.my/data-catalogue/sarawak-1987-parlimen",
+   "folder": "delimitations",
+   "stem": "sarawak_1987_parlimen",
+   "parquet_url": "https://lake.electiondata.my/maps/delimitations/sarawak_1987_parlimen.parquet"
+  },
+  "boundary_peninsular_1984_parlimen": {
+   "page_url": "https://electiondata.my/data-catalogue/peninsular-1984-parlimen",
+   "folder": "delimitations",
+   "stem": "peninsular_1984_parlimen",
+   "parquet_url": "https://lake.electiondata.my/maps/delimitations/peninsular_1984_parlimen.parquet"
+  },
+  "boundary_sabah_1984_parlimen": {
+   "page_url": "https://electiondata.my/data-catalogue/sabah-1984-parlimen",
+   "folder": "delimitations",
+   "stem": "sabah_1984_parlimen",
+   "parquet_url": "https://lake.electiondata.my/maps/delimitations/sabah_1984_parlimen.parquet"
+  },
+  "boundary_sarawak_1977_parlimen": {
+   "page_url": "https://electiondata.my/data-catalogue/sarawak-1977-parlimen",
+   "folder": "delimitations",
+   "stem": "sarawak_1977_parlimen",
+   "parquet_url": "https://lake.electiondata.my/maps/delimitations/sarawak_1977_parlimen.parquet"
+  },
+  "boundary_peninsular_1974_parlimen": {
+   "page_url": "https://electiondata.my/data-catalogue/peninsular-1974-parlimen",
+   "folder": "delimitations",
+   "stem": "peninsular_1974_parlimen",
+   "parquet_url": "https://lake.electiondata.my/maps/delimitations/peninsular_1974_parlimen.parquet"
+  },
+  "boundary_sabah_1974_parlimen": {
+   "page_url": "https://electiondata.my/data-catalogue/sabah-1974-parlimen",
+   "folder": "delimitations",
+   "stem": "sabah_1974_parlimen",
+   "parquet_url": "https://lake.electiondata.my/maps/delimitations/sabah_1974_parlimen.parquet"
+  },
+  "boundary_sarawak_1968_parlimen": {
+   "page_url": "https://electiondata.my/data-catalogue/sarawak-1968-parlimen",
+   "folder": "delimitations",
+   "stem": "sarawak_1968_parlimen",
+   "parquet_url": "https://lake.electiondata.my/maps/delimitations/sarawak_1968_parlimen.parquet"
+  },
+  "boundary_sabah_1966_parlimen": {
+   "page_url": "https://electiondata.my/data-catalogue/sabah-1966-parlimen",
+   "folder": "delimitations",
+   "stem": "sabah_1966_parlimen",
+   "parquet_url": "https://lake.electiondata.my/maps/delimitations/sabah_1966_parlimen.parquet"
+  },
+  "boundary_peninsular_1958_parlimen": {
+   "page_url": "https://electiondata.my/data-catalogue/peninsular-1958-parlimen",
+   "folder": "delimitations",
+   "stem": "peninsular_1958_parlimen",
+   "parquet_url": "https://lake.electiondata.my/maps/delimitations/peninsular_1958_parlimen.parquet"
+  },
+  "boundary_peninsular_1954_parlimen": {
+   "page_url": "https://electiondata.my/data-catalogue/peninsular-1954-parlimen",
+   "folder": "delimitations",
+   "stem": "peninsular_1954_parlimen",
+   "parquet_url": "https://lake.electiondata.my/maps/delimitations/peninsular_1954_parlimen.parquet"
+  },
+  "boundary_sarawak_2026_dun": {
+   "page_url": "https://electiondata.my/data-catalogue/sarawak-2026-dun",
+   "folder": "delimitations",
+   "stem": "sarawak_2026_dun_p1",
+   "parquet_url": "https://lake.electiondata.my/maps/delimitations/sarawak_2026_dun_p1.parquet"
+  },
+  "boundary_sabah_2019_dun": {
+   "page_url": "https://electiondata.my/data-catalogue/sabah-2019-dun",
+   "folder": "delimitations",
+   "stem": "sabah_2019_dun",
+   "parquet_url": "https://lake.electiondata.my/maps/delimitations/sabah_2019_dun.parquet"
+  },
+  "boundary_peninsular_2018_dun": {
+   "page_url": "https://electiondata.my/data-catalogue/peninsular-2018-dun",
+   "folder": "delimitations",
+   "stem": "peninsular_2018_dun",
+   "parquet_url": "https://lake.electiondata.my/maps/delimitations/peninsular_2018_dun.parquet"
+  },
+  "boundary_sarawak_2015_dun": {
+   "page_url": "https://electiondata.my/data-catalogue/sarawak-2015-dun",
+   "folder": "delimitations",
+   "stem": "sarawak_2015_dun",
+   "parquet_url": "https://lake.electiondata.my/maps/delimitations/sarawak_2015_dun.parquet"
+  },
+  "boundary_sarawak_2005_dun": {
+   "page_url": "https://electiondata.my/data-catalogue/sarawak-2005-dun",
+   "folder": "delimitations",
+   "stem": "sarawak_2005_dun",
+   "parquet_url": "https://lake.electiondata.my/maps/delimitations/sarawak_2005_dun.parquet"
+  },
+  "boundary_peninsular_2003_dun": {
+   "page_url": "https://electiondata.my/data-catalogue/peninsular-2003-dun",
+   "folder": "delimitations",
+   "stem": "peninsular_2003_dun",
+   "parquet_url": "https://lake.electiondata.my/maps/delimitations/peninsular_2003_dun.parquet"
+  },
+  "boundary_sabah_2003_dun": {
+   "page_url": "https://electiondata.my/data-catalogue/sabah-2003-dun",
+   "folder": "delimitations",
+   "stem": "sabah_2003_dun",
+   "parquet_url": "https://lake.electiondata.my/maps/delimitations/sabah_2003_dun.parquet"
+  },
+  "boundary_sarawak_1996_dun": {
+   "page_url": "https://electiondata.my/data-catalogue/sarawak-1996-dun",
+   "folder": "delimitations",
+   "stem": "sarawak_1996_dun",
+   "parquet_url": "https://lake.electiondata.my/maps/delimitations/sarawak_1996_dun.parquet"
+  },
+  "boundary_peninsular_1994_dun": {
+   "page_url": "https://electiondata.my/data-catalogue/peninsular-1994-dun",
+   "folder": "delimitations",
+   "stem": "peninsular_1994_dun",
+   "parquet_url": "https://lake.electiondata.my/maps/delimitations/peninsular_1994_dun.parquet"
+  },
+  "boundary_sabah_1994_dun": {
+   "page_url": "https://electiondata.my/data-catalogue/sabah-1994-dun",
+   "folder": "delimitations",
+   "stem": "sabah_1994_dun",
+   "parquet_url": "https://lake.electiondata.my/maps/delimitations/sabah_1994_dun.parquet"
+  },
+  "boundary_sarawak_1987_dun": {
+   "page_url": "https://electiondata.my/data-catalogue/sarawak-1987-dun",
+   "folder": "delimitations",
+   "stem": "sarawak_1987_dun",
+   "parquet_url": "https://lake.electiondata.my/maps/delimitations/sarawak_1987_dun.parquet"
+  },
+  "boundary_peninsular_1984_dun": {
+   "page_url": "https://electiondata.my/data-catalogue/peninsular-1984-dun",
+   "folder": "delimitations",
+   "stem": "peninsular_1984_dun",
+   "parquet_url": "https://lake.electiondata.my/maps/delimitations/peninsular_1984_dun.parquet"
+  },
+  "boundary_sabah_1984_dun": {
+   "page_url": "https://electiondata.my/data-catalogue/sabah-1984-dun",
+   "folder": "delimitations",
+   "stem": "sabah_1984_dun",
+   "parquet_url": "https://lake.electiondata.my/maps/delimitations/sabah_1984_dun.parquet"
+  },
+  "boundary_sarawak_1977_dun": {
+   "page_url": "https://electiondata.my/data-catalogue/sarawak-1977-dun",
+   "folder": "delimitations",
+   "stem": "sarawak_1977_dun",
+   "parquet_url": "https://lake.electiondata.my/maps/delimitations/sarawak_1977_dun.parquet"
+  },
+  "boundary_peninsular_1974_dun": {
+   "page_url": "https://electiondata.my/data-catalogue/peninsular-1974-dun",
+   "folder": "delimitations",
+   "stem": "peninsular_1974_dun",
+   "parquet_url": "https://lake.electiondata.my/maps/delimitations/peninsular_1974_dun.parquet"
+  },
+  "boundary_sabah_1974_dun": {
+   "page_url": "https://electiondata.my/data-catalogue/sabah-1974-dun",
+   "folder": "delimitations",
+   "stem": "sabah_1974_dun",
+   "parquet_url": "https://lake.electiondata.my/maps/delimitations/sabah_1974_dun.parquet"
+  },
+  "boundary_sarawak_1968_dun": {
+   "page_url": "https://electiondata.my/data-catalogue/sarawak-1968-dun",
+   "folder": "delimitations",
+   "stem": "sarawak_1968_dun",
+   "parquet_url": "https://lake.electiondata.my/maps/delimitations/sarawak_1968_dun.parquet"
+  },
+  "boundary_sabah_1966_dun": {
+   "page_url": "https://electiondata.my/data-catalogue/sabah-1966-dun",
+   "folder": "delimitations",
+   "stem": "sabah_1966_dun",
+   "parquet_url": "https://lake.electiondata.my/maps/delimitations/sabah_1966_dun.parquet"
+  },
+  "boundary_peninsular_1958_dun": {
+   "page_url": "https://electiondata.my/data-catalogue/peninsular-1958-dun",
+   "folder": "delimitations",
+   "stem": "peninsular_1958_dun",
+   "parquet_url": "https://lake.electiondata.my/maps/delimitations/peninsular_1958_dun.parquet"
+  },
+  "boundary_sarawak_2026_dm": {
+   "page_url": "https://electiondata.my/data-catalogue/sarawak-2026-dm",
+   "folder": "subdivisions",
+   "stem": "sarawak_2026_dm_p1",
+   "parquet_url": "https://lake.electiondata.my/maps/subdivisions/sarawak_2026_dm_p1.parquet"
+  },
+  "boundary_sabah_2019_dm": {
+   "page_url": "https://electiondata.my/data-catalogue/sabah-2019-dm",
+   "folder": "subdivisions",
+   "stem": "sabah_2019_dm",
+   "parquet_url": "https://lake.electiondata.my/maps/subdivisions/sabah_2019_dm.parquet"
+  },
+  "boundary_sarawak_2015_dm": {
+   "page_url": "https://electiondata.my/data-catalogue/sarawak-2015-dm",
+   "folder": "subdivisions",
+   "stem": "sarawak_2015_dm",
+   "parquet_url": "https://lake.electiondata.my/maps/subdivisions/sarawak_2015_dm.parquet"
+  }
+ }
+}

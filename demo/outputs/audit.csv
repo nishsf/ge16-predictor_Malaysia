@@ -1,0 +1,13 @@
+status,question,how_checked,detail
+PASS,Are the GE12 seat winners genuine results?,Recount of raw polling-channel ballots per candidate,214 of 214 polled seats agree
+PASS,Are the GE13 seat winners genuine results?,Recount of raw polling-channel ballots per candidate,222 of 222 polled seats agree
+PASS,Are the GE14 seat winners genuine results?,Recount of raw polling-channel ballots per candidate,222 of 222 polled seats agree
+PASS,Are the GE15 seat winners genuine results?,Recount of raw polling-channel ballots per candidate,222 of 222 polled seats agree
+PASS,Do forecast vote shares add to 100% in every seat?,Sum of bloc shares per seat,"222 seats, 100.000–100.000%"
+PASS,Do the national seat totals come from constituency forecasts?,Recount of the highest share in each seat,"222 seats; PH 82, PN 74, BN 30, GPS 23, GRS 6, WARISAN 3, IND 2, KDM 1, PBM 1"
+PASS,Is the forecast reproducible?,Second independent model run on the same inputs,maximum difference 0.0e+00 pp
+PASS,Are the simulated probabilities reproducible?,Two runs with the fixed seed,seed 16
+PASS,Are dissolved parties left out of the GE16 contest?,Documented list in config,removed: PSB
+PASS,Does an empty scenario equal its baseline?,Scenario with no assumptions,222 seats
+PASS,Does a +5 pp swing move a bloc by exactly 5 pp?,PH +5 in every seat it contests,"220 seats, 5.00 to 5.00 pp"
+PASS,Does the scenario recalculate each constituency?,Winners recounted from scenario seat shares,18 seats change hands at PH +5 pp

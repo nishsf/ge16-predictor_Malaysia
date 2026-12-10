@@ -1,0 +1,8 @@
+wanted,level,why_missing,consequence
+Ethnic composition,parliament,DOSM's seat file gives citizen / non-citizen only. Ethnicity exists by district and state.,"A major omitted confounder: income, density and ethnicity are strongly related in Malaysia."
+Age of residents,parliament,Seat file has no age detail. District and state files do.,Cannot test age effects at seat level.
+Educational attainment,parliament,Not in any source the collector lists.,Education of voters is not measured.
+Occupation and industry,parliament,Not in the seat files collected.,Not measured.
+Official urban/rural class,parliament,GHSL Degree of Urbanisation is listed as a manual source and has not been downloaded.,Density is used as a stand-in.
+Housing and tenure,parliament,Census tables are not in the collector.,Not measured.
+Anything at seat level before 2019,parliament,DOSM states earlier HIES samples were too small for seats.,"Only GE15 has a pre-election measurement, so a socioeconomic model cannot be tested on an earlier election."

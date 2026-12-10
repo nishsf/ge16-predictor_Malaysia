@@ -1,0 +1,85 @@
+outcome,outcome_label,model,variable,label,coef_pp_per_sd,lo95,hi95,clear
+share_PH,PH vote share,Ordinary,log_income,Median income (log),-2.7751690246024308,-8.066179514682696,2.5158414654778354,False
+share_PH,PH vote share,Ordinary,poverty_log,Poverty (log),-10.177304707597088,-15.03851695319573,-5.316092461998446,True
+share_PH,PH vote share,Ordinary,gini,Inequality (Gini),0.9714295823005163,-1.015268091423109,2.9581272560241416,False
+share_PH,PH vote share,Ordinary,unemployment,Unemployment,-2.2366421821486093,-5.478988070851849,1.0057037065546304,False
+share_PH,PH vote share,Ordinary,participation,Labour participation,-0.2950128968964522,-3.192416232370239,2.602390438577335,False
+share_PH,PH vote share,Ordinary,log_density,Population density (log),10.435979595469156,7.194138494267027,13.677820696671287,True
+share_PH,PH vote share,Ordinary,noncitizen,Non-citizen share,2.740398795058835,0.6154638792875544,4.865333710830116,True
+share_PH,PH vote share,Spatial error,log_income,Median income (log),-3.586232248979628,-9.041193942093713,1.8687294441344582,False
+share_PH,PH vote share,Spatial error,poverty_log,Poverty (log),-9.379789442509352,-14.273695502058214,-4.485883382960491,True
+share_PH,PH vote share,Spatial error,gini,Inequality (Gini),0.7684702150068745,-1.1760160352706637,2.712956465284413,False
+share_PH,PH vote share,Spatial error,unemployment,Unemployment,-2.144228008351706,-5.357626976685682,1.0691709599822703,False
+share_PH,PH vote share,Spatial error,participation,Labour participation,0.43227442634540897,-2.5095134173525864,3.374062270043404,False
+share_PH,PH vote share,Spatial error,log_density,Population density (log),11.685256036931111,8.319218083511231,15.051293990350992,True
+share_PH,PH vote share,Spatial error,noncitizen,Non-citizen share,3.347061406266343,1.0946019934297322,5.5995208191029535,True
+share_PH,PH vote share,Spatial lag,log_income,Median income (log),-3.501536605062689,-8.668373350334909,1.6653001402095309,False
+share_PH,PH vote share,Spatial lag,poverty_log,Poverty (log),-9.607940550365386,-14.35485233664238,-4.861028764088392,True
+share_PH,PH vote share,Spatial lag,gini,Inequality (Gini),0.8842412879383384,-1.0541314350767843,2.8226140109534614,False
+share_PH,PH vote share,Spatial lag,unemployment,Unemployment,-2.2121794223299367,-5.375483931336021,0.9511250866761478,False
+share_PH,PH vote share,Spatial lag,participation,Labour participation,-0.14043254863959265,-2.9683716125951984,2.6875065153160134,False
+share_PH,PH vote share,Spatial lag,log_density,Population density (log),9.69839168504653,6.403407263488895,12.993376106604167,True
+share_PH,PH vote share,Spatial lag,noncitizen,Non-citizen share,2.593469976328095,0.5031308302545927,4.683809122401597,True
+share_PN,PN vote share,Ordinary,log_income,Median income (log),3.8212465450926674,-0.9746248993347812,8.617117989520116,False
+share_PN,PN vote share,Ordinary,poverty_log,Poverty (log),5.141138763443993,1.3200402204914772,8.96223730639651,True
+share_PN,PN vote share,Ordinary,gini,Inequality (Gini),-1.5827523646317843,-3.185431651381645,0.019926922118076673,False
+share_PN,PN vote share,Ordinary,unemployment,Unemployment,-0.7134557389654617,-2.6578915864882298,1.2309801085573062,False
+share_PN,PN vote share,Ordinary,participation,Labour participation,-0.6472296994392015,-3.3165232468429204,2.0220638479645174,False
+share_PN,PN vote share,Ordinary,log_density,Population density (log),-3.23293808887605,-5.8639008173731,-0.6019753603789995,True
+share_PN,PN vote share,Ordinary,noncitizen,Non-citizen share,-4.440202406111497,-6.066077491245353,-2.8143273209776405,True
+share_PN,PN vote share,Spatial error,log_income,Median income (log),4.289580566884537,-0.3483343082970789,8.927495442066153,False
+share_PN,PN vote share,Spatial error,poverty_log,Poverty (log),5.826218438379944,2.112981337141305,9.539455539618583,True
+share_PN,PN vote share,Spatial error,gini,Inequality (Gini),-1.7736718787521253,-3.363470477659859,-0.1838732798443914,True
+share_PN,PN vote share,Spatial error,unemployment,Unemployment,-0.6157132928912626,-2.513767189265338,1.282340603482813,False
+share_PN,PN vote share,Spatial error,participation,Labour participation,-0.4200526857567435,-3.0017641916568447,2.1616588201433578,False
+share_PN,PN vote share,Spatial error,log_density,Population density (log),-2.915974144890997,-5.469071406293878,-0.36287688348811553,True
+share_PN,PN vote share,Spatial error,noncitizen,Non-citizen share,-4.78425394774255,-6.4211606189552874,-3.147347276529812,True
+share_PN,PN vote share,Spatial lag,log_income,Median income (log),3.660677517987173,-1.1028777396230254,8.424232775597371,False
+share_PN,PN vote share,Spatial lag,poverty_log,Poverty (log),4.779746952087717,0.9803649821055043,8.57912892206993,True
+share_PN,PN vote share,Spatial lag,gini,Inequality (Gini),-1.4651429233971018,-3.058500993289826,0.12821514649562227,False
+share_PN,PN vote share,Spatial lag,unemployment,Unemployment,-0.6504800867232148,-2.5860689186254975,1.2851087451790681,False
+share_PN,PN vote share,Spatial lag,participation,Labour participation,-0.6845126467686623,-3.336393220564893,1.9673679270275684,False
+share_PN,PN vote share,Spatial lag,log_density,Population density (log),-3.18697063351669,-5.814281280151202,-0.5596599868821777,True
+share_PN,PN vote share,Spatial lag,noncitizen,Non-citizen share,-4.213130892349978,-5.837995425531213,-2.5882663591687436,True
+share_BN,BN vote share,Ordinary,log_income,Median income (log),0.41146504867233014,-3.5702650317343547,4.3931951290790145,False
+share_BN,BN vote share,Ordinary,poverty_log,Poverty (log),2.400931478694138,-1.1650608208894737,5.966923778277749,False
+share_BN,BN vote share,Ordinary,gini,Inequality (Gini),-0.18742335096930113,-1.5361929666771421,1.16134626473854,False
+share_BN,BN vote share,Ordinary,unemployment,Unemployment,2.2398358549061808,0.013361309891827489,4.466310399920534,True
+share_BN,BN vote share,Ordinary,participation,Labour participation,-0.46873765094794073,-2.621533028256984,1.6840577263611025,False
+share_BN,BN vote share,Ordinary,log_density,Population density (log),-8.249760396222948,-10.494855236367119,-6.004665556078778,True
+share_BN,BN vote share,Ordinary,noncitizen,Non-citizen share,0.36803083594324965,-1.087464171604172,1.8235258434906711,False
+share_BN,BN vote share,Spatial error,log_income,Median income (log),0.45586418255267064,-3.5013250168989725,4.413053382004314,False
+share_BN,BN vote share,Spatial error,poverty_log,Poverty (log),2.4603368476535152,-1.084452879694339,6.00512657500137,False
+share_BN,BN vote share,Spatial error,gini,Inequality (Gini),-0.1837856759052151,-1.5320929252275954,1.164521573417165,False
+share_BN,BN vote share,Spatial error,unemployment,Unemployment,2.2021732593570245,-0.010610089692575375,4.414956608406625,False
+share_BN,BN vote share,Spatial error,participation,Labour participation,-0.40228361376725275,-2.5413567658495255,1.73678953831502,False
+share_BN,BN vote share,Spatial error,log_density,Population density (log),-8.225796585252455,-10.456500597322542,-5.995092573182369,True
+share_BN,BN vote share,Spatial error,noncitizen,Non-citizen share,0.4283712807475481,-1.009582058288234,1.8663246197833303,False
+share_BN,BN vote share,Spatial lag,log_income,Median income (log),0.42948684471619253,-3.5518022221764185,4.410775911608804,False
+share_BN,BN vote share,Spatial lag,poverty_log,Poverty (log),2.4220422222944364,-1.1417647652807728,5.985849209869645,False
+share_BN,BN vote share,Spatial lag,gini,Inequality (Gini),-0.20216858877782837,-1.550704762965509,1.1463675854098523,False
+share_BN,BN vote share,Spatial lag,unemployment,Unemployment,2.234731109895498,0.008413489337105506,4.461048730453891,True
+share_BN,BN vote share,Spatial lag,participation,Labour participation,-0.46421807916509117,-2.621567062534318,1.6931309042041356,False
+share_BN,BN vote share,Spatial lag,log_density,Population density (log),-8.411530437462405,-10.77698549293877,-6.04607538198604,True
+share_BN,BN vote share,Spatial lag,noncitizen,Non-citizen share,0.4095690787719228,-1.0453555678873112,1.8644937254311569,False
+turnout,Turnout (full roll),Ordinary,log_income,Median income (log),1.6779010827786665,0.1707170539894074,3.1850851115679255,True
+turnout,Turnout (full roll),Ordinary,poverty_log,Poverty (log),2.7202897919493996,1.3206503262331795,4.1199292576656195,True
+turnout,Turnout (full roll),Ordinary,gini,Inequality (Gini),-0.9463116962851358,-1.5123746809262246,-0.38024871164404705,True
+turnout,Turnout (full roll),Ordinary,unemployment,Unemployment,-0.6616315330269074,-1.6041355920148797,0.28087252596106504,False
+turnout,Turnout (full roll),Ordinary,participation,Labour participation,-0.5204337976036789,-1.3329349144069695,0.2920673191996116,False
+turnout,Turnout (full roll),Ordinary,log_density,Population density (log),-0.2827973734083899,-1.2125172926516588,0.6469225458348788,False
+turnout,Turnout (full roll),Ordinary,noncitizen,Non-citizen share,-1.2834378388751244,-1.887237900382064,-0.6796377773681848,True
+turnout,Turnout (full roll),Spatial error,log_income,Median income (log),2.2987441991833197,0.7667963998674974,3.830691998499142,True
+turnout,Turnout (full roll),Spatial error,poverty_log,Poverty (log),2.360634683957737,1.011786423354245,3.7094829445612287,True
+turnout,Turnout (full roll),Spatial error,gini,Inequality (Gini),-0.6813143411356335,-1.202528347389741,-0.16010033488152597,True
+turnout,Turnout (full roll),Spatial error,unemployment,Unemployment,-0.3683605611718464,-1.2564278910514648,0.5197067687077719,False
+turnout,Turnout (full roll),Spatial error,participation,Labour participation,-0.43146115899555443,-1.2292105401888738,0.36628822219776497,False
+turnout,Turnout (full roll),Spatial error,log_density,Population density (log),-1.4459877577293458,-2.41111128312616,-0.48086423233253206,True
+turnout,Turnout (full roll),Spatial error,noncitizen,Non-citizen share,-0.6877520957315568,-1.3303622645831314,-0.0451419268799822,True
+turnout,Turnout (full roll),Spatial lag,log_income,Median income (log),1.9390356987990784,0.5427850307897473,3.3352863668084094,True
+turnout,Turnout (full roll),Spatial lag,poverty_log,Poverty (log),2.519584911560126,1.2240181428152974,3.8151516803049548,True
+turnout,Turnout (full roll),Spatial lag,gini,Inequality (Gini),-0.8125885878782121,-1.3362351277026,-0.2889420480538244,True
+turnout,Turnout (full roll),Spatial lag,unemployment,Unemployment,-0.4825111134123677,-1.3551385786234966,0.3901163517987612,False
+turnout,Turnout (full roll),Spatial lag,participation,Labour participation,-0.33733649089982015,-1.0932529125879362,0.41857993078829586,False
+turnout,Turnout (full roll),Spatial lag,log_density,Population density (log),-0.6231093018217693,-1.486922448283424,0.24070384463988548,False
+turnout,Turnout (full roll),Spatial lag,noncitizen,Non-citizen share,-0.9441683314115357,-1.5081064997410207,-0.3802301630820507,True

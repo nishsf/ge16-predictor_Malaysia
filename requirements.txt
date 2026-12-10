@@ -1,0 +1,10 @@
+# GE16 Predictor: data collector (stage 1). Python 3.10 or newer.
+requests>=2.31
+PyYAML>=6.0
+pandas>=2.1
+pyarrow>=14.0
+openpyxl>=3.1
+# Optional: only needed for --register-db (record runs and files in PostgreSQL)
+psycopg[binary]>=3.1
+# Tests
+pytest>=7.4
