@@ -11,7 +11,7 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from .. import backtest as B, config as C, features as F, forecast as FC, labels, models as M
+from .. import backtest as B, config as C, features as F, forecast as FC, labels, models as M, stable
 from .experiments import OUT
 
 PLAIN = labels.VALUES["feature"]
@@ -149,5 +149,5 @@ def run(share_preds: pd.DataFrame, log=print) -> dict:
            "residuals": residuals(share_preds), "model_disagreement": disagreement(), "feature_fragility": feature_fragility()}
     OUT.mkdir(parents=True, exist_ok=True)
     for k, v in res.items():
-        v.to_parquet(OUT / f"{k}.parquet", index=False) if k in ("contributions_ge16", "residuals") else v.to_csv(OUT / f"{k}.csv", index=False)
+        stable.save_table(v, OUT / (f"{k}.parquet" if k in ("contributions_ge16", "residuals") else f"{k}.csv"))
     return res

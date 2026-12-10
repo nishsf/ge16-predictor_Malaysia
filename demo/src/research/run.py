@@ -13,7 +13,7 @@ import logging
 import sys
 import time
 
-from .. import boundary_audit, config as C, rebuild
+from .. import boundary_audit, config as C, rebuild, stable
 from . import catalogue, experiments as E, validation_report
 
 LOG = logging.getLogger("ge16.research")
@@ -48,7 +48,7 @@ def s_socioeconomic():
     res = socio_stats.run()
     E.OUT.mkdir(parents=True, exist_ok=True)
     for k, v in res.items():
-        v.to_csv(E.OUT / f"socio_{k}.csv", index=False)
+        stable.save_table(v, E.OUT / f"socio_{k}.csv")
     LOG.info("[socioeconomic] %d tables", len(res))
 
 
@@ -67,7 +67,7 @@ def s_studies():
     from . import pacts, shocks, signals, spatial
     res = {**signals.run(), **pacts.run(), **shocks.run(B.run_backtests()[1]), **spatial.run()}
     for k, v in res.items():
-        v.to_csv(E.OUT / f"{k}.csv", index=False)
+        stable.save_table(v, E.OUT / f"{k}.csv")
     LOG.info("[studies] %d tables; heavy tails pass their rule: %s; signals that pass: %s", len(res),
              shocks.adopt_heavy_tails(res["shock_vote_tails"]),
              sorted(res["signals_verdict"].query("passes_rule")["signal"].unique()))

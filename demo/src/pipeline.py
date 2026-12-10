@@ -12,7 +12,7 @@ import time
 
 import pandas as pd
 
-from . import audit, backtest as B, config as C, features as F, forecast as FC, landscape, models as M, provenance, turnout as T, \
+from . import audit, backtest as B, config as C, features as F, forecast as FC, landscape, models as M, provenance, stable, turnout as T, \
     uncertainty as U, validation as V
 
 
@@ -74,17 +74,29 @@ def _write(res: dict) -> None:
               "turnout_metrics", "forecast_seats", "forecast_projection", "ridge_coefficients",
               "projections_all_models"]
     for k in tables:
-        res[k].to_csv(C.OUTPUT_DIR / f"{k}.csv", index=False)
-    res["backtest_predictions"].to_csv(C.OUTPUT_DIR / "backtest_predictions.csv", index=False)
+        stable.save_table(res[k], C.OUTPUT_DIR / f"{k}.csv")
+    stable.save_table(res["backtest_predictions"], C.OUTPUT_DIR / "backtest_predictions.csv")
     fr = res["forecast_rows"][["code", "seat", "state", "region", "bloc", "parties", "lin_share", "pred_share", "win_prob"]]
-    fr.to_csv(C.OUTPUT_DIR / "forecast_ge16_bloc_shares.csv", index=False)
+    stable.save_table(fr, C.OUTPUT_DIR / "forecast_ge16_bloc_shares.csv")
     cal = {k: v for k, v in res["calibration"].items() if k != "reliability"}
     if "reliability" in res["calibration"]:
-        res["calibration"]["reliability"].to_csv(C.OUTPUT_DIR / "calibration_reliability_ge15.csv", index=False)
+        stable.save_table(res["calibration"]["reliability"], C.OUTPUT_DIR / "calibration_reliability_ge15.csv")
     meta = {"selected_model": res["selected_model"], "forecast": res["forecast_meta"], "calibration_ge15": cal,
             "assumptions": FC.__doc__.strip(), "run": res["run_meta"],
             "dissolved_since_ge15": C.DISSOLVED_SINCE_GE15}
-    (C.MODEL_DIR / "model_card.json").write_text(json.dumps(meta, indent=2, default=str), encoding="utf-8")
+    _save_card(json.loads(json.dumps(meta, default=str)), C.MODEL_DIR / "model_card.json")
+
+
+def _save_card(card: dict, path) -> bool:
+    """Write the model card unless only its time would change. Returns whether it wrote."""
+    try:
+        old = json.loads(path.read_text(encoding="utf-8"))
+        if stable.same_value(old, {**card, "run": {**card["run"], "generated_at": old["run"]["generated_at"]}}):
+            return False
+    except (OSError, ValueError, KeyError):  # none yet, or damaged
+        pass
+    path.write_text(json.dumps(card, indent=2), encoding="utf-8")
+    return True
 
 
 if __name__ == "__main__":

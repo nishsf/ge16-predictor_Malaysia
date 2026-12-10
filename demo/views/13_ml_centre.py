@@ -135,7 +135,7 @@ with t4:
                  hide_index=True, width="stretch")
     ui.download(pd.json_normalize(reg.to_dict("records")), "experiment_registry")
 with t5:
-    st.markdown("Retrains every model, repeats the three historical tests, saves the models and adds the results to the history. It runs the same "
+    st.markdown("Retrains every model, repeats the three historical tests, saves the models and, if anything changed, adds the results to the history. It runs the same "
                 "pipeline as the command line and takes a few minutes.")
     st.code("python -m demo.src.research.run experiments", language="powershell")
     if st.button("Run experiments now", type="primary"):

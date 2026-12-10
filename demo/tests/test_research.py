@@ -348,3 +348,47 @@ def test_explanations_add_up_to_the_models_own_prediction():
 @needs_run
 def test_reports_exist():
     assert len(list(C.REPORT_DIR.glob("*.html"))) == 6
+
+
+# ------------------------------------------------------------------ reruns
+def test_rounding_noise_does_not_rewrite_a_file_but_a_real_change_does(tmp_path):
+    from demo.src import stable
+    d = pd.DataFrame({"code": ["P.001", "P.002"], "x": [45.1234, np.nan], "n": [1, 2]})
+    for f in (tmp_path / "t.csv", tmp_path / "t.parquet"):
+        assert stable.save_table(d, f)
+        before = f.read_bytes()
+        assert not stable.save_table(d.assign(x=d["x"] + 6e-14), f) and f.read_bytes() == before
+        for changed in (d.assign(x=d["x"] + 1e-6), d.assign(x=[45.1234, 0.0]), d.assign(code=["P.001", "P.003"]),
+                        d.assign(n=[1, 3]), d.iloc[:1], d.rename(columns={"x": "y"})):
+            assert stable.save_table(changed, f)
+            assert stable.save_table(d, f)
+    f = tmp_path / "t.parquet"
+    f.write_bytes(b"damaged")
+    assert stable.save_table(d, f) and len(pd.read_parquet(f)) == 2
+
+
+def test_a_run_keeps_its_name_only_if_code_data_and_scores_all_match(tmp_path, monkeypatch):
+    monkeypatch.setattr(E, "OUT", tmp_path)
+    monkeypatch.setattr(E, "REGISTRY", tmp_path / "registry.jsonl")
+    head, sel = {**E.run_header(), "run_id": "OLD", "timestamp": "then"}, {"share": "persistence"}
+    rec = [{"task": "share", "model": "persistence", "metrics": {"mae": 11.2}}]
+    now = {**head, "run_id": "NEW", "timestamp": "now"}
+    assert E.repeated_run(now, sel, rec) is None  # nothing on file yet
+    (tmp_path / "run.json").write_text(json.dumps({**head, "selected": sel, "packages": E.packages(), "boundary_version": E.boundary_version()}))
+    E.append_registry(head, rec)
+    noisy = [{**rec[0], "metrics": {"mae": 11.2 + 1e-14}}]
+    assert E.repeated_run(now, sel, noisy) == head
+    assert E.repeated_run({**now, "code_version": "x"}, sel, rec) is None
+    assert E.repeated_run({**now, "data_version": "x"}, sel, rec) is None
+    assert E.repeated_run(now, {"share": "xgb"}, rec) is None
+    assert E.repeated_run(now, sel, [{**rec[0], "metrics": {"mae": 11.3}}]) is None
+    assert E.repeated_run(now, sel, []) is None
+
+
+def test_the_model_card_is_rewritten_only_when_more_than_its_time_changes(tmp_path):
+    from demo.src import pipeline
+    f = tmp_path / "card.json"
+    card = {"mae": 11.2, "run": {"generated_at": "then", "engine_version": "1"}}
+    assert pipeline._save_card(card, f)
+    assert not pipeline._save_card({**card, "run": {**card["run"], "generated_at": "now"}}, f)
+    assert pipeline._save_card({**card, "mae": 11.3}, f)

@@ -1,6 +1,7 @@
 """Experiment engine: backtest every model, record every run, save trained models, write GE16 predictions.
 
   registry   demo/models/experiments/registry.jsonl   one line per (run, task, model, held-out election); append-only
+             (a rerun with the same code, data and scores keeps its run ID and adds nothing)
   models     demo/models/trained/<task>__<model>.joblib + .json   the fitted model and how it was made
   outputs    demo/outputs/research/*.csv
 """
@@ -14,12 +15,13 @@ import joblib
 import numpy as np
 import pandas as pd
 
-from .. import backtest as B, config as C, features as F, forecast as FC, loader, models as M, provenance, uncertainty as U
+from .. import backtest as B, config as C, features as F, forecast as FC, loader, models as M, provenance, stable, uncertainty as U
 from . import intervals as I, turnout_ml as T, winner as W
 
 OUT = C.OUTPUT_DIR / "research"
 REGISTRY = C.MODEL_DIR / "experiments" / "registry.jsonl"
 TRAINED = C.MODEL_DIR / "trained"
+RUN_LABELS = ("run_id", "timestamp")  # what differs between two otherwise identical runs
 TEST_DESIGN = {13: "A", 14: "B", 15: "C"}
 
 
@@ -32,7 +34,7 @@ def _hash(files) -> str:
 
 
 def code_version() -> str:
-    """Fingerprint of the engine source (the project is not under git)."""
+    """Fingerprint of the engine source (it also covers changes not yet committed to git)."""
     return _hash((C.DEMO_DIR / "src").rglob("*.py"))
 
 
@@ -68,27 +70,49 @@ def _params(est) -> dict:
     return {k: v for k, v in est.get_params().items() if isinstance(v, (int, float, str, bool))}
 
 
-def append_registry(header: dict, results: dict) -> int:
+def experiment_records(results: dict) -> list[dict]:
+    """One record per test, without the run's own details."""
+    rows = []
+    for task, (metrics, factory, features) in results.items():
+        for r in metrics.to_dict("records"):
+            t = int(r["target"][2:])
+            try:
+                obj = factory(r["model"])
+            except KeyError:  # simulated baselines have no estimator
+                obj = None
+            names = {"target", "model", "model_label", "status", "trained_on", "n_train_rows", "target_ge"}
+            rows.append({"task": task, "experiment": TEST_DESIGN[t], "model": r["model"],
+                         "model_label": r["model_label"], "held_out": r["target"],
+                         "training_elections": f"GE11 to GE{t - 1}" if r.get("n_train_rows") else "none (rule-based)",
+                         "n_train_rows": r.get("n_train_rows", 0), "features": features,
+                         "hyperparameters": _params(getattr(obj, "estimator", None)),
+                         "metrics": {k: v for k, v in r.items() if k not in names and isinstance(v, (int, float)) and np.isfinite(v)}})
+    # Through JSON, so that they compare like for like with the records on file.
+    return [json.loads(json.dumps(r, default=str)) for r in rows]
+
+
+def append_registry(header: dict, records: list[dict]) -> int:
     REGISTRY.parent.mkdir(parents=True, exist_ok=True)
-    n = 0
     with REGISTRY.open("a", encoding="utf-8") as f:
-        for task, (metrics, factory, features) in results.items():
-            for r in metrics.to_dict("records"):
-                t = int(r["target"][2:])
-                try:
-                    obj = factory(r["model"])
-                except KeyError:  # simulated baselines have no estimator
-                    obj = None
-                names = {"target", "model", "model_label", "status", "trained_on", "n_train_rows", "target_ge"}
-                row = {**header, "task": task, "experiment": TEST_DESIGN[t], "model": r["model"],
-                       "model_label": r["model_label"], "held_out": r["target"],
-                       "training_elections": f"GE11 to GE{t - 1}" if r.get("n_train_rows") else "none (rule-based)",
-                       "n_train_rows": r.get("n_train_rows", 0), "features": features,
-                       "hyperparameters": _params(getattr(obj, "estimator", None)),
-                       "metrics": {k: v for k, v in r.items() if k not in names and isinstance(v, (int, float)) and np.isfinite(v)}}
-                f.write(json.dumps(row, default=str) + "\n")
-                n += 1
-    return n
+        for r in records:
+            f.write(json.dumps({**header, **r}) + "\n")
+    return len(records)
+
+
+def repeated_run(head: dict, selected: dict, records: list[dict]) -> dict | None:
+    """The last run's details if this one repeats it: same code, data, packages, choices and scores. Otherwise None."""
+    try:
+        last = json.loads((OUT / "run.json").read_text(encoding="utf-8"))
+        new = {"run_id": last["run_id"], "timestamp": last["timestamp"], **{k: v for k, v in head.items() if k not in RUN_LABELS},
+               "selected": selected, "packages": packages(), "boundary_version": boundary_version()}
+        if new != last:
+            return None
+        old = [r for r in map(json.loads, REGISTRY.read_text(encoding="utf-8").splitlines()) if r["run_id"] == last["run_id"]]
+    except (OSError, ValueError, KeyError):  # no earlier run, or its files are damaged
+        return None
+    if not stable.same_value([{k: v for k, v in r.items() if k not in head} for r in old], records):
+        return None
+    return {k: last[k] for k in head}
 
 
 def registry() -> pd.DataFrame:
@@ -138,8 +162,6 @@ def _by(preds, metrics_target, col):
 
 def run(log=print) -> dict:
     head = run_header()
-    log(f"[experiments] run {head['run_id']} · code {head['code_version']} · data {head['data_version']}")
-
     sm, sp, _ = B.run_backtests()
     log(f"[share] {len(sm)} model-election tests")
     wm, wp = W.backtest(sp)
@@ -150,6 +172,12 @@ def run(log=print) -> dict:
     share_sel, win_sel, turn_sel = B.select_model(sm), W.select(wm), T.select(tm)
     share_mae_sel = sm.groupby("model")["share_mae_pp"].mean().idxmin()
     log(f"[select] share {share_sel} (lowest share error: {share_mae_sel}) · winner {win_sel} · turnout {turn_sel}")
+    selected = {"share": share_sel, "share_lowest_error": share_mae_sel, "winner": win_sel, "turnout": turn_sel}
+    records = experiment_records({"share": (sm[sm["status"] == "evaluated"], M.make, F.FEATURES), "winner": (wm, W.make, F.FEATURES),
+                                  "turnout": (tm, T.TurnoutModel, T.FEATURES)})
+    repeat = repeated_run(head, selected, records)
+    head = repeat or head
+    log(f"[experiments] {'repeats run' if repeat else 'new run'} {head['run_id']} · code {head['code_version']} · data {head['data_version']}")
     gaps = I.accuracy_vs_baseline(sp)
     cov = pd.concat([I.coverage(sp, share_sel, "pred_share", "actual_share", I.SHARE_EDGES).assign(task="vote share"),
                      I.coverage(tp, turn_sel, "pred", "actual").assign(task="turnout")], ignore_index=True)
@@ -175,9 +203,8 @@ def run(log=print) -> dict:
     log(f"[models] {len(ids)} saved in {TRAINED}")
 
     pred = predict_ge16(sp, tp, share_sel, win_sel, turn_sel, head, ids)
-    n = append_registry(head, {"share": (sm[sm["status"] == "evaluated"], M.make, F.FEATURES), "winner": (wm, W.make, F.FEATURES),
-                               "turnout": (tm, T.TurnoutModel, T.FEATURES)})
-    log(f"[registry] {n} experiment records added")
+    n = 0 if repeat else append_registry(head, records)
+    log(f"[registry] {n} experiment records added" + (": same code, data and scores as the last run" if repeat else ""))
 
     res = {"share_metrics": sm, "winner_metrics": wm, "turnout_metrics_full_roll": tm, "accuracy_gap_to_persistence": gaps,
            "interval_coverage": cov, "share_error_by_bloc": _by(sp, sm, "bloc"), "share_error_by_state": _by(sp, sm, "state"),
@@ -187,9 +214,8 @@ def run(log=print) -> dict:
            "ge16_predictions_seats": pred["seats"], "ge16_predictions_blocs": pred["blocs"],
            "ge16_national": pred["national"], "ge16_state": pred["state"]}
     OUT.mkdir(parents=True, exist_ok=True)
-    for k, v in res.items():
-        v.to_csv(OUT / f"{k}.csv", index=False)
-    selected = {"share": share_sel, "share_lowest_error": share_mae_sel, "winner": win_sel, "turnout": turn_sel}
+    written = [k for k, v in res.items() if stable.save_table(v, OUT / f"{k}.csv")]
+    log(f"[outputs] {len(written)} of {len(res)} tables changed" + (f": {', '.join(written)}" if written else ""))
     (OUT / "run.json").write_text(json.dumps({**head, "selected": selected, "packages": packages(),
                                               "boundary_version": boundary_version()}, indent=2), encoding="utf-8")
     return {**res, "selected": selected, "head": head}
