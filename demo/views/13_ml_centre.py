@@ -26,7 +26,7 @@ if a["gap_pp"].max() <= 0:
 
 st.caption("A complex winner or turnout model is used only if it cuts the average error by at least 5% against the best simple rule, "
            "and beats it in at least two of the three tests.")
-t1, t2, t3, t6, t4, t5 = st.tabs(["Vote share & seats", "Chance of winning", "Turnout", "State & by-elections", "Saved models & history", "Run experiments"])
+t1, t2, t3, t6, t7, t4, t5 = st.tabs(["Vote share & seats", "Chance of winning", "Turnout", "State & by-elections", "Sitting MPs", "Saved models & history", "Run experiments"])
 ELEC = alt.Scale(domain=["GE13", "GE14", "GE15"], range=["#b5b5b5", "#6fa8dc", "#257de0"])
 
 
@@ -124,6 +124,21 @@ with t6:
     with st.expander("What every newer state election would change, if used anyway"):
         pg = ui.research("pacts_ge16")
         ui.table(pg[pg["winner"] != pg["winner_with_state_election"]][["seat", "source", "winner", "margin", "winner_with_state_election", "margin_with_state_election"]].round(1), hide_index=True, width="stretch")
+with t7:
+    e, v = ui.research("incumbency_effects"), ui.research("incumbency_verdict")
+    a = e.set_index("target").loc["All four"]
+    st.markdown("**Does it help to know whether the sitting MP is standing again? " + ("Yes, for some models.**" if v["passes_rule"].any() else "Not enough to use.**"))
+    st.markdown(f"Parties did better where their MP stood again, by **{a['effect_pp']:.1f} points** ({a['lo95']:.1f} to {a['hi95']:.1f}). They kept {a['held_with_mp_pct']:.0f}% of those seats, "
+                f"against {a['held_without_mp_pct']:.0f}% where the MP did not stand.")
+    ui.table(e.rename(columns={"target": "Election", "mp_stood": "MP stood", "mp_did_not": "MP did not", "held_with_mp_pct": "Kept with MP (%)", "held_without_mp_pct": "Kept without (%)",
+                               "effect_pp": "Difference (pp)"}).round(1), hide_index=True, width="stretch")
+    st.caption("The difference compares seats of the same bloc at the same election. It may not be the MP's doing: parties choose whom to drop.")
+    st.markdown("##### Would it have improved past forecasts?")
+    ui.table(v.drop(columns=["passes_rule"]).assign(kind=v["kind"].map({"share": "Vote share", "chance": "Chance of winning"})).rename(columns={
+        "kind": "Forecast of", "error_without": "Error without", "error_with": "Error with", "error_cut_pct": "Error cut (%)", "elections_improved": "Elections improved (of 3)",
+        "seats_right_without": "Seats right without", "seats_right_with": "Seats right with"}).round(2), hide_index=True, width="stretch")
+    st.caption("Rule, set before forecasts were tested: at least 5% less error, in at least two of three elections, without calling fewer seats right. Error is in points of vote share, or log loss for "
+               "chances. Seats are out of 666. GE16's candidates are unknown until nomination day.")
 with t4:
     d = E.saved_models()
     ui.table(d[["model_id", "task", "model_label", "trained_on", "n_train_rows", "data_version", "sha256"]], hide_index=True, width="stretch")

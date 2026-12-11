@@ -69,8 +69,8 @@ def s_explain():
 
 def s_studies():
     from .. import backtest as B
-    from . import pacts, shocks, signals, spatial
-    res = {**signals.run(), **pacts.run(), **shocks.run(B.run_backtests()[1]), **spatial.run()}
+    from . import incumbency, pacts, shocks, signals, spatial
+    res = {**signals.run(), **pacts.run(), **shocks.run(B.run_backtests()[1]), **spatial.run(), **incumbency.run()}
     for k, v in res.items():
         stable.save_table(v, E.OUT / f"{k}.csv")
     LOG.info("[studies] %d tables; heavy tails pass their rule: %s; signals that pass: %s", len(res),

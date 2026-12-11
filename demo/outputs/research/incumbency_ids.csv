@@ -1,0 +1,6 @@
+check,found,of
+Candidates without an ID,0,3083
+IDs used twice at one election,0,3083
+IDs that span elections under clearly different names,58,558
+"Of those, with no word in common",6,58
+Winners who vanish while a near-identical name stands in the same seat,0,857

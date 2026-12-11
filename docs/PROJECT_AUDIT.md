@@ -38,7 +38,7 @@ The existing engine was sound: 248 tests passed, and its numbers matched the raw
 | 4 | Boundary information incomplete | Still true. Origin and legal dates are unverified |
 | 5 | `channels_recorded` | Explained: it counts distinct saluran numbers, so it is not the number of channels |
 | 6 | `ALONE` is not a coalition | Handled: a party standing alone is its own bloc |
-| 7 | Consistent party and candidate identifiers | Party identifiers are consistent within each election. Candidate identifiers across elections are unaudited, so incumbency is not used |
+| 7 | Consistent party and candidate identifiers | Party identifiers are consistent within each election. Candidate identifiers across elections have since been checked. Incumbency was tested and does not help enough to use |
 
 ## Problems found in this audit
 

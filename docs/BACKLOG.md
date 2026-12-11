@@ -17,7 +17,6 @@ In order of value. "Blocked" means it needs something the project does not have.
 | Ethnicity, age and education in the socioeconomic models | Seat-level tables. Census 2020 is the place to look |
 | Official urban and rural classes | GHSL Degree of Urbanisation (listed as a manual download) |
 | Comparing seats across redrawn boundaries by voters, not land | A published match between old and new polling districts |
-| Candidate incumbency | An audit of candidate identifiers across elections |
 | Forecast of votes cast at GE16 | The GE16 electoral roll |
 | Polls | A verified set of published polls, with past accuracy |
 
@@ -42,6 +41,7 @@ In order of value. "Blocked" means it needs something the project does not have.
 | Choose a licence | MIT, in `LICENSE`. Source data is not covered |
 | Try the README on a fresh copy | A copy from GitHub could not run: tables it needs were never in git. Now a build step makes them. A fresh copy, with fresh downloads, gives the same results and passes the tests. Same computer, so other operating systems are untested |
 | Put the project under version control | Git and a private GitHub repository. Reruns no longer rewrite unchanged results |
+| Use candidate incumbency | **Failed its test, not used.** Candidate IDs passed the audit. Parties did about 4 points better where their MP stood again, but the best error cut was 3% against the 5% needed |
 | Explain why ML and swing models disagree | **Neither lean has enough evidence.** ML's comes mostly from one input (a bloc's statewide vote), swing's from assuming the last swing repeats in full. Forecast unchanged |
 | Explain turnout errors | 70 to 89% of the error is the whole country moving together. Growth in the voter roll does not explain it |
 

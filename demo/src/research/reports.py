@@ -140,6 +140,12 @@ def studies_report(run):
     trt = tr[["pact_stood_as", "ge15_support", "to_pact_pct", "lo95", "hi95"]].set_axis(["Pact stood as", "Support at GE15", "Went to the pact (%)", "Low", "High"], axis=1)
     nst = ns[["method", "average_error_pp", "winners_right", "duns"]].set_axis(["Forecast 2026 from", "Error (pp)", "Winners right", "DUN seats"], axis=1)
     names = ", ".join(html.escape(n[6:]) for n in flips["seat"])
+    ie, iv = _csv("incumbency_effects"), _csv("incumbency_verdict")
+    mp = ie.set_index("target").loc["All four"]
+    iet = ie[["target", "mp_stood", "mp_did_not", "held_with_mp_pct", "held_without_mp_pct", "effect_pp", "lo95", "hi95"]].set_axis(
+        ["Election", "MP stood", "MP did not", "Kept with MP (%)", "Kept without (%)", "Difference (pp)", "Low", "High"], axis=1)
+    ivt = iv[["model", "error_without", "error_with", "error_cut_pct", "elections_improved", "seats_right_without", "seats_right_with"]].set_axis(
+        ["Model", "Error without", "Error with", "Cut (%)", "Elections improved", "Seats right without", "Seats right with"], axis=1)
     body = f"""<p class='k'><b>State elections cut past errors on average, but leaned badly towards BN before GE15, so the forecast does not use them. Wider, heavier-tailed ranges are more honest, and
 are now in use.</b></p>
 <h2>1. State elections and by-elections</h2><p>Where the same blocs stood, giving a state election a quarter of the weight cut the vote-share error from
@@ -160,8 +166,12 @@ chances of winning at both elections that can test it (log loss, lower is better
 <h2>3. Turnout</h2><p>Nearly all of the error is the whole country moving together. If that movement were known, seats could be forecast to within about 3 pp.</p>{_table(tt, 1)}
 <p>Growth in the voter roll does not explain it: the roll grew {g["GE13"]:.0f}% before GE13, when turnout rose, and {g["GE15"]:.0f}% before GE15, when it fell.</p>
 <h2>4. Neighbouring seats</h2><p>For PH support and turnout, neighbours share patterns the main models miss. The links with poverty and density hold up after allowing
-for it. Population density remains the steadiest link with PH and BN support.</p>{_table(sx, 3)}"""
-    return _page("06_further_studies", "Can the forecast be improved? Four tests", body, run)
+for it. Population density remains the steadiest link with PH and BN support.</p>{_table(sx, 3)}
+<h2>5. Sitting MPs</h2><p><b>{"Some models pass the rule with this input." if iv["passes_rule"].any() else "Knowing whether the sitting MP stands again does not help enough to use."}</b> Parties did better where their MP stood again:
+by {mp.effect_pp:.1f} points ({mp.lo95:.1f} to {mp.hi95:.1f}), comparing seats of the same bloc at the same election. That may not be the MP's doing, because parties choose whom to drop.</p>{_table(iet, 1)}
+<p>As a forecast input it had to cut the error by at least 5%, in at least two of three elections, without calling fewer seats right. The largest cut was {iv["error_cut_pct"].max():.1f}%.
+GE16's candidates are also unknown until nomination day.</p>{_table(ivt, 2)}<p class='n'>Error is in points of vote share for the share models, and log loss for the winner models.</p>"""
+    return _page("06_further_studies", "Can the forecast be improved? Five tests", body, run)
 
 
 def forecast_report(run):

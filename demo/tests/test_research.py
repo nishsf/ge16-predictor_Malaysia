@@ -367,6 +367,40 @@ def test_reports_exist():
 
 
 # ------------------------------------------------------------------ reruns
+# ------------------------------------------------------------------ sitting MPs
+from demo.src.research import incumbency as N  # noqa: E402
+
+
+def test_candidate_ids_are_unique_and_present():
+    a = N.id_audit().set_index("check")["found"]
+    assert a["Candidates without an ID"] == a["IDs used twice at one election"] == 0
+
+
+def test_sitting_mp_is_the_latest_winner_including_by_elections():
+    now, before = N.sitting_mps(14), loader.load_candidates(13)
+    won = before[before["candidate_rank"] == 1].drop_duplicates("code").set_index("code")["candidate_uid"]
+    assert now.index.is_unique and len(now) == 222
+    changed = {c for c in now.index if now[c] != won[c]}
+    assert {"P.067", "P.093"} <= changed and changed <= set(N.by_elections()["code"])  # Kuala Kangsar and Sungai Besar, 2016
+    b = N.by_elections()
+    for t in B.TARGETS:
+        assert not set(N.sitting_mps(t)) & (set(b[b["date"] > C.ELECTION_DATES[t]]["candidate_uid"]) - set(loader.load_candidates(t - 1)["candidate_uid"])
+                                            - set(b[b["date"] < C.ELECTION_DATES[t]]["candidate_uid"]))
+
+
+def test_at_most_one_bloc_fields_the_sitting_mp_and_redrawn_seats_have_none():
+    d = N.transition(14)
+    assert d.groupby("code")["mp_standing"].sum().max() == 1
+    assert not d[d["comparability"].isin(F.NOT_COMPARABLE)]["mp_standing"].any()
+    assert "mp_standing" not in F.FEATURES
+
+
+def test_incumbency_effect_finds_a_known_answer():
+    rng = np.random.default_rng(0)
+    x = rng.choice([-.5, .5], 400)
+    assert abs(N._slope(pd.DataFrame({"x": x, "y": 4 * x + rng.normal(0, 1, 400)})) - 4) < .4
+
+
 # ------------------------------------------------------------------ model disagreement
 from demo.src.research import disagreement as G  # noqa: E402
 

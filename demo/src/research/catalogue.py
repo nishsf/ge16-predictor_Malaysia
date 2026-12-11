@@ -62,7 +62,7 @@ FEATURE_DICTIONARY = pd.DataFrame([
 REJECTED_FEATURES = pd.DataFrame([
     ("lin_national_share", "The bloc's share of all votes at T-1. Takes only a handful of values per election, so models memorise blocs with it. Adding it changes one classifier's GE16 forecast for BN from 26 seats to about 90 without changing its test score."),
     ("Income, poverty, employment, density", "Seat-level data starts in 2019, so no model using them can be tested on an earlier election. Within GE15 they barely improve a forecast that knows the GE14 result."),
-    ("Candidate incumbency", "No verified record of candidates across elections; candidate_uid is not audited."),
+    ("Candidate incumbency", "Candidate IDs were checked and the input tested: too small a gain, see research/incumbency.py. GE16 candidates are also unknown until nomination day."),
     ("Candidate ethnicity, sex, age", "In the source files, deliberately not loaded. Personal traits are not used to predict votes."),
     ("Polls, by-elections, state elections", "Shown for context. No backtest supports a way of weighting them."),
 ], columns=["feature", "why_not_used"])
