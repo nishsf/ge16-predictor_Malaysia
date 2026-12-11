@@ -404,6 +404,7 @@ def test_dun_results():
 
 
 @headline
+@pytest.mark.skipif(not C.SPR_RESULTS_FILE.with_name("keputusan-pru-(dun).csv").exists(), reason="SPR file is a manual download")
 def test_dun_winner_votes_match_spr():
     import pandas as _pd
     spr = _pd.read_csv(C.DATA_DIR / "manual_inbox/spr_results_official/keputusan-pru-(dun).csv")

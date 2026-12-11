@@ -7,7 +7,6 @@ In order of value. "Blocked" means it needs something the project does not have.
 | Task | Why | What is needed |
 |---|---|---|
 | Install PostgreSQL and PostGIS | 16 database tests cannot run, so no database work was attempted | Local install, then set `GE16_TEST_DSN` |
-| Try the README on a clean computer | Reproducibility is untested elsewhere | Another computer |
 | Official ruling or nominations for PN | The forecast keeps PAS and Bersatu together until then | Event |
 
 ## Blocked by missing data
@@ -41,6 +40,8 @@ In order of value. "Blocked" means it needs something the project does not have.
 | Spatial regression | Main links with poverty and density hold up. Neighbours matter for PH support and turnout |
 | Tidy column names in the app | All tables, chart pop-ups and maps use plain names, from one list in `demo/src/labels.py`. A test stops code names coming back |
 | Choose a licence | MIT, in `LICENSE`. Source data is not covered |
+| Try the README on a fresh copy | A copy from GitHub could not run: tables it needs were never in git. Now a build step makes them. A fresh copy, with fresh downloads, gives the same results and passes the tests. Same computer, so other operating systems are untested |
+| Put the project under version control | Git and a private GitHub repository. Reruns no longer rewrite unchanged results |
 | Explain turnout errors | 70 to 89% of the error is the whole country moving together. Growth in the voter roll does not explain it |
 
 ## Not planned, and why

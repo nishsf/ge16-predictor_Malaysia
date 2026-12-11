@@ -8,7 +8,8 @@ The system learns from how votes moved between past general elections, tests wha
 
 | Step | What happens | Command |
 |---|---|---|
-| Collect | Download from official and research sources, keeping originals unchanged | `python data_collector.py` |
+| Collect | Download from official and research sources, keeping originals unchanged | `python data_collector.py --priority P1 P2` |
+| Build | Make any processed table that is missing; never replace one | `python -m demo.src.research.run build` |
 | Rebuild | Confirm the processed tables follow exactly from the raw files | `python -m demo.src.research.run rebuild` |
 | Validate | Check every election from polling channel up | `python -m demo.src.research.run validate` |
 | Boundaries | Measure how far each seat changed | `... run boundaries` |

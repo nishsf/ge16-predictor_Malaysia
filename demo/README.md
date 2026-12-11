@@ -2,7 +2,7 @@
 
 **National Election Intelligence & Forecasting System**
 
-This is an interactive prototype built on the project's validated GE12–GE15 parliamentary results. Everything here lives inside `demo/`. The prototype reads `data/` and never writes to it.
+This is an interactive prototype built on the project's validated GE12–GE15 parliamentary results. Everything here lives inside `demo/`. The prototype only reads `data/`, except that the build step adds any processed table that is missing.
 
 ## Run it
 
@@ -11,6 +11,7 @@ From the `ge16-predictor` folder, in PowerShell:
 ```powershell
 ..\.venv\Scripts\Activate.ps1
 pip install -r demo/requirements.txt      # once: adds streamlit and scikit-learn to the existing venv
+python -m demo.src.build                  # once: makes the processed tables from the downloaded files
 python -m pytest demo/tests -q            # engine tests
 python -m demo.src.pipeline               # optional: writes CSV outputs to demo/outputs, model card to demo/models
 streamlit run demo/app.py
@@ -31,6 +32,8 @@ demo/
 │   ├── blocs.py           bloc definition and party-composition lineage
 │   ├── features.py        comparability flags, transition (feature/label) tables
 │   ├── research/          experiments, saved models, socioeconomic statistics, explanations, reports
+│   ├── build.py           makes the processed tables that are missing
+│   ├── stable.py          saves results only when they change
 │   ├── rebuild.py         processed tables from raw, with comparison
 │   ├── boundary_audit.py  Sabah and Sarawak land overlap
 │   ├── models.py          the 13 vote-share models

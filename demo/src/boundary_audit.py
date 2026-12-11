@@ -17,22 +17,23 @@ CHANGES = [("Sabah", "2003", "2019"), ("Sarawak", "2005", "2015")]
 EQUAL_AREA = "EPSG:6933"
 
 
-def overlap(region: str, old: str, new: str) -> pd.DataFrame:
+def overlap(region: str, old: str, new: str, keep_geom_type: bool = True) -> pd.DataFrame:
     import geopandas as gpd
 
     def load(v):
         g = loader.load_boundaries(region, v)[["code", "parlimen", "geometry"]].to_crs(EQUAL_AREA)
         g["geometry"] = g.geometry.make_valid()
-        return g.dissolve("code", as_index=False)
+        return g.dissolve("code", as_index=False) if g["code"].duplicated().any() else g
 
     a, b = load(old), load(new)
     area_a, area_b = (g.set_index("code").geometry.area / 1e6 for g in (a, b))
     x = gpd.overlay(a.rename(columns={"code": "old_code", "parlimen": "old_name"}),
                     b.rename(columns={"code": "new_code", "parlimen": "new_name"}), how="intersection",
-                    keep_geom_type=True)
+                    keep_geom_type=keep_geom_type)
     x["overlap_km2"] = x.geometry.area / 1e6
-    x["pct_of_old_area"] = x["overlap_km2"] / x["old_code"].map(area_a) * 100
-    x["pct_of_new_area"] = x["overlap_km2"] / x["new_code"].map(area_b) * 100
+    x["old_area_km2"], x["new_area_km2"] = x["old_code"].map(area_a), x["new_code"].map(area_b)
+    x["pct_of_old_area"] = x["overlap_km2"] / x["old_area_km2"] * 100
+    x["pct_of_new_area"] = x["overlap_km2"] / x["new_area_km2"] * 100
     x.insert(0, "region", region)
     x.insert(1, "change", f"{old}->{new}")
     return pd.DataFrame(x.drop(columns="geometry"))
@@ -40,7 +41,7 @@ def overlap(region: str, old: str, new: str) -> pd.DataFrame:
 
 def run() -> pd.DataFrame:
     d = pd.concat([overlap(*c) for c in CHANGES], ignore_index=True)
-    d = d[d["overlap_km2"] > 0.01].sort_values(["region", "old_code", "new_code"])
+    d = d[d["overlap_km2"] > 0.01].drop(columns=["old_area_km2", "new_area_km2"]).sort_values(["region", "old_code", "new_code"])
     OUT.parent.mkdir(parents=True, exist_ok=True)
     d.round(4).to_csv(OUT, index=False)
     return d

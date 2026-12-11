@@ -11,7 +11,7 @@ The existing engine was sound: 248 tests passed, and its numbers matched the raw
 | Area | Before | Now | Evidence |
 |---|---|---|---|
 | Data collection | Working, 149 sources | 153 of 208 sources | `docs/data_dictionary/source_registry.csv` |
-| Raw to processed tables | **No script existed** | Rebuilt from raw, identical | `python -m demo.src.rebuild`: 8 of 8 tables |
+| Raw to processed tables | **No script existed** | Made from raw by a build step, identical | `python -m demo.src.build` makes 10 tables; `python -m demo.src.rebuild` checks 8 |
 | Validation | Seat-level checks | 108 checks from polling channel up, 0 errors | `demo/reports/04_data_quality.html` |
 | Boundaries | Peninsular only | All redrawn seats graded by land overlap | `demo/reference/boundary_overlap_borneo.csv` |
 | Socioeconomic | Downloaded, unused | Data layer, statistics, page, report | `demo/reports/02_socioeconomic_analysis.html` |

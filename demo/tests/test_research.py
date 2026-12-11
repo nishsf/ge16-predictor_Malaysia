@@ -11,7 +11,9 @@ from demo.src import backtest as B, config as C, features as F, loader, models a
 from demo.src.research import catalogue, experiments as E, intervals as I, socio_data as D, socio_stats as SS, turnout_ml as T, \
     validation_report as VR, winner as W
 
-needs_run = pytest.mark.skipif(not (E.OUT / "run.json").exists(), reason="research pipeline has not been run")
+# The saved models are not in git, so a fresh copy has the stored results without them.
+needs_run = pytest.mark.skipif(not (E.OUT / "run.json").exists() or not any(E.TRAINED.glob("*.joblib")),
+                               reason="research pipeline has not been run")
 
 
 # ------------------------------------------------------------------ GE11 and boundaries
@@ -39,6 +41,20 @@ def test_processed_tables_follow_from_the_raw_files(tmp_path, monkeypatch):
     monkeypatch.setattr(rebuild, "OUT", tmp_path)
     t = rebuild.run()
     assert len(t) == 8 and t["identical"].all(), t.to_string()
+
+
+def test_missing_tables_are_made_and_existing_ones_are_never_replaced(tmp_path, monkeypatch):
+    from demo.src import build
+    stored = {p.name: p.read_bytes().replace(b"\r\n", b"\n") for p in build.targets()}
+    for name in ("HIST_DIR", "BOUNDARY_AUDIT_DIR", "XVAL_DIR"):
+        monkeypatch.setattr(C, name, tmp_path / name)
+    made = build.run()
+    assert len(made) == 10 and not list(tmp_path.rglob("*.part"))
+    for p in made:
+        assert p.read_bytes().replace(b"\r\n", b"\n") == stored[p.name], p.name
+    made[0].write_text("kept")
+    made[1].unlink()
+    assert build.run() == [made[1]] and made[0].read_text() == "kept"
 
 
 def test_a_simple_rule_is_kept_unless_clearly_beaten():

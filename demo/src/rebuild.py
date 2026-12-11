@@ -1,7 +1,7 @@
 """Rebuild the processed GE12-GE15 tables from the raw polling-channel ballots, and compare with the stored ones.
 
-The stored tables in data/processed/historical were made without a script in the project. This shows they follow
-from the raw files. It writes to demo/outputs/rebuilt and never changes data/.
+This shows that the stored tables in data/processed/historical follow from the raw files. build.py makes them if they
+are missing. It writes to demo/outputs/rebuilt and never changes data/.
 
     python -m demo.src.rebuild
 """

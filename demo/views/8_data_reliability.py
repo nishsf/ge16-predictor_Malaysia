@@ -104,5 +104,5 @@ if man.exists():
     cols = [c for c in ["source_id", "publisher", "licence", "url", "downloaded_at", "sha256", "bytes", "validation_status"]
             if c in mf.columns]
     ui.table(mf[cols], hide_index=True, width="stretch")
-st.caption("Processed GE12–GE15 tables: data/processed/historical/geXX/. Read only; this prototype never writes "
-           "into data/.")
+st.caption("Processed GE12–GE15 tables: data/processed/historical/geXX/. Made from the raw files "
+           "if missing, and never replaced.")

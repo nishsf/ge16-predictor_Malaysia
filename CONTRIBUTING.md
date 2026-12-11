@@ -8,8 +8,8 @@ Thank you for helping. Contributions from researchers, developers, data analysts
 python -m venv ..\.venv
 ..\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt -r demo/requirements.txt
-python data_collector.py                 # downloads the source data
-python -m demo.src.research.run          # every analysis, about 5 minutes
+python data_collector.py --priority P1 P2  # downloads the source data
+python -m demo.src.research.run          # makes the processed tables, then every analysis: about 5 minutes
 python -m pytest -q
 streamlit run demo/app.py
 ```

@@ -4,7 +4,7 @@
     python -m demo.src.research.run experiments  # one stage
     python -m demo.src.research.run verify       # reload saved models and check they reproduce the stored forecast
 
-Stages: rebuild -> validate -> boundaries -> catalogue -> socioeconomic -> experiments -> explain -> studies -> reports -> verify
+Stages: build -> rebuild -> validate -> boundaries -> catalogue -> socioeconomic -> experiments -> explain -> studies -> reports -> verify
 """
 from __future__ import annotations
 
@@ -13,10 +13,15 @@ import logging
 import sys
 import time
 
-from .. import boundary_audit, config as C, rebuild, stable
+from .. import boundary_audit, build, config as C, rebuild, stable
 from . import catalogue, experiments as E, validation_report
 
 LOG = logging.getLogger("ge16.research")
+
+
+def s_build():
+    made = build.run()
+    LOG.info("[build] %s", f"made {len(made)} processed tables" if made else "every processed table is already there")
 
 
 def s_rebuild():
@@ -87,7 +92,7 @@ def s_verify():
         raise RuntimeError("a saved model does not reproduce the stored forecast")
 
 
-STAGES = {n: f for n, f in [("rebuild", s_rebuild), ("validate", s_validate), ("boundaries", s_boundaries), ("catalogue", s_catalogue),
+STAGES = {n: f for n, f in [("build", s_build), ("rebuild", s_rebuild), ("validate", s_validate), ("boundaries", s_boundaries), ("catalogue", s_catalogue),
                             ("socioeconomic", s_socioeconomic), ("experiments", s_experiments), ("explain", s_explain), ("studies", s_studies),
                             ("reports", s_reports), ("verify", s_verify)]}
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased (11 Dec 2026)
+
+- **Fixed:** a fresh copy of the project could not run, because the processed tables were never in git and no script made them. `python -m demo.src.build` now does, and the research pipeline runs it first.
+- **Fixed:** the README called some required downloads optional.
+- **Fixed:** rerunning an unchanged analysis rewrote results files with rounding noise.
+- Forecast unchanged.
+
 ## Engine 0.8.0 (10 Dec 2026): pact elections
 
 - **Tested and rejected:** correcting state elections fought under a pact. The seat forecast is unchanged.

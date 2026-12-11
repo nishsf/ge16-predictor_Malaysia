@@ -7,10 +7,10 @@ Forecasting and research on Malaysian general elections, built from public data.
 ## Run everything
 
 ```powershell
+python -m venv ..\.venv                                         # first time only
 ..\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt -r demo/requirements.txt
-python data_collector.py                                        # 1. download the data (first time only)
-python data_collector.py --priority P1 P2 P3                    #    optional extra sources
+pip install -r requirements.txt -r demo/requirements.txt         #    or -r demo/requirements.lock.txt for the exact versions used
+python data_collector.py --priority P1 P2                       # 1. download the data (first time only, up to an hour)
 python -m demo.src.research.run                                 # 2. every analysis and model, about 2 minutes
 python -m pytest -q                                             # 3. check it
 streamlit run demo/app.py                                       # 4. open the app
