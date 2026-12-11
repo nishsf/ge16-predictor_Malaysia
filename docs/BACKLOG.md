@@ -42,6 +42,7 @@ In order of value. "Blocked" means it needs something the project does not have.
 | Choose a licence | MIT, in `LICENSE`. Source data is not covered |
 | Try the README on a fresh copy | A copy from GitHub could not run: tables it needs were never in git. Now a build step makes them. A fresh copy, with fresh downloads, gives the same results and passes the tests. Same computer, so other operating systems are untested |
 | Put the project under version control | Git and a private GitHub repository. Reruns no longer rewrite unchanged results |
+| Explain why ML and swing models disagree | **Neither lean has enough evidence.** ML's comes mostly from one input (a bloc's statewide vote), swing's from assuming the last swing repeats in full. Forecast unchanged |
 | Explain turnout errors | 70 to 89% of the error is the whole country moving together. Growth in the voter roll does not explain it |
 
 ## Not planned, and why

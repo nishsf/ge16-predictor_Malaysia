@@ -1,0 +1,2582 @@
+<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width'><title>Why do the models disagree about GE16?</title><style>body{font:16px/1.55 system-ui,sans-serif;max-width:860px;margin:32px auto;padding:0 20px;color:#1c1c1c;background:#fff}
+h1{font-size:28px;margin-bottom:4px}h2{font-size:20px;margin-top:32px}table{border-collapse:collapse;font-size:14px;margin:12px 0}
+td,th{border-bottom:1px solid #ddd;padding:5px 10px;text-align:right}td:first-child,th:first-child,.t td,.t th{text-align:left}
+.n{color:#555;font-size:14px}.k{border-left:3px solid #257de0;padding:4px 14px;background:#f5f8fc}.w{overflow-x:auto}
+@media print{body{margin:0}}</style></head><body><h1>Why do the models disagree about GE16?</h1><p class='k'><b>Neither lean has enough evidence behind it.</b> The ML lean to PH passes 1 of 4 tests, and the swing lean to PN passes 0.</p><p><b>What they share:</b> none gives any bloc the 112 seats for a majority. They put the chance of no majority at 74% to 90%. The two groups name the same winner in 171 of 222 seats.</p>
+<p>The published forecast is unchanged. It repeats the GE15 result, so it uses neither group. This report does not say which bloc will win.</p>
+<h2>What each model says about GE16</h2><div class='w t'><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Model</th>
+      <th>Kind of model</th>
+      <th>PH seats</th>
+      <th>PN seats</th>
+      <th>BN seats</th>
+      <th>GPS seats</th>
+      <th>Other seats</th>
+      <th>PH vote (%)</th>
+      <th>PN vote (%)</th>
+      <th>BN vote (%)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Persistence (last result carried forward)</td>
+      <td>Repeat last result</td>
+      <td>82</td>
+      <td>74</td>
+      <td>30</td>
+      <td>23</td>
+      <td>13</td>
+      <td>38.1</td>
+      <td>30.2</td>
+      <td>22.2</td>
+    </tr>
+    <tr>
+      <td>National swing continuation</td>
+      <td>Swing</td>
+      <td>61</td>
+      <td>98</td>
+      <td>25</td>
+      <td>26</td>
+      <td>12</td>
+      <td>33.0</td>
+      <td>39.7</td>
+      <td>17.7</td>
+    </tr>
+    <tr>
+      <td>State swing continuation</td>
+      <td>Swing</td>
+      <td>61</td>
+      <td>97</td>
+      <td>26</td>
+      <td>26</td>
+      <td>12</td>
+      <td>32.6</td>
+      <td>39.5</td>
+      <td>17.8</td>
+    </tr>
+    <tr>
+      <td>Constituency swing continuation</td>
+      <td>Swing</td>
+      <td>63</td>
+      <td>97</td>
+      <td>25</td>
+      <td>24</td>
+      <td>13</td>
+      <td>34.6</td>
+      <td>37.5</td>
+      <td>18.1</td>
+    </tr>
+    <tr>
+      <td>Linear regression (ML)</td>
+      <td>Machine learning</td>
+      <td>93</td>
+      <td>66</td>
+      <td>23</td>
+      <td>29</td>
+      <td>11</td>
+      <td>36.0</td>
+      <td>28.4</td>
+      <td>21.9</td>
+    </tr>
+    <tr>
+      <td>Ridge regression (ML)</td>
+      <td>Machine learning</td>
+      <td>93</td>
+      <td>66</td>
+      <td>23</td>
+      <td>29</td>
+      <td>11</td>
+      <td>36.0</td>
+      <td>28.4</td>
+      <td>21.9</td>
+    </tr>
+    <tr>
+      <td>Lasso regression (ML)</td>
+      <td>Machine learning</td>
+      <td>93</td>
+      <td>65</td>
+      <td>24</td>
+      <td>29</td>
+      <td>11</td>
+      <td>34.8</td>
+      <td>27.5</td>
+      <td>21.7</td>
+    </tr>
+    <tr>
+      <td>Multilevel model, seats within states (ML)</td>
+      <td>Machine learning</td>
+      <td>92</td>
+      <td>65</td>
+      <td>26</td>
+      <td>28</td>
+      <td>11</td>
+      <td>36.1</td>
+      <td>28.6</td>
+      <td>21.5</td>
+    </tr>
+    <tr>
+      <td>Random forest (ML)</td>
+      <td>Machine learning</td>
+      <td>96</td>
+      <td>64</td>
+      <td>25</td>
+      <td>25</td>
+      <td>12</td>
+      <td>36.2</td>
+      <td>27.3</td>
+      <td>23.0</td>
+    </tr>
+    <tr>
+      <td>Gradient boosting (ML)</td>
+      <td>Machine learning</td>
+      <td>98</td>
+      <td>59</td>
+      <td>28</td>
+      <td>25</td>
+      <td>12</td>
+      <td>37.0</td>
+      <td>27.1</td>
+      <td>23.1</td>
+    </tr>
+    <tr>
+      <td>XGBoost (ML)</td>
+      <td>Machine learning</td>
+      <td>103</td>
+      <td>63</td>
+      <td>19</td>
+      <td>25</td>
+      <td>12</td>
+      <td>36.9</td>
+      <td>27.2</td>
+      <td>22.6</td>
+    </tr>
+    <tr>
+      <td>LightGBM (ML)</td>
+      <td>Machine learning</td>
+      <td>100</td>
+      <td>60</td>
+      <td>25</td>
+      <td>25</td>
+      <td>12</td>
+      <td>36.6</td>
+      <td>27.2</td>
+      <td>22.9</td>
+    </tr>
+    <tr>
+      <td>CatBoost (ML)</td>
+      <td>Machine learning</td>
+      <td>92</td>
+      <td>67</td>
+      <td>27</td>
+      <td>25</td>
+      <td>11</td>
+      <td>36.1</td>
+      <td>27.1</td>
+      <td>22.1</td>
+    </tr>
+  </tbody>
+</table></div>
+<h2>Seats by bloc and party</h2><p>"Middle" is the median of a group's models. It describes the group and is not a forecast.</p>
+<div class='w t'><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Bloc</th>
+      <th>GE15 seats</th>
+      <th>Repeat GE15</th>
+      <th>ML, lowest</th>
+      <th>ML, middle</th>
+      <th>ML, highest</th>
+      <th>Swing, lowest</th>
+      <th>Swing, middle</th>
+      <th>Swing, highest</th>
+      <th>Swing minus ML</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>PH</td>
+      <td>82</td>
+      <td>82</td>
+      <td>92</td>
+      <td>93</td>
+      <td>103</td>
+      <td>61</td>
+      <td>61</td>
+      <td>63</td>
+      <td>-32</td>
+    </tr>
+    <tr>
+      <td>PN</td>
+      <td>74</td>
+      <td>74</td>
+      <td>59</td>
+      <td>65</td>
+      <td>67</td>
+      <td>97</td>
+      <td>97</td>
+      <td>98</td>
+      <td>32</td>
+    </tr>
+    <tr>
+      <td>BN</td>
+      <td>30</td>
+      <td>30</td>
+      <td>19</td>
+      <td>25</td>
+      <td>28</td>
+      <td>25</td>
+      <td>25</td>
+      <td>26</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>GPS</td>
+      <td>23</td>
+      <td>23</td>
+      <td>25</td>
+      <td>25</td>
+      <td>29</td>
+      <td>24</td>
+      <td>26</td>
+      <td>26</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>GRS</td>
+      <td>6</td>
+      <td>6</td>
+      <td>6</td>
+      <td>7</td>
+      <td>8</td>
+      <td>5</td>
+      <td>8</td>
+      <td>8</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>WARISAN</td>
+      <td>3</td>
+      <td>3</td>
+      <td>3</td>
+      <td>3</td>
+      <td>6</td>
+      <td>1</td>
+      <td>1</td>
+      <td>4</td>
+      <td>-2</td>
+    </tr>
+    <tr>
+      <td>IND</td>
+      <td>2</td>
+      <td>2</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1</td>
+      <td>1</td>
+      <td>2</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>KDM</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>PBM</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+    </tr>
+  </tbody>
+</table></div><p>By party, if each bloc fields the same party in each seat as at GE15:</p><div class='w t'><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Party</th>
+      <th>Repeat GE15</th>
+      <th>ML, lowest</th>
+      <th>ML, middle</th>
+      <th>ML, highest</th>
+      <th>Swing, lowest</th>
+      <th>Swing, middle</th>
+      <th>Swing, highest</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>PAS (PN)</td>
+      <td>43</td>
+      <td>36</td>
+      <td>38</td>
+      <td>40</td>
+      <td>47</td>
+      <td>51</td>
+      <td>52</td>
+    </tr>
+    <tr>
+      <td>DAP (PH)</td>
+      <td>40</td>
+      <td>37</td>
+      <td>39</td>
+      <td>43</td>
+      <td>36</td>
+      <td>36</td>
+      <td>38</td>
+    </tr>
+    <tr>
+      <td>BERSATU (PN)</td>
+      <td>31</td>
+      <td>23</td>
+      <td>27</td>
+      <td>27</td>
+      <td>46</td>
+      <td>46</td>
+      <td>50</td>
+    </tr>
+    <tr>
+      <td>PKR (PH)</td>
+      <td>31</td>
+      <td>35</td>
+      <td>38</td>
+      <td>41</td>
+      <td>17</td>
+      <td>22</td>
+      <td>22</td>
+    </tr>
+    <tr>
+      <td>UMNO (BN)</td>
+      <td>26</td>
+      <td>17</td>
+      <td>21</td>
+      <td>24</td>
+      <td>21</td>
+      <td>21</td>
+      <td>21</td>
+    </tr>
+    <tr>
+      <td>PBB (GPS)</td>
+      <td>14</td>
+      <td>14</td>
+      <td>14</td>
+      <td>14</td>
+      <td>14</td>
+      <td>14</td>
+      <td>14</td>
+    </tr>
+    <tr>
+      <td>AMANAH (PH)</td>
+      <td>8</td>
+      <td>11</td>
+      <td>13</td>
+      <td>15</td>
+      <td>2</td>
+      <td>2</td>
+      <td>4</td>
+    </tr>
+    <tr>
+      <td>PRS (GPS)</td>
+      <td>5</td>
+      <td>6</td>
+      <td>6</td>
+      <td>6</td>
+      <td>4</td>
+      <td>5</td>
+      <td>5</td>
+    </tr>
+    <tr>
+      <td>BEBAS (GRS)</td>
+      <td>4</td>
+      <td>3</td>
+      <td>5</td>
+      <td>5</td>
+      <td>4</td>
+      <td>5</td>
+      <td>5</td>
+    </tr>
+    <tr>
+      <td>WARISAN</td>
+      <td>3</td>
+      <td>3</td>
+      <td>3</td>
+      <td>6</td>
+      <td>1</td>
+      <td>1</td>
+      <td>4</td>
+    </tr>
+    <tr>
+      <td>BEBAS (IND)</td>
+      <td>2</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1</td>
+      <td>1</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <td>MCA (BN)</td>
+      <td>2</td>
+      <td>1</td>
+      <td>2</td>
+      <td>4</td>
+      <td>1</td>
+      <td>2</td>
+      <td>3</td>
+    </tr>
+    <tr>
+      <td>PDP (GPS)</td>
+      <td>2</td>
+      <td>3</td>
+      <td>3</td>
+      <td>4</td>
+      <td>2</td>
+      <td>2</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <td>SUPP (GPS)</td>
+      <td>2</td>
+      <td>2</td>
+      <td>2</td>
+      <td>5</td>
+      <td>4</td>
+      <td>5</td>
+      <td>5</td>
+    </tr>
+    <tr>
+      <td>UPKO (PH)</td>
+      <td>2</td>
+      <td>2</td>
+      <td>2</td>
+      <td>2</td>
+      <td>1</td>
+      <td>1</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <td>KDM</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>MIC (BN)</td>
+      <td>1</td>
+      <td>0</td>
+      <td>1</td>
+      <td>2</td>
+      <td>1</td>
+      <td>1</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <td>MUDA (PH)</td>
+      <td>1</td>
+      <td>2</td>
+      <td>3</td>
+      <td>3</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <td>PBM</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>PBRS (BN)</td>
+      <td>1</td>
+      <td>0</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>PBS (GRS)</td>
+      <td>1</td>
+      <td>1</td>
+      <td>2</td>
+      <td>2</td>
+      <td>1</td>
+      <td>2</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <td>STAR (GRS)</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>1</td>
+      <td>1</td>
+    </tr>
+  </tbody>
+</table></div>
+<h2>Why the ML models lean to PH</h2><p><b>The ML models' extra seats for PH come mostly from one input: each bloc's vote across the whole state.</b> It pulls a seat's forecast towards the state average. In close seats that raises PH (its state share is 8.5 points above its seat share) and lowers PN (4.8 below) and BN (7.8 below). Without it, PH's lead over PN falls from 25 to 40 seats to 5 to 14. It was 8 at GE15.</p><p>The input is not a mistake. In past tests it cut the vote-share error from 10.8 to 9.8 points. But it did not help call seats: 71.9% right with it, 72.7% without.</p><div class='w t'><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Model</th>
+      <th>PH lead over PN, as used</th>
+      <th>Without statewide share</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Linear regression (ML)</td>
+      <td>27</td>
+      <td>8</td>
+    </tr>
+    <tr>
+      <td>Ridge regression (ML)</td>
+      <td>27</td>
+      <td>8</td>
+    </tr>
+    <tr>
+      <td>Lasso regression (ML)</td>
+      <td>28</td>
+      <td>8</td>
+    </tr>
+    <tr>
+      <td>Multilevel model, seats within states (ML)</td>
+      <td>27</td>
+      <td>8</td>
+    </tr>
+    <tr>
+      <td>Random forest (ML)</td>
+      <td>32</td>
+      <td>12</td>
+    </tr>
+    <tr>
+      <td>Gradient boosting (ML)</td>
+      <td>39</td>
+      <td>14</td>
+    </tr>
+    <tr>
+      <td>XGBoost (ML)</td>
+      <td>40</td>
+      <td>5</td>
+    </tr>
+    <tr>
+      <td>LightGBM (ML)</td>
+      <td>40</td>
+      <td>13</td>
+    </tr>
+    <tr>
+      <td>CatBoost (ML)</td>
+      <td>25</td>
+      <td>11</td>
+    </tr>
+  </tbody>
+</table></div>
+<h2>Why the swing models lean to PN</h2><p><b>The swing lean comes from assuming the GE14 to GE15 swing will happen again, in full.</b> PH leads if none of it repeats. PN leads once 20% to 24% of it does.</p><p>Much of PN's swing probably reflects PAS and Bersatu joining forces, which would not happen again. Where only PAS stood at GE14, PN gained 14.7 points. Where PAS and Bersatu stood against each other, PN fell 9.0 points short of their old combined vote.</p><p>Repeating the swing has failed for these blocs before. At GE15 the rule carried PH +3.7 points and PN -5.1. PH really moved -8.9 and PN +4.6.</p>
+<div class='w t'><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Bloc</th>
+      <th>Parties standing at GE14</th>
+      <th>Seats</th>
+      <th>GE14 (%)</th>
+      <th>GE15 (%)</th>
+      <th>Swing (pp)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>PN</td>
+      <td>PAS</td>
+      <td>88</td>
+      <td>20.8</td>
+      <td>35.5</td>
+      <td>14.7</td>
+    </tr>
+    <tr>
+      <td>PN</td>
+      <td>BERSATU + PAS</td>
+      <td>50</td>
+      <td>56.9</td>
+      <td>48.0</td>
+      <td>-9.0</td>
+    </tr>
+    <tr>
+      <td>PN</td>
+      <td>GERAKAN + PAS</td>
+      <td>6</td>
+      <td>33.6</td>
+      <td>21.0</td>
+      <td>-12.7</td>
+    </tr>
+    <tr>
+      <td>PN</td>
+      <td>GERAKAN</td>
+      <td>4</td>
+      <td>14.2</td>
+      <td>9.8</td>
+      <td>-4.4</td>
+    </tr>
+    <tr>
+      <td>PN</td>
+      <td>BERSATU</td>
+      <td>2</td>
+      <td>31.5</td>
+      <td>37.8</td>
+      <td>6.3</td>
+    </tr>
+    <tr>
+      <td>PN</td>
+      <td>BERSATU + GERAKAN + PAS</td>
+      <td>1</td>
+      <td>100.0</td>
+      <td>20.6</td>
+      <td>-79.4</td>
+    </tr>
+    <tr>
+      <td>PH</td>
+      <td>All its seats</td>
+      <td>151</td>
+      <td>54.0</td>
+      <td>44.7</td>
+      <td>-9.3</td>
+    </tr>
+    <tr>
+      <td>BN</td>
+      <td>All its seats</td>
+      <td>165</td>
+      <td>33.0</td>
+      <td>25.6</td>
+      <td>-7.5</td>
+    </tr>
+  </tbody>
+</table></div>
+<p>Did the last swing repeat?</p><div class='w t'><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Tested on</th>
+      <th>Bloc</th>
+      <th>Seats</th>
+      <th>Swing carried forward (pp)</th>
+      <th>What really happened (pp)</th>
+      <th>Same direction</th>
+      <th>Match, seat by seat</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>GE13</td>
+      <td>BN</td>
+      <td>211</td>
+      <td>-13.63</td>
+      <td>-4.34</td>
+      <td>Yes</td>
+      <td>-0.02</td>
+    </tr>
+    <tr>
+      <td>GE13</td>
+      <td>PR</td>
+      <td>204</td>
+      <td>13.86</td>
+      <td>3.42</td>
+      <td>Yes</td>
+      <td>-0.04</td>
+    </tr>
+    <tr>
+      <td>GE14</td>
+      <td>BN</td>
+      <td>217</td>
+      <td>-4.04</td>
+      <td>-12.90</td>
+      <td>Yes</td>
+      <td>-0.04</td>
+    </tr>
+    <tr>
+      <td>GE14</td>
+      <td>GS</td>
+      <td>79</td>
+      <td>1.22</td>
+      <td>-12.46</td>
+      <td>No</td>
+      <td>-0.34</td>
+    </tr>
+    <tr>
+      <td>GE14</td>
+      <td>PH</td>
+      <td>132</td>
+      <td>3.82</td>
+      <td>2.54</td>
+      <td>Yes</td>
+      <td>0.13</td>
+    </tr>
+    <tr>
+      <td>GE15</td>
+      <td>BN</td>
+      <td>165</td>
+      <td>-14.65</td>
+      <td>-7.71</td>
+      <td>Yes</td>
+      <td>0.01</td>
+    </tr>
+    <tr>
+      <td>GE15</td>
+      <td>PH</td>
+      <td>151</td>
+      <td>3.66</td>
+      <td>-8.86</td>
+      <td>No</td>
+      <td>-0.24</td>
+    </tr>
+    <tr>
+      <td>GE15</td>
+      <td>PN</td>
+      <td>151</td>
+      <td>-5.11</td>
+      <td>4.60</td>
+      <td>No</td>
+      <td>-0.34</td>
+    </tr>
+  </tbody>
+</table></div>
+<h2>Are parties mapped the same way throughout?</h2><p>Yes: every model uses one set of rules, and no error was found that explains the disagreement. But coalitions changed before every election, and the swing models
+depend on that history most.</p><div class='w t'><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Check</th>
+      <th>Result</th>
+      <th>Detail</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Each bloc starts GE16 from its true GE15 result</td>
+      <td>Pass</td>
+      <td>Largest difference 0.000 pp over 902 bloc-seats</td>
+    </tr>
+    <tr>
+      <td>No party is counted in two blocs at one election</td>
+      <td>Pass</td>
+      <td>0 conflicts, GE12 to GE15</td>
+    </tr>
+    <tr>
+      <td>The same parties make up each bloc at every election</td>
+      <td>Not possible</td>
+      <td>Coalitions were re-formed before every election. The code follows parties instead, the same way for every model. That is consistent, but cannot undo the change</td>
+    </tr>
+    <tr>
+      <td>Former rivals' votes are not added together</td>
+      <td>Distorts swing</td>
+      <td>In 60 seats, parties that opposed each other at GE14 (mainly PAS and Bersatu) are added up as one bloc's past vote</td>
+    </tr>
+    <tr>
+      <td>Party codes stay the same over time</td>
+      <td>Minor</td>
+      <td>Votes before a change of code are not linked: UPKO</td>
+    </tr>
+    <tr>
+      <td>Independents are not treated as one party</td>
+      <td>Minor</td>
+      <td>Swing models give every independent the same swing, in 75 bloc-seats, though they are different people</td>
+    </tr>
+  </tbody>
+</table></div><div class='w t'><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Between</th>
+      <th>Votes for a party that stood there before (%)</th>
+      <th>Parties in a new bloc</th>
+      <th>Their votes (%)</th>
+      <th>Seats adding up old rivals</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>GE12 to GE13</td>
+      <td>93.0</td>
+      <td>1</td>
+      <td>0.1</td>
+      <td>6</td>
+    </tr>
+    <tr>
+      <td>GE13 to GE14</td>
+      <td>75.1</td>
+      <td>6</td>
+      <td>51.2</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>GE14 to GE15</td>
+      <td>78.7</td>
+      <td>13</td>
+      <td>35.2</td>
+      <td>60</td>
+    </tr>
+  </tbody>
+</table></div>
+<h2>Where they disagree</h2><div class='w t'><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>State</th>
+      <th>Seats</th>
+      <th>Seats in conflict</th>
+      <th>Strong conflicts</th>
+      <th>ML: PH seats</th>
+      <th>Swing: PH seats</th>
+      <th>ML: PN seats</th>
+      <th>Swing: PN seats</th>
+      <th>ML: BN seats</th>
+      <th>Swing: BN seats</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Selangor</td>
+      <td>22</td>
+      <td>12</td>
+      <td>8</td>
+      <td>21.4</td>
+      <td>10.0</td>
+      <td>0.6</td>
+      <td>11.3</td>
+      <td>0.0</td>
+      <td>0.7</td>
+    </tr>
+    <tr>
+      <td>Johor</td>
+      <td>26</td>
+      <td>9</td>
+      <td>3</td>
+      <td>17.4</td>
+      <td>11.3</td>
+      <td>2.6</td>
+      <td>9.7</td>
+      <td>6.0</td>
+      <td>5.0</td>
+    </tr>
+    <tr>
+      <td>Sabah</td>
+      <td>25</td>
+      <td>7</td>
+      <td>2</td>
+      <td>7.0</td>
+      <td>4.7</td>
+      <td>0.0</td>
+      <td>1.0</td>
+      <td>6.6</td>
+      <td>8.0</td>
+    </tr>
+    <tr>
+      <td>Sarawak</td>
+      <td>31</td>
+      <td>5</td>
+      <td>2</td>
+      <td>4.3</td>
+      <td>3.7</td>
+      <td>0.0</td>
+      <td>1.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <td>Pahang</td>
+      <td>14</td>
+      <td>4</td>
+      <td>1</td>
+      <td>0.9</td>
+      <td>0.0</td>
+      <td>7.3</td>
+      <td>10.0</td>
+      <td>5.8</td>
+      <td>4.0</td>
+    </tr>
+    <tr>
+      <td>Perak</td>
+      <td>24</td>
+      <td>4</td>
+      <td>1</td>
+      <td>12.2</td>
+      <td>10.0</td>
+      <td>8.9</td>
+      <td>12.3</td>
+      <td>2.9</td>
+      <td>1.7</td>
+    </tr>
+    <tr>
+      <td>Pulau Pinang</td>
+      <td>13</td>
+      <td>4</td>
+      <td>3</td>
+      <td>12.3</td>
+      <td>8.7</td>
+      <td>0.7</td>
+      <td>4.3</td>
+      <td>0.0</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <td>Melaka</td>
+      <td>6</td>
+      <td>2</td>
+      <td>0</td>
+      <td>3.0</td>
+      <td>1.7</td>
+      <td>2.2</td>
+      <td>4.0</td>
+      <td>0.8</td>
+      <td>0.3</td>
+    </tr>
+    <tr>
+      <td>Negeri Sembilan</td>
+      <td>8</td>
+      <td>2</td>
+      <td>1</td>
+      <td>5.8</td>
+      <td>3.0</td>
+      <td>0.0</td>
+      <td>0.7</td>
+      <td>2.2</td>
+      <td>4.3</td>
+    </tr>
+    <tr>
+      <td>W.P. Kuala Lumpur</td>
+      <td>11</td>
+      <td>2</td>
+      <td>2</td>
+      <td>11.0</td>
+      <td>8.7</td>
+      <td>0.0</td>
+      <td>1.3</td>
+      <td>0.0</td>
+      <td>1.0</td>
+    </tr>
+    <tr>
+      <td>Kedah</td>
+      <td>15</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>15.0</td>
+      <td>15.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <td>Kelantan</td>
+      <td>14</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>14.0</td>
+      <td>13.7</td>
+      <td>0.0</td>
+      <td>0.3</td>
+    </tr>
+    <tr>
+      <td>Perlis</td>
+      <td>3</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>3.0</td>
+      <td>3.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <td>Terengganu</td>
+      <td>8</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>8.0</td>
+      <td>8.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <td>W.P. Labuan</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0.1</td>
+      <td>0.0</td>
+      <td>0.7</td>
+      <td>1.0</td>
+      <td>0.2</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <td>W.P. Putrajaya</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>1.0</td>
+      <td>1.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+    </tr>
+  </tbody>
+</table></div>
+<p>All 51 seats in conflict, most disputed first. Share gaps are swing minus ML.</p><div class='w t'><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Seat</th>
+      <th>State</th>
+      <th>GE15 winner</th>
+      <th>GE15 margin (pp)</th>
+      <th>ML says</th>
+      <th>Swing says</th>
+      <th>Strong conflict</th>
+      <th>Disagreement (0 to 100)</th>
+      <th>PH share, swing minus ML (pp)</th>
+      <th>PN share, swing minus ML (pp)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>P.183 Beluran</td>
+      <td>Sabah</td>
+      <td>PN</td>
+      <td>5.4</td>
+      <td>BN</td>
+      <td>PN</td>
+      <td>Yes</td>
+      <td>65.2</td>
+      <td>-7.8</td>
+      <td>39.1</td>
+    </tr>
+    <tr>
+      <td>P.205 Saratok</td>
+      <td>Sarawak</td>
+      <td>PN</td>
+      <td>28.6</td>
+      <td>GPS</td>
+      <td>PN</td>
+      <td>Yes</td>
+      <td>64.9</td>
+      <td>-26.0</td>
+      <td>36.0</td>
+    </tr>
+    <tr>
+      <td>P.053 Balik Pulau</td>
+      <td>Pulau Pinang</td>
+      <td>PH</td>
+      <td>2.5</td>
+      <td>PH</td>
+      <td>PN</td>
+      <td>Yes</td>
+      <td>54.6</td>
+      <td>-8.7</td>
+      <td>23.6</td>
+    </tr>
+    <tr>
+      <td>P.094 Hulu Selangor</td>
+      <td>Selangor</td>
+      <td>PN</td>
+      <td>1.3</td>
+      <td>PH</td>
+      <td>PN</td>
+      <td>Yes</td>
+      <td>53.9</td>
+      <td>-8.9</td>
+      <td>23.9</td>
+    </tr>
+    <tr>
+      <td>P.098 Gombak</td>
+      <td>Selangor</td>
+      <td>PH</td>
+      <td>7.7</td>
+      <td>PH</td>
+      <td>PN</td>
+      <td>Yes</td>
+      <td>52.8</td>
+      <td>-8.5</td>
+      <td>23.2</td>
+    </tr>
+    <tr>
+      <td>P.109 Kapar</td>
+      <td>Selangor</td>
+      <td>PN</td>
+      <td>7.5</td>
+      <td>PH</td>
+      <td>PN</td>
+      <td>Yes</td>
+      <td>52.0</td>
+      <td>-11.1</td>
+      <td>23.1</td>
+    </tr>
+    <tr>
+      <td>P.112 Kuala Langat</td>
+      <td>Selangor</td>
+      <td>PN</td>
+      <td>1.5</td>
+      <td>PH</td>
+      <td>PN</td>
+      <td>Yes</td>
+      <td>51.3</td>
+      <td>-4.6</td>
+      <td>26.8</td>
+    </tr>
+    <tr>
+      <td>P.044 Permatang Pauh</td>
+      <td>Pulau Pinang</td>
+      <td>PN</td>
+      <td>6.0</td>
+      <td>PH</td>
+      <td>PN</td>
+      <td>Yes</td>
+      <td>50.4</td>
+      <td>-9.6</td>
+      <td>25.0</td>
+    </tr>
+    <tr>
+      <td>P.181 Tenom</td>
+      <td>Sabah</td>
+      <td>IND</td>
+      <td>4.2</td>
+      <td>PH</td>
+      <td>IND</td>
+      <td>No</td>
+      <td>50.3</td>
+      <td>-4.2</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>P.113 Sepang</td>
+      <td>Selangor</td>
+      <td>PH</td>
+      <td>6.5</td>
+      <td>PH</td>
+      <td>PN</td>
+      <td>Yes</td>
+      <td>49.9</td>
+      <td>-7.1</td>
+      <td>21.0</td>
+    </tr>
+    <tr>
+      <td>P.168 Kota Marudu</td>
+      <td>Sabah</td>
+      <td>KDM</td>
+      <td>16.4</td>
+      <td>GRS</td>
+      <td>KDM</td>
+      <td>No</td>
+      <td>49.5</td>
+      <td>-17.0</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>P.209 Julau</td>
+      <td>Sarawak</td>
+      <td>PBM</td>
+      <td>5.9</td>
+      <td>GPS</td>
+      <td>PBM</td>
+      <td>Yes</td>
+      <td>47.8</td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>P.041 Kepala Batas</td>
+      <td>Pulau Pinang</td>
+      <td>PN</td>
+      <td>4.1</td>
+      <td>PH</td>
+      <td>PN</td>
+      <td>Yes</td>
+      <td>46.8</td>
+      <td>-23.7</td>
+      <td>23.4</td>
+    </tr>
+    <tr>
+      <td>P.108 Shah Alam</td>
+      <td>Selangor</td>
+      <td>PH</td>
+      <td>13.3</td>
+      <td>PH</td>
+      <td>PN</td>
+      <td>Yes</td>
+      <td>45.9</td>
+      <td>-7.7</td>
+      <td>18.1</td>
+    </tr>
+    <tr>
+      <td>P.124 Bandar Tun Razak</td>
+      <td>W.P. Kuala Lumpur</td>
+      <td>PH</td>
+      <td>10.6</td>
+      <td>PH</td>
+      <td>PN</td>
+      <td>Yes</td>
+      <td>45.4</td>
+      <td>-6.5</td>
+      <td>20.6</td>
+    </tr>
+    <tr>
+      <td>P.101 Hulu Langat</td>
+      <td>Selangor</td>
+      <td>PH</td>
+      <td>10.9</td>
+      <td>PH</td>
+      <td>PN</td>
+      <td>Yes</td>
+      <td>44.6</td>
+      <td>-7.0</td>
+      <td>18.5</td>
+    </tr>
+    <tr>
+      <td>P.096 Kuala Selangor</td>
+      <td>Selangor</td>
+      <td>PH</td>
+      <td>1.2</td>
+      <td>PH</td>
+      <td>PN</td>
+      <td>Yes</td>
+      <td>42.3</td>
+      <td>-13.1</td>
+      <td>12.4</td>
+    </tr>
+    <tr>
+      <td>P.097 Selayang</td>
+      <td>Selangor</td>
+      <td>PH</td>
+      <td>16.3</td>
+      <td>PH</td>
+      <td>PN</td>
+      <td>No</td>
+      <td>41.4</td>
+      <td>-2.0</td>
+      <td>20.3</td>
+    </tr>
+    <tr>
+      <td>P.147 Parit Sulong</td>
+      <td>Johor</td>
+      <td>BN</td>
+      <td>3.2</td>
+      <td>BN</td>
+      <td>PN</td>
+      <td>No</td>
+      <td>40.6</td>
+      <td>-21.0</td>
+      <td>19.6</td>
+    </tr>
+    <tr>
+      <td>P.107 Sungai Buloh</td>
+      <td>Selangor</td>
+      <td>PH</td>
+      <td>2.1</td>
+      <td>PH</td>
+      <td>BN</td>
+      <td>No</td>
+      <td>40.2</td>
+      <td>-10.3</td>
+      <td>6.0</td>
+    </tr>
+    <tr>
+      <td>P.074 Lumut</td>
+      <td>Perak</td>
+      <td>PN</td>
+      <td>0.5</td>
+      <td>PH</td>
+      <td>PN</td>
+      <td>No</td>
+      <td>36.7</td>
+      <td>-8.8</td>
+      <td>17.2</td>
+    </tr>
+    <tr>
+      <td>P.042 Tasek Gelugor</td>
+      <td>Pulau Pinang</td>
+      <td>PN</td>
+      <td>18.3</td>
+      <td>PH</td>
+      <td>PN</td>
+      <td>No</td>
+      <td>36.5</td>
+      <td>-11.7</td>
+      <td>17.9</td>
+    </tr>
+    <tr>
+      <td>P.144 Ledang</td>
+      <td>Johor</td>
+      <td>PH</td>
+      <td>12.2</td>
+      <td>PH</td>
+      <td>PN</td>
+      <td>Yes</td>
+      <td>33.1</td>
+      <td>-3.5</td>
+      <td>13.9</td>
+    </tr>
+    <tr>
+      <td>P.077 Tanjong Malim</td>
+      <td>Perak</td>
+      <td>PH</td>
+      <td>5.1</td>
+      <td>PH</td>
+      <td>PN</td>
+      <td>No</td>
+      <td>32.8</td>
+      <td>-2.9</td>
+      <td>14.5</td>
+    </tr>
+    <tr>
+      <td>P.119 Titiwangsa</td>
+      <td>W.P. Kuala Lumpur</td>
+      <td>BN</td>
+      <td>7.6</td>
+      <td>PH</td>
+      <td>BN</td>
+      <td>Yes</td>
+      <td>30.6</td>
+      <td>-4.9</td>
+      <td>-4.0</td>
+    </tr>
+    <tr>
+      <td>P.188 Lahad Datu</td>
+      <td>Sabah</td>
+      <td>WARISAN</td>
+      <td>7.5</td>
+      <td>WARISAN</td>
+      <td>BN</td>
+      <td>No</td>
+      <td>30.0</td>
+      <td>-14.8</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>P.157 Pengerang</td>
+      <td>Johor</td>
+      <td>BN</td>
+      <td>12.0</td>
+      <td>BN</td>
+      <td>PN</td>
+      <td>Yes</td>
+      <td>29.4</td>
+      <td>-24.3</td>
+      <td>18.3</td>
+    </tr>
+    <tr>
+      <td>P.095 Tanjong Karang</td>
+      <td>Selangor</td>
+      <td>PN</td>
+      <td>4.3</td>
+      <td>PH</td>
+      <td>PN</td>
+      <td>No</td>
+      <td>28.8</td>
+      <td>-11.9</td>
+      <td>11.0</td>
+    </tr>
+    <tr>
+      <td>P.137 Hang Tuah Jaya</td>
+      <td>Melaka</td>
+      <td>PH</td>
+      <td>9.1</td>
+      <td>PH</td>
+      <td>PN</td>
+      <td>No</td>
+      <td>28.5</td>
+      <td>-2.9</td>
+      <td>11.5</td>
+    </tr>
+    <tr>
+      <td>P.170 Tuaran</td>
+      <td>Sabah</td>
+      <td>PH</td>
+      <td>0.4</td>
+      <td>PH</td>
+      <td>GRS</td>
+      <td>No</td>
+      <td>28.1</td>
+      <td>9.2</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>P.093 Sungai Besar</td>
+      <td>Selangor</td>
+      <td>PN</td>
+      <td>5.3</td>
+      <td>PH</td>
+      <td>PN</td>
+      <td>No</td>
+      <td>28.1</td>
+      <td>-3.5</td>
+      <td>12.0</td>
+    </tr>
+    <tr>
+      <td>P.133 Tampin</td>
+      <td>Negeri Sembilan</td>
+      <td>BN</td>
+      <td>2.1</td>
+      <td>PH</td>
+      <td>PN</td>
+      <td>No</td>
+      <td>26.1</td>
+      <td>-7.3</td>
+      <td>9.8</td>
+    </tr>
+    <tr>
+      <td>P.080 Raub</td>
+      <td>Pahang</td>
+      <td>PH</td>
+      <td>7.7</td>
+      <td>PH</td>
+      <td>PN</td>
+      <td>No</td>
+      <td>25.6</td>
+      <td>0.7</td>
+      <td>11.2</td>
+    </tr>
+    <tr>
+      <td>P.148 Ayer Hitam</td>
+      <td>Johor</td>
+      <td>BN</td>
+      <td>6.3</td>
+      <td>PH</td>
+      <td>BN</td>
+      <td>No</td>
+      <td>25.6</td>
+      <td>-9.5</td>
+      <td>7.4</td>
+    </tr>
+    <tr>
+      <td>P.169 Kota Belud</td>
+      <td>Sabah</td>
+      <td>WARISAN</td>
+      <td>8.5</td>
+      <td>WARISAN</td>
+      <td>BN</td>
+      <td>No</td>
+      <td>24.4</td>
+      <td>-13.3</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>P.085 Pekan</td>
+      <td>Pahang</td>
+      <td>BN</td>
+      <td>9.6</td>
+      <td>BN</td>
+      <td>PN</td>
+      <td>Yes</td>
+      <td>23.4</td>
+      <td>-15.8</td>
+      <td>16.4</td>
+    </tr>
+    <tr>
+      <td>P.164 Pontian</td>
+      <td>Johor</td>
+      <td>BN</td>
+      <td>10.1</td>
+      <td>BN</td>
+      <td>PN</td>
+      <td>No</td>
+      <td>21.8</td>
+      <td>-5.6</td>
+      <td>2.3</td>
+    </tr>
+    <tr>
+      <td>P.155 Tenggara</td>
+      <td>Johor</td>
+      <td>BN</td>
+      <td>5.8</td>
+      <td>BN</td>
+      <td>PN</td>
+      <td>No</td>
+      <td>21.8</td>
+      <td>-10.9</td>
+      <td>11.4</td>
+    </tr>
+    <tr>
+      <td>P.055 Lenggong</td>
+      <td>Perak</td>
+      <td>BN</td>
+      <td>3.2</td>
+      <td>BN</td>
+      <td>PN</td>
+      <td>Yes</td>
+      <td>21.5</td>
+      <td>-18.7</td>
+      <td>13.6</td>
+    </tr>
+    <tr>
+      <td>P.146 Muar</td>
+      <td>Johor</td>
+      <td>PH</td>
+      <td>2.5</td>
+      <td>PH</td>
+      <td>PN</td>
+      <td>No</td>
+      <td>21.0</td>
+      <td>1.7</td>
+      <td>2.8</td>
+    </tr>
+    <tr>
+      <td>P.173 Putatan</td>
+      <td>Sabah</td>
+      <td>BN</td>
+      <td>0.3</td>
+      <td>PH</td>
+      <td>BN</td>
+      <td>Yes</td>
+      <td>20.6</td>
+      <td>9.5</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>P.127 Jempol</td>
+      <td>Negeri Sembilan</td>
+      <td>BN</td>
+      <td>8.2</td>
+      <td>PH</td>
+      <td>BN</td>
+      <td>Yes</td>
+      <td>17.0</td>
+      <td>-0.9</td>
+      <td>-3.9</td>
+    </tr>
+    <tr>
+      <td>P.063 Tambun</td>
+      <td>Perak</td>
+      <td>PH</td>
+      <td>3.0</td>
+      <td>PH</td>
+      <td>PN</td>
+      <td>No</td>
+      <td>16.8</td>
+      <td>9.8</td>
+      <td>5.9</td>
+    </tr>
+    <tr>
+      <td>P.089 Bentong</td>
+      <td>Pahang</td>
+      <td>PH</td>
+      <td>1.0</td>
+      <td>BN</td>
+      <td>PN</td>
+      <td>No</td>
+      <td>15.6</td>
+      <td>-1.2</td>
+      <td>6.6</td>
+    </tr>
+    <tr>
+      <td>P.219 Miri</td>
+      <td>Sarawak</td>
+      <td>PH</td>
+      <td>7.9</td>
+      <td>PH</td>
+      <td>GPS</td>
+      <td>No</td>
+      <td>15.4</td>
+      <td>-4.8</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>P.151 Simpang Renggam</td>
+      <td>Johor</td>
+      <td>BN</td>
+      <td>4.1</td>
+      <td>PH</td>
+      <td>BN</td>
+      <td>Yes</td>
+      <td>15.3</td>
+      <td>1.2</td>
+      <td>-5.2</td>
+    </tr>
+    <tr>
+      <td>P.196 Stampin</td>
+      <td>Sarawak</td>
+      <td>PH</td>
+      <td>9.7</td>
+      <td>PH</td>
+      <td>GPS</td>
+      <td>No</td>
+      <td>14.4</td>
+      <td>-4.4</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>P.149 Sri Gading</td>
+      <td>Johor</td>
+      <td>PH</td>
+      <td>6.5</td>
+      <td>PH</td>
+      <td>PN</td>
+      <td>No</td>
+      <td>11.9</td>
+      <td>4.2</td>
+      <td>-1.1</td>
+    </tr>
+    <tr>
+      <td>P.084 Paya Besar</td>
+      <td>Pahang</td>
+      <td>BN</td>
+      <td>2.1</td>
+      <td>BN</td>
+      <td>PN</td>
+      <td>No</td>
+      <td>11.4</td>
+      <td>-11.8</td>
+      <td>10.2</td>
+    </tr>
+    <tr>
+      <td>P.212 Sibu</td>
+      <td>Sarawak</td>
+      <td>PH</td>
+      <td>11.8</td>
+      <td>PH</td>
+      <td>GPS</td>
+      <td>No</td>
+      <td>9.1</td>
+      <td>-2.6</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>P.135 Alor Gajah</td>
+      <td>Melaka</td>
+      <td>PH</td>
+      <td>1.2</td>
+      <td>PH</td>
+      <td>Split</td>
+      <td>No</td>
+      <td>6.9</td>
+      <td>3.3</td>
+      <td>-2.8</td>
+    </tr>
+  </tbody>
+</table></div>
+<h2>How they did at past elections</h2><p><b>Neither group picks winners better than repeating the last result.</b> Over GE13 to GE15, ML models called 71.9% of seats right and swing models 72.0%, against 74.9% for repeating the last result. ML estimates vote shares better (error 9.8 points, against 12.4 for swing).</p><p>In the 141 past seats where the groups disagreed, ML was right in 54 and swing in 63. Repeating the last result was right in 75.</p><p><b>At GE15 every model gave PN too few seats:</b> ML models by 21 to 43, swing models by 12 to 13. One election cannot show whether that would happen again.</p><p>Seats called correctly (%):</p><div class='w t'><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>target</th>
+      <th>Model</th>
+      <th>GE13</th>
+      <th>GE14</th>
+      <th>GE15</th>
+      <th>Average</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th></th>
+      <td>Persistence (last result carried forward)</td>
+      <td>82.4</td>
+      <td>70.3</td>
+      <td>72.1</td>
+      <td>74.9</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>Linear regression (ML)</td>
+      <td>85.6</td>
+      <td>66.7</td>
+      <td>72.1</td>
+      <td>74.8</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>Multilevel model, seats within states (ML)</td>
+      <td>85.6</td>
+      <td>65.8</td>
+      <td>72.5</td>
+      <td>74.6</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>Lasso regression (ML)</td>
+      <td>82.4</td>
+      <td>68.0</td>
+      <td>73.0</td>
+      <td>74.5</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>Ridge regression (ML)</td>
+      <td>82.0</td>
+      <td>66.7</td>
+      <td>72.1</td>
+      <td>73.6</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>Constituency swing continuation</td>
+      <td>77.5</td>
+      <td>71.6</td>
+      <td>69.4</td>
+      <td>72.8</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>State swing continuation</td>
+      <td>77.0</td>
+      <td>71.6</td>
+      <td>69.4</td>
+      <td>72.7</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>Random forest (ML)</td>
+      <td>74.8</td>
+      <td>72.1</td>
+      <td>68.9</td>
+      <td>71.9</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>XGBoost (ML)</td>
+      <td>75.2</td>
+      <td>70.7</td>
+      <td>68.5</td>
+      <td>71.5</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>National swing continuation</td>
+      <td>73.0</td>
+      <td>72.1</td>
+      <td>66.7</td>
+      <td>70.6</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>Gradient boosting (ML)</td>
+      <td>71.6</td>
+      <td>65.8</td>
+      <td>69.4</td>
+      <td>68.9</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>LightGBM (ML)</td>
+      <td>73.4</td>
+      <td>64.9</td>
+      <td>67.6</td>
+      <td>68.6</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>CatBoost (ML)</td>
+      <td>70.3</td>
+      <td>68.9</td>
+      <td>66.2</td>
+      <td>68.5</td>
+    </tr>
+  </tbody>
+</table></div>
+<p>Average vote-share error (pp):</p><div class='w t'><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>target</th>
+      <th>Model</th>
+      <th>GE13</th>
+      <th>GE14</th>
+      <th>GE15</th>
+      <th>Average</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th></th>
+      <td>XGBoost (ML)</td>
+      <td>8.5</td>
+      <td>10.4</td>
+      <td>8.6</td>
+      <td>9.1</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>CatBoost (ML)</td>
+      <td>9.3</td>
+      <td>10.4</td>
+      <td>8.6</td>
+      <td>9.4</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>LightGBM (ML)</td>
+      <td>9.2</td>
+      <td>10.6</td>
+      <td>8.7</td>
+      <td>9.5</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>Random forest (ML)</td>
+      <td>8.8</td>
+      <td>10.8</td>
+      <td>9.0</td>
+      <td>9.6</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>Gradient boosting (ML)</td>
+      <td>9.7</td>
+      <td>10.7</td>
+      <td>8.8</td>
+      <td>9.7</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>Linear regression (ML)</td>
+      <td>9.0</td>
+      <td>12.7</td>
+      <td>8.7</td>
+      <td>10.1</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>Ridge regression (ML)</td>
+      <td>9.0</td>
+      <td>12.7</td>
+      <td>8.7</td>
+      <td>10.1</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>Multilevel model, seats within states (ML)</td>
+      <td>9.4</td>
+      <td>12.7</td>
+      <td>8.4</td>
+      <td>10.2</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>Lasso regression (ML)</td>
+      <td>9.9</td>
+      <td>12.6</td>
+      <td>9.0</td>
+      <td>10.5</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>Persistence (last result carried forward)</td>
+      <td>7.3</td>
+      <td>16.2</td>
+      <td>10.0</td>
+      <td>11.2</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>National swing continuation</td>
+      <td>10.2</td>
+      <td>14.4</td>
+      <td>11.3</td>
+      <td>12.0</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>State swing continuation</td>
+      <td>10.4</td>
+      <td>14.3</td>
+      <td>11.9</td>
+      <td>12.2</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>Constituency swing continuation</td>
+      <td>10.7</td>
+      <td>16.0</td>
+      <td>12.0</td>
+      <td>12.9</td>
+    </tr>
+  </tbody>
+</table></div><p>Log loss of the chances (lower is better). It starts at GE14, because chances need one earlier test:</p><div class='w t'><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>target</th>
+      <th>Model</th>
+      <th>GE13</th>
+      <th>GE14</th>
+      <th>GE15</th>
+      <th>Average</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th></th>
+      <td>CatBoost (ML)</td>
+      <td></td>
+      <td>0.80</td>
+      <td>0.81</td>
+      <td>0.81</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>LightGBM (ML)</td>
+      <td></td>
+      <td>0.79</td>
+      <td>0.83</td>
+      <td>0.81</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>XGBoost (ML)</td>
+      <td></td>
+      <td>0.80</td>
+      <td>0.83</td>
+      <td>0.81</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>Gradient boosting (ML)</td>
+      <td></td>
+      <td>0.80</td>
+      <td>0.85</td>
+      <td>0.82</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>Random forest (ML)</td>
+      <td></td>
+      <td>0.84</td>
+      <td>0.81</td>
+      <td>0.82</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>Multilevel model, seats within states (ML)</td>
+      <td></td>
+      <td>0.93</td>
+      <td>0.80</td>
+      <td>0.86</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>Lasso regression (ML)</td>
+      <td></td>
+      <td>0.92</td>
+      <td>0.80</td>
+      <td>0.86</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>National swing continuation</td>
+      <td></td>
+      <td>0.82</td>
+      <td>0.92</td>
+      <td>0.87</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>Linear regression (ML)</td>
+      <td></td>
+      <td>0.95</td>
+      <td>0.79</td>
+      <td>0.87</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>Ridge regression (ML)</td>
+      <td></td>
+      <td>0.96</td>
+      <td>0.79</td>
+      <td>0.87</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>State swing continuation</td>
+      <td></td>
+      <td>0.84</td>
+      <td>0.91</td>
+      <td>0.87</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>Persistence (last result carried forward)</td>
+      <td></td>
+      <td>0.92</td>
+      <td>0.87</td>
+      <td>0.90</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>Constituency swing continuation</td>
+      <td></td>
+      <td>0.88</td>
+      <td>1.00</td>
+      <td>0.94</td>
+    </tr>
+  </tbody>
+</table></div>
+<p>Seat lead between the two main blocs:</p><div class='w t'><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Tested on</th>
+      <th>Lead</th>
+      <th>Kind of model</th>
+      <th>Forecast, lowest to highest</th>
+      <th>Real lead (seats)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>GE13</td>
+      <td>BN minus PR</td>
+      <td>Repeat last result</td>
+      <td>56</td>
+      <td>44</td>
+    </tr>
+    <tr>
+      <td>GE13</td>
+      <td>BN minus PR</td>
+      <td>Swing</td>
+      <td>-75 to -26</td>
+      <td>44</td>
+    </tr>
+    <tr>
+      <td>GE13</td>
+      <td>BN minus PR</td>
+      <td>Machine learning</td>
+      <td>56 to 80</td>
+      <td>44</td>
+    </tr>
+    <tr>
+      <td>GE14</td>
+      <td>PH minus BN</td>
+      <td>Repeat last result</td>
+      <td>-62</td>
+      <td>34</td>
+    </tr>
+    <tr>
+      <td>GE14</td>
+      <td>PH minus BN</td>
+      <td>Swing</td>
+      <td>-33 to -14</td>
+      <td>34</td>
+    </tr>
+    <tr>
+      <td>GE14</td>
+      <td>PH minus BN</td>
+      <td>Machine learning</td>
+      <td>-87 to -57</td>
+      <td>34</td>
+    </tr>
+    <tr>
+      <td>GE15</td>
+      <td>PH minus PN</td>
+      <td>Repeat last result</td>
+      <td>45</td>
+      <td>8</td>
+    </tr>
+    <tr>
+      <td>GE15</td>
+      <td>PH minus PN</td>
+      <td>Swing</td>
+      <td>49 to 56</td>
+      <td>8</td>
+    </tr>
+    <tr>
+      <td>GE15</td>
+      <td>PH minus PN</td>
+      <td>Machine learning</td>
+      <td>44 to 75</td>
+      <td>8</td>
+    </tr>
+  </tbody>
+</table></div>
+<h2>How sure can we be?</h2><p><b>All of them are too sure of themselves.</b> Seats given over a 90% chance were won 82% to 83% of the time.</p><div class='w'><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Model</th>
+      <th>PH seats, 80% range</th>
+      <th>PN seats, 80% range</th>
+      <th>BN seats, 80% range</th>
+      <th>PH ahead of PN (%)</th>
+      <th>PN ahead of PH (%)</th>
+      <th>No majority (%)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Persistence (last result carried forward)</td>
+      <td>49 to 110</td>
+      <td>36 to 97</td>
+      <td>12 to 71</td>
+      <td>63</td>
+      <td>36</td>
+      <td>85</td>
+    </tr>
+    <tr>
+      <td>National swing continuation</td>
+      <td>36 to 89</td>
+      <td>61 to 124</td>
+      <td>9 to 52</td>
+      <td>20</td>
+      <td>79</td>
+      <td>74</td>
+    </tr>
+    <tr>
+      <td>State swing continuation</td>
+      <td>40 to 85</td>
+      <td>65 to 116</td>
+      <td>12 to 51</td>
+      <td>18</td>
+      <td>81</td>
+      <td>83</td>
+    </tr>
+    <tr>
+      <td>Constituency swing continuation</td>
+      <td>45 to 87</td>
+      <td>67 to 109</td>
+      <td>14 to 48</td>
+      <td>18</td>
+      <td>81</td>
+      <td>90</td>
+    </tr>
+    <tr>
+      <td>Linear regression (ML)</td>
+      <td>48 to 124</td>
+      <td>32 to 94</td>
+      <td>8 to 68</td>
+      <td>70</td>
+      <td>29</td>
+      <td>77</td>
+    </tr>
+    <tr>
+      <td>Ridge regression (ML)</td>
+      <td>48 to 124</td>
+      <td>32 to 94</td>
+      <td>8 to 68</td>
+      <td>70</td>
+      <td>29</td>
+      <td>77</td>
+    </tr>
+    <tr>
+      <td>Lasso regression (ML)</td>
+      <td>45 to 125</td>
+      <td>30 to 96</td>
+      <td>8 to 69</td>
+      <td>69</td>
+      <td>30</td>
+      <td>76</td>
+    </tr>
+    <tr>
+      <td>Multilevel model, seats within states (ML)</td>
+      <td>48 to 124</td>
+      <td>34 to 94</td>
+      <td>8 to 65</td>
+      <td>70</td>
+      <td>29</td>
+      <td>77</td>
+    </tr>
+    <tr>
+      <td>Random forest (ML)</td>
+      <td>49 to 122</td>
+      <td>32 to 93</td>
+      <td>9 to 71</td>
+      <td>70</td>
+      <td>29</td>
+      <td>78</td>
+    </tr>
+    <tr>
+      <td>Gradient boosting (ML)</td>
+      <td>53 to 122</td>
+      <td>33 to 88</td>
+      <td>11 to 70</td>
+      <td>76</td>
+      <td>23</td>
+      <td>80</td>
+    </tr>
+    <tr>
+      <td>XGBoost (ML)</td>
+      <td>54 to 125</td>
+      <td>33 to 88</td>
+      <td>9 to 66</td>
+      <td>77</td>
+      <td>22</td>
+      <td>77</td>
+    </tr>
+    <tr>
+      <td>LightGBM (ML)</td>
+      <td>52 to 122</td>
+      <td>33 to 89</td>
+      <td>10 to 68</td>
+      <td>75</td>
+      <td>25</td>
+      <td>79</td>
+    </tr>
+    <tr>
+      <td>CatBoost (ML)</td>
+      <td>50 to 124</td>
+      <td>33 to 93</td>
+      <td>9 to 70</td>
+      <td>71</td>
+      <td>28</td>
+      <td>77</td>
+    </tr>
+  </tbody>
+</table></div>
+<h2>What if the assumptions change?</h2><p>Swing models:</p><div class='w t'><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Assumption</th>
+      <th>PH seats</th>
+      <th>PN seats</th>
+      <th>BN seats</th>
+      <th>GPS seats</th>
+      <th>Other seats</th>
+      <th>PH lead over PN (seats)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Full national swing (as the model has it)</td>
+      <td>61</td>
+      <td>98</td>
+      <td>25</td>
+      <td>26</td>
+      <td>12</td>
+      <td>-37</td>
+    </tr>
+    <tr>
+      <td>State swing</td>
+      <td>61</td>
+      <td>97</td>
+      <td>26</td>
+      <td>26</td>
+      <td>12</td>
+      <td>-36</td>
+    </tr>
+    <tr>
+      <td>Each seat's own swing</td>
+      <td>63</td>
+      <td>97</td>
+      <td>25</td>
+      <td>24</td>
+      <td>13</td>
+      <td>-34</td>
+    </tr>
+    <tr>
+      <td>Half the national swing</td>
+      <td>72</td>
+      <td>87</td>
+      <td>26</td>
+      <td>23</td>
+      <td>14</td>
+      <td>-15</td>
+    </tr>
+    <tr>
+      <td>No swing: repeat the last result</td>
+      <td>82</td>
+      <td>74</td>
+      <td>30</td>
+      <td>23</td>
+      <td>13</td>
+      <td>8</td>
+    </tr>
+    <tr>
+      <td>Half the swing reverses</td>
+      <td>93</td>
+      <td>53</td>
+      <td>41</td>
+      <td>22</td>
+      <td>13</td>
+      <td>40</td>
+    </tr>
+    <tr>
+      <td>Only PN's swing</td>
+      <td>77</td>
+      <td>83</td>
+      <td>26</td>
+      <td>23</td>
+      <td>13</td>
+      <td>-6</td>
+    </tr>
+    <tr>
+      <td>Only PH's swing</td>
+      <td>63</td>
+      <td>82</td>
+      <td>39</td>
+      <td>24</td>
+      <td>14</td>
+      <td>-19</td>
+    </tr>
+    <tr>
+      <td>Only BN's swing</td>
+      <td>87</td>
+      <td>78</td>
+      <td>21</td>
+      <td>23</td>
+      <td>13</td>
+      <td>9</td>
+    </tr>
+    <tr>
+      <td>PN's swing from seats where PAS and Bersatu both stood at GE14</td>
+      <td>75</td>
+      <td>68</td>
+      <td>41</td>
+      <td>26</td>
+      <td>12</td>
+      <td>7</td>
+    </tr>
+    <tr>
+      <td>PN's swing from seats where they did not both stand</td>
+      <td>52</td>
+      <td>117</td>
+      <td>16</td>
+      <td>25</td>
+      <td>12</td>
+      <td>-65</td>
+    </tr>
+    <tr>
+      <td>Change in total national vote, every seat</td>
+      <td>75</td>
+      <td>90</td>
+      <td>20</td>
+      <td>23</td>
+      <td>14</td>
+      <td>-15</td>
+    </tr>
+    <tr>
+      <td>Multiplied, not added</td>
+      <td>60</td>
+      <td>103</td>
+      <td>17</td>
+      <td>31</td>
+      <td>11</td>
+      <td>-43</td>
+    </tr>
+    <tr>
+      <td>Smaller near 0% and 100%</td>
+      <td>56</td>
+      <td>101</td>
+      <td>22</td>
+      <td>31</td>
+      <td>12</td>
+      <td>-45</td>
+    </tr>
+  </tbody>
+</table></div><p>ML models, PH lead over PN when they are refitted:</p><div class='w t'><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Change</th>
+      <th>Lowest</th>
+      <th>Highest</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>As used</td>
+      <td>25</td>
+      <td>40</td>
+    </tr>
+    <tr>
+      <td>Without GE11 to GE12</td>
+      <td>24</td>
+      <td>41</td>
+    </tr>
+    <tr>
+      <td>Without GE12 to GE13</td>
+      <td>24</td>
+      <td>39</td>
+    </tr>
+    <tr>
+      <td>Without GE13 to GE14</td>
+      <td>22</td>
+      <td>48</td>
+    </tr>
+    <tr>
+      <td>Without GE14 to GE15</td>
+      <td>21</td>
+      <td>41</td>
+    </tr>
+    <tr>
+      <td>Peninsular seats only</td>
+      <td>28</td>
+      <td>49</td>
+    </tr>
+    <tr>
+      <td>Only blocs that stood there last time</td>
+      <td>18</td>
+      <td>33</td>
+    </tr>
+    <tr>
+      <td>Only seats with unchanged boundaries</td>
+      <td>20</td>
+      <td>40</td>
+    </tr>
+    <tr>
+      <td>Heavily redrawn seats added back</td>
+      <td>21</td>
+      <td>41</td>
+    </tr>
+    <tr>
+      <td>Another random seed</td>
+      <td>24</td>
+      <td>42</td>
+    </tr>
+  </tbody>
+</table></div>
+<p>Turnout: the choice of turnout model changes no seat, because no vote model uses forecast turnout.</p>
+<h2>Could the models be combined?</h2><p><b>Averaging does not settle it.</b> Two of the averages tried passed the rule set beforehand, but their gain in seats called right could be chance. Which side leads depends on the recipe: a plain average of all 13 models gives PH 84 and PN 76, while weighting ML and swing equally gives PH 71 and PN 84. Counting models is no better: the nine ML models make nearly the same mistakes.</p><p>The rule was fewer errors on vote shares and no fewer seats right, at both GE14 and GE15. Passing two tests does not make an average reliable, so none is used.</p>
+<div class='w t'><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Method</th>
+      <th>Passes the rule</th>
+      <th>Extra seats right (pp, 95% range)</th>
+      <th>GE16: PH</th>
+      <th>GE16: PN</th>
+      <th>GE16: BN</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Repeat the last result (baseline)</td>
+      <td>No</td>
+      <td>+0.0 (+0.0 to +0.0)</td>
+      <td>82</td>
+      <td>74</td>
+      <td>30</td>
+    </tr>
+    <tr>
+      <td>Plain average of all 13</td>
+      <td>Yes</td>
+      <td>+0.9 (-2.3 to +4.6)</td>
+      <td>84</td>
+      <td>76</td>
+      <td>27</td>
+    </tr>
+    <tr>
+      <td>Average of the ML models</td>
+      <td>No</td>
+      <td>-2.7 (-6.0 to +0.2)</td>
+      <td>100</td>
+      <td>62</td>
+      <td>23</td>
+    </tr>
+    <tr>
+      <td>Average of the swing models</td>
+      <td>No</td>
+      <td>-0.2 (-3.8 to +3.9)</td>
+      <td>60</td>
+      <td>98</td>
+      <td>26</td>
+    </tr>
+    <tr>
+      <td>Half ML, half swing</td>
+      <td>No</td>
+      <td>+0.7 (-2.1 to +3.7)</td>
+      <td>71</td>
+      <td>84</td>
+      <td>28</td>
+    </tr>
+    <tr>
+      <td>Weighted by past accuracy</td>
+      <td>Yes</td>
+      <td>+0.2 (-2.2 to +2.9)</td>
+      <td>90</td>
+      <td>70</td>
+      <td>26</td>
+    </tr>
+    <tr>
+      <td>Weights fitted to past elections</td>
+      <td>No</td>
+      <td>+0.5 (-3.3 to +5.0)</td>
+      <td>92</td>
+      <td>69</td>
+      <td>24</td>
+    </tr>
+    <tr>
+      <td>Single model with the least past error</td>
+      <td>No</td>
+      <td>-1.6 (-6.6 to +4.3)</td>
+      <td>103</td>
+      <td>63</td>
+      <td>19</td>
+    </tr>
+  </tbody>
+</table></div>
+<h2>Is there enough evidence?</h2><p>A lean counts as supported only if it passes all four tests.</p><div class='w t'><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Claim</th>
+      <th>Test</th>
+      <th>Passed</th>
+      <th>Detail</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>ML: PH ahead of PN</td>
+      <td>Each of its models gives its lean at least a 90% chance</td>
+      <td>No</td>
+      <td>Chances run from 69% to 77%</td>
+    </tr>
+    <tr>
+      <td>ML: PH ahead of PN</td>
+      <td>It calls past seats better than repeating the last result</td>
+      <td>No</td>
+      <td>-3.1 points (95% range -5.9 to -0.5)</td>
+    </tr>
+    <tr>
+      <td>ML: PH ahead of PN</td>
+      <td>Its lead is bigger than its usual miss on past leads</td>
+      <td>No</td>
+      <td>Lead now 32 seats, usual miss 70 seats</td>
+    </tr>
+    <tr>
+      <td>ML: PH ahead of PN</td>
+      <td>The leader stays the same without its key assumption</td>
+      <td>Yes</td>
+      <td>Without statewide share, PH leads by 5 to 14 seats. Its lead at GE15 was 8</td>
+    </tr>
+    <tr>
+      <td>Swing: PN ahead of PH</td>
+      <td>Each of its models gives its lean at least a 90% chance</td>
+      <td>No</td>
+      <td>Chances run from 79% to 81%</td>
+    </tr>
+    <tr>
+      <td>Swing: PN ahead of PH</td>
+      <td>It calls past seats better than repeating the last result</td>
+      <td>No</td>
+      <td>-2.9 points (95% range -6.4 to +0.4)</td>
+    </tr>
+    <tr>
+      <td>Swing: PN ahead of PH</td>
+      <td>Its lead is bigger than its usual miss on past leads</td>
+      <td>No</td>
+      <td>Lead now 36 seats, usual miss 67 seats</td>
+    </tr>
+    <tr>
+      <td>Swing: PN ahead of PH</td>
+      <td>The leader stays the same without its key assumption</td>
+      <td>No</td>
+      <td>If the last swing does not repeat, PH leads. PN leads once 20% to 24% of it repeats</td>
+    </tr>
+  </tbody>
+</table></div>
+<h2>Limits</h2><ul><li>Three past elections are too few to establish which kind of model is better, or that any bias is lasting.</li><li>All models assume the GE15 contest: the same blocs in the same seats, with PAS and Bersatu together as PN. A different line-up could outweigh everything here.</li><li>Polls, state elections, new voters, campaigns and the economy are in none of the models.</li><li>PN stood at only one general election. Its earlier history is worked out from its parties' votes.</li><li>The chances come from past errors and are themselves uncertain. They are not poll margins or measured probabilities.</li><li>The swing and ML families, and the thresholds, are choices made for this study. Taking out one input shows what a model relies on, not why people vote as they do.</li></ul><p class='n'>Malaysia GE16 Predictor, engine 0.8.0. Run 20261210T162454Z, data d6b72e0ba667, code f933d8bf604c. To reproduce: <code>python -m demo.src.research.run</code></p></body></html>

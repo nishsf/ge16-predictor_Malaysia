@@ -1,0 +1,17 @@
+target,method,winner_accuracy,share_mae_pp,seats_misallocated,passes_here
+GE14,Repeat the last result (baseline),0.7027027027027027,16.213973866057355,56.0,False
+GE14,Plain average of all 13,0.7207207207207207,11.799879903385337,51.0,True
+GE14,Average of the ML models,0.6801801801801802,11.161046259524404,66.0,False
+GE14,Average of the swing models,0.7387387387387387,14.684759384402692,39.0,True
+GE14,"Half ML, half swing",0.7342342342342343,12.251516144525931,45.0,True
+GE14,Weighted by past accuracy,0.7072072072072072,11.681170471343153,54.0,True
+GE14,Weights fitted to past elections,0.7297297297297297,11.82577984565271,49.0,True
+GE14,Single model with the least past error,0.7072072072072072,10.360483231746572,59.0,True
+GE15,Repeat the last result (baseline),0.7207207207207207,10.037610920289517,27.0,False
+GE15,Plain average of all 13,0.7207207207207207,7.686067553324496,34.0,True
+GE15,Average of the ML models,0.6891891891891891,8.42211666758332,46.0,False
+GE15,Average of the swing models,0.6801801801801802,11.369312172609515,41.0,False
+GE15,"Half ML, half swing",0.7027027027027027,8.185711392398282,37.0,False
+GE15,Weighted by past accuracy,0.7207207207207207,7.752795861752766,34.0,True
+GE15,Weights fitted to past elections,0.7027027027027027,8.080663622107203,42.0,False
+GE15,Single model with the least past error,0.6846846846846847,8.573874313347604,52.0,False

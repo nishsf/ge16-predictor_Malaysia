@@ -4,7 +4,7 @@
     python -m demo.src.research.run experiments  # one stage
     python -m demo.src.research.run verify       # reload saved models and check they reproduce the stored forecast
 
-Stages: build -> rebuild -> validate -> boundaries -> catalogue -> socioeconomic -> experiments -> explain -> studies -> reports -> verify
+Stages: build -> rebuild -> validate -> boundaries -> catalogue -> socioeconomic -> experiments -> explain -> studies -> disagreement -> reports -> verify
 """
 from __future__ import annotations
 
@@ -78,6 +78,11 @@ def s_studies():
              sorted(res["signals_verdict"].query("passes_rule")["signal"].unique()))
 
 
+def s_disagreement():
+    from . import disagreement
+    disagreement.run(log=LOG.info)
+
+
 def s_reports():
     from . import reports
     for p in reports.run():
@@ -93,7 +98,7 @@ def s_verify():
 
 
 STAGES = {n: f for n, f in [("build", s_build), ("rebuild", s_rebuild), ("validate", s_validate), ("boundaries", s_boundaries), ("catalogue", s_catalogue),
-                            ("socioeconomic", s_socioeconomic), ("experiments", s_experiments), ("explain", s_explain), ("studies", s_studies),
+                            ("socioeconomic", s_socioeconomic), ("experiments", s_experiments), ("explain", s_explain), ("studies", s_studies), ("disagreement", s_disagreement),
                             ("reports", s_reports), ("verify", s_verify)]}
 
 

@@ -1,0 +1,9 @@
+claim,test,passed,detail
+ML: PH ahead of PN,Each of its models gives its lean at least a 90% chance,False,Chances run from 69% to 77%
+ML: PH ahead of PN,It calls past seats better than repeating the last result,False,-3.1 points (95% range -5.9 to -0.5)
+ML: PH ahead of PN,Its lead is bigger than its usual miss on past leads,False,"Lead now 32 seats, usual miss 70 seats"
+ML: PH ahead of PN,The leader stays the same without its key assumption,True,"Without statewide share, PH leads by 5 to 14 seats. Its lead at GE15 was 8"
+Swing: PN ahead of PH,Each of its models gives its lean at least a 90% chance,False,Chances run from 79% to 81%
+Swing: PN ahead of PH,It calls past seats better than repeating the last result,False,-2.9 points (95% range -6.4 to +0.4)
+Swing: PN ahead of PH,Its lead is bigger than its usual miss on past leads,False,"Lead now 36 seats, usual miss 67 seats"
+Swing: PN ahead of PH,The leader stays the same without its key assumption,False,"If the last swing does not repeat, PH leads. PN leads once 20% to 24% of it repeats"

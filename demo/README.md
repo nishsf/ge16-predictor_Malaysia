@@ -23,7 +23,7 @@ The app runs the same pipeline itself the first time it starts (about 10–30 s)
 
 ```
 demo/
-├── app.py                 Streamlit entry point (18 pages, st.navigation)
+├── app.py                 Streamlit entry point (19 pages, st.navigation)
 ├── views/                 one file per page
 ├── src/
 │   ├── config.py          paths, boundary vintages, thresholds, colours

@@ -18,6 +18,7 @@ The system learns from how votes moved between past general elections, tests wha
 | Experiments | Train, test, compare and save every model; forecast GE16 | `... run experiments` |
 | Explain | Show what the models learned | `... run explain` |
 | Further studies | State elections, shocks, neighbouring seats, turnout | `... run studies` |
+| Model disagreement | Compare the ML and swing models | `... run disagreement` |
 | Report | Write the research reports | `... run reports` |
 | Verify | Reload the saved models and confirm they give the same forecast | `... run verify` |
 
@@ -66,6 +67,17 @@ GE11 (2004) is there because a model needs two elections to learn how votes move
 | Difference from baseline | 95% bootstrap interval, resampling whole states | Three elections is too few to be sure |
 
 How often the ranges were right in past tests is shown beside them.
+
+### When the models disagree
+
+ML models give PH more seats at GE16 and swing models give PN more. **Neither is treated as evidence of who will win.** The Model Consensus & Disagreement page tests each lean four ways, the same way for both:
+
+1. Does every model in the group give its lean at least a 90% chance?
+2. Has the group called past seats better than repeating the last result?
+3. Is its lead bigger than its usual miss on past leads?
+4. Does the same bloc lead without the group's key assumption?
+
+Models are not counted as votes: the nine ML models share inputs and make nearly the same mistakes. Averages are tested with weights learned from earlier elections only. None is used in the forecast.
 
 ## 6. Living conditions
 

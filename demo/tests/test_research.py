@@ -363,10 +363,88 @@ def test_explanations_add_up_to_the_models_own_prediction():
 
 @needs_run
 def test_reports_exist():
-    assert len(list(C.REPORT_DIR.glob("*.html"))) == 6
+    assert len(list(C.REPORT_DIR.glob("*.html"))) == 7
 
 
 # ------------------------------------------------------------------ reruns
+# ------------------------------------------------------------------ model disagreement
+from demo.src.research import disagreement as G  # noqa: E402
+
+needs_study = pytest.mark.skipif(not (G.OUT / "run.json").exists(), reason="the disagreement study has not been run")
+
+
+def test_every_vote_model_belongs_to_one_family():
+    assert set(G.FAMILY) == set(M.MODEL_FACTORIES) and len(G.ML) + len(G.SWING) + len(G.REF) == len(M.MODEL_FACTORIES)
+
+
+def test_a_full_or_absent_swing_is_the_existing_model():
+    d = G.future()
+    for name in G.SWING:
+        assert np.allclose(G.swing_share(d, name, 1), M.make(name).predict(d))
+        assert np.allclose(G.swing_share(d, name, 0), M.make("persistence").predict(d))
+
+
+def test_taking_out_an_input_leaves_the_saved_settings_alone():
+    tr = B.training_rows(13)
+    for key in ("ridge", "multilevel"):
+        m = G.fit(key, tr, drop="lin_state_share")
+        assert "lin_state_share" not in (m.fixed if key == "multilevel" else m.features)
+    assert "lin_state_share" in F.FEATURES and "lin_state_share" in M.Multilevel.fixed
+    assert "lin_state_share" in M.make("ridge").features
+
+
+def test_a_tie_between_models_is_called_split():
+    assert G._consensus(pd.Series(["PH", "PN", "BN"])) == ("Split", 1) and G._consensus(pd.Series(["PH", "PH", "PN"])) == ("PH", 2)
+
+
+def _evidence(prob, gap, lead, without, be):
+    """Invented results in which both families do equally well or badly."""
+    mt = pd.DataFrame([{"model": k, "lead": lead if k in G.ML else -lead, "prob_PH_ahead_of_PN": prob, "prob_PN_ahead_of_PH": prob} for k in G.ML + G.SWING] + [{"model": "persistence", "lead": 8}])
+    bt = pd.DataFrame([{"model": k, "lead_error": 10} for k in G.ML + G.SWING])
+    gp = pd.DataFrame([{"comparison": f"{f} minus repeat last", "measure": "Seats called right (pp)", "target": "All three", "gap": gap, "lo95": gap - 1, "hi95": gap + 1} for f in ("ML", "Swing")])
+    return G.evidence(mt, bt, gp, pd.DataFrame({"break_even": [be] * 3}), pd.DataFrame({"feature": ["lin_state_share"] * 9, "lead": [without] * 9}))
+
+
+def test_the_evidence_tests_treat_both_families_alike_and_can_pass_or_fail():
+    good, bad = _evidence(.95, 5, 30, 12, -.1), _evidence(.6, -5, 5, -3, .2)
+    assert good["passed"].all() and not bad["passed"].any()
+    assert good["claim"].value_counts().nunique() == 1 and set(good["test"].value_counts()) == {2}
+
+
+@needs_study
+def test_the_study_shows_the_existing_forecast_unchanged():
+    r = G.load()
+    stored = pd.read_csv(E.OUT / "ge16_national.csv").set_index("bloc")["seats"]
+    ref = r["models"].set_index("model").loc["persistence"]
+    assert all(ref[f"seats_{b}"] == stored[b] for b in G.MAIN)
+    p = pd.read_csv(C.OUTPUT_DIR / "projections_all_models.csv").pivot(index="model", columns="bloc", values="projected_seats").fillna(0)
+    m = r["models"].set_index("model")
+    assert all((m[f"seats_{b}"] == p[b].reindex(m.index)).all() for b in G.MAIN)
+    acc = pd.read_csv(E.OUT / "share_metrics.csv").set_index(["target", "model"])["winner_accuracy"]
+    b = r["backtests"].set_index(["target", "model"])["winner_accuracy"]
+    assert np.allclose(b, acc.reindex(b.index))
+
+
+@needs_study
+def test_study_tables_are_complete_and_add_up():
+    r = G.load()
+    s, m = r["seats"], r["models"]
+    assert s["code"].nunique() == len(s) == 222 and (s["conflict"] == (s["ml_winner"] != s["swing_winner"])).all()
+    assert (s["strong_conflict"] <= s["conflict"]).all() and s["disagreement"].between(0, 100).all()
+    assert (m[[c for c in m if c.startswith("seats_")]].sum(axis=1) == 222).all()
+    assert r["states"]["conflicts"].sum() == r["flips"]["seats"].sum() == s["conflict"].sum()
+    pc = r["past_conflicts"]
+    assert (pc["agreed"] + pc["conflicts"] == 222).all() and (pc["ml_right"] + pc["swing_right"] + pc["neither_right"] == pc["conflicts"]).all()
+
+
+@needs_study
+def test_study_wording_names_no_likely_winner():
+    r = G.load()
+    text = " ".join(G.findings(r).values()).lower()
+    assert "nan" not in text.split() and not any(w in text for w in ("will win", "likely winner", "favourite", "most models"))
+    assert ("enough evidence:" in text) == bool(r["evidence"].groupby("claim")["passed"].all().any())
+
+
 def test_rounding_noise_does_not_rewrite_a_file_but_a_real_change_does(tmp_path):
     from demo.src import stable
     d = pd.DataFrame({"code": ["P.001", "P.002"], "x": [45.1234, np.nan], "n": [1, 2]})

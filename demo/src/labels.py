@@ -48,6 +48,24 @@ LABELS = {
     "most_common_winner": "Most models say", "models_agreeing": "Models agreeing", "models": "Models", "winners_named": "Winners named",
     "model_id": "Model ID", "run_id": "Run ID", "timestamp": "Time (UTC)", "metrics": "Results", "data_version": "Data version",
     "code_version": "Code version", "sha256": "Checksum (SHA-256)",
+    # model disagreement
+    "family": "Kind of model", "ml_winner": "ML says", "swing_winner": "Swing says", "ml_agreeing": "ML models agreeing (of 9)",
+    "swing_agreeing": "Swing models agreeing (of 3)", "published_winner": "Forecast", "disagreement": "Disagreement (0 to 100)", "conflict": "Conflict",
+    "strong_conflict": "Strong conflict", "strong_conflicts": "Strong conflicts", "conflicts": "Seats in conflict", "ge15_seats": "GE15 seats",
+    "reference": "Repeat GE15", "ml_low": "ML, lowest", "ml_mid": "ML, middle", "ml_high": "ML, highest", "swing_low": "Swing, lowest", "swing_mid": "Swing, middle",
+    "swing_high": "Swing, highest", "swing_minus_ml": "Swing minus ML", "lead": "PH lead over PN (seats)", "held_by": "Held now by",
+    "median_ge15_margin": "Typical GE15 margin (pp)", "conflict_pct": "Seats in conflict (%)", "claim": "Claim", "test": "Test", "passed": "Passed",
+    "result": "Result", "assumption": "Assumption", "method": "Method",
+    **{f"{f}_{b}": f"{n}: {b} seats" for f, n in (("ml", "ML"), ("swing", "Swing")) for b in ("PH", "PN", "BN")},
+    **{f"{f}_share_{b}": f"{n}: {b} (%)" for f, n in (("ml", "ML"), ("swing", "Swing")) for b in ("PH", "PN", "BN")},
+    **{f"{f}_prob_{b}": f"{n}: {b} chance" for f, n in (("ml", "ML"), ("swing", "Swing")) for b in ("PH", "PN", "BN")},
+    **{f"gap_share_{b}": f"{b} share, swing minus ML (pp)" for b in ("PH", "PN", "BN")},
+    **{f"seats_{b}": f"{b} seats" for b in ("PH", "PN", "BN", "GPS")}, **{f"vote_{b}": f"{b} vote (%)" for b in ("PH", "PN", "BN")},
+    "seats_other": "Other seats", "agreed": "Seats where they agreed", "agreed_right": "Right there", "ml_right": "ML right", "swing_right": "Swing right",
+    "neither_right": "Neither right", "repeat_last_right": "Repeating last result right", "predicted_lead": "Forecast lead (seats)", "actual_lead": "Real lead (seats)",
+    "lead_error": "Missed by (seats)", "right_order": "Right order", "carried_forward_pp": "Swing carried forward (pp)", "really_followed_pp": "What really happened (pp)",
+    "same_direction": "Same direction", "seat_correlation": "Match, seat by seat", "seats_given": "Seats forecast", "seats_won": "Seats won", "seat_bias": "Too many (+) or few (-)",
+    "chance_of_right_order": "Chance given to the real order",
     # socioeconomic statistics
     "label": "Condition", "variable": "Variable", "outcome": "Result code", "outcome_label": "Result", "spec": "Spec", "spec_label": "Controls",
     "coef_pp_per_sd": "Effect (pp per 1 SD)", "lo95": "95% low", "hi95": "95% high", "p": "p-value", "p_cluster": "p-value",
@@ -75,6 +93,7 @@ LABELS = {
 
 # Codes inside tables, by column.
 VALUES = {
+    "family": {"ml": "Machine learning", "swing": "Swing", "reference": "Repeat last result"},
     "comparability": {
         "same_delimitation": "Unchanged", "assumed_same_delimitation": "Assumed unchanged",
         "redelineated_high_area_overlap": "Redrawn, over 90% of land kept", "redelineated_moderate_area_overlap": "Redrawn, 75 to 90% of land kept",
@@ -92,6 +111,9 @@ VALUES = {
 }
 
 HELP = {
+    "disagreement": "0 = both kinds of model give every bloc the same chance. 100 = nothing in common.",
+    "strong_conflict": "At least 7 of 9 ML models name one bloc, and all 3 swing models name another.",
+    "seat_correlation": "1 = each seat's last swing repeated exactly. 0 = no link. Below 0 = it tended to reverse.",
     "log_loss": "Rewards being sure when right and punishes being sure when wrong. Lower is better.",
     "brier": "Average squared error of the chances. Lower is better.", "ece": "Gap between forecast chances and how often they came true.",
     "bias_pp": "Above 0 = forecast too high.", "vif": "Above about 5, conditions overlap too much to separate.",

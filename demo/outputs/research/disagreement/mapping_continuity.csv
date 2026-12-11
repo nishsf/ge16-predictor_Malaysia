@@ -1,0 +1,4 @@
+transition,votes_same_party_same_seat_pct,parties_renamed_or_moved,votes_of_those_parties_pct,seats_where_old_rivals_are_added
+GE12 to GE13,92.99839066649889,1,0.0913532630410424,6
+GE13 to GE14,75.08730256007232,6,51.160264368579966,0
+GE14 to GE15,78.72909642447891,13,35.224201150825465,60

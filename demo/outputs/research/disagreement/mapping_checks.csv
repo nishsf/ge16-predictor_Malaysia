@@ -1,0 +1,7 @@
+check,result,detail
+Each bloc starts GE16 from its true GE15 result,Pass,Largest difference 0.000 pp over 902 bloc-seats
+No party is counted in two blocs at one election,Pass,"0 conflicts, GE12 to GE15"
+The same parties make up each bloc at every election,Not possible,"Coalitions were re-formed before every election. The code follows parties instead, the same way for every model. That is consistent, but cannot undo the change"
+Former rivals' votes are not added together,Distorts swing,"In 60 seats, parties that opposed each other at GE14 (mainly PAS and Bersatu) are added up as one bloc's past vote"
+Party codes stay the same over time,Minor,Votes before a change of code are not linked: UPKO
+Independents are not treated as one party,Minor,"Swing models give every independent the same swing, in 75 bloc-seats, though they are different people"

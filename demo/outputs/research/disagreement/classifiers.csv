@@ -1,0 +1,7 @@
+model,model_label,family,seats_PH,seats_PN,seats_BN,seats_GPS,seats_other,lead,expected_PH,expected_PN
+hold_rate,Seat-holder baseline (historical hold rate),reference,82,74,30,23,13,8,76.31554888317099,67.09225445047939
+logit,Logistic regression,ml,84,74,29,24,11,10,79.4070527173496,63.02998747781544
+rf_clf,Random forest classifier,ml,78,71,37,22,14,7,76.99507617845981,60.41685662876562
+xgb_clf,XGBoost classifier,ml,101,62,20,24,15,39,80.6618417929858,59.38195894472301
+lgbm_clf,LightGBM classifier,ml,92,64,26,24,16,28,82.14445870001985,59.097653109337685
+cat_clf,CatBoost classifier,ml,98,62,25,24,13,36,80.15740506608233,59.04226980936713

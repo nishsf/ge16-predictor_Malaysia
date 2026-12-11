@@ -38,6 +38,7 @@ nav = st.navigation({
     "Models": [
         st.Page(PAGES / "13_ml_centre.py", title="Machine Learning Centre", icon="🤖"),
         st.Page(PAGES / "7_model_performance.py", title="Model Performance", icon="📈"),
+        st.Page(PAGES / "19_model_disagreement.py", title="Model Consensus & Disagreement", icon="⚖️"),
         st.Page(PAGES / "14_explainability.py", title="Model Explainability", icon="🔍"),
     ],
     "Data & research": [

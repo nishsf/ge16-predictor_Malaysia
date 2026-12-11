@@ -2,6 +2,7 @@
 
 ## Unreleased (11 Dec 2026)
 
+- **New:** the Model Consensus & Disagreement page and report 07, on why ML models lean to PH and swing models to PN. Neither lean has enough evidence behind it.
 - **Fixed:** a fresh copy of the project could not run, because the processed tables were never in git and no script made them. `python -m demo.src.build` now does, and the research pipeline runs it first.
 - **Fixed:** the README called some required downloads optional.
 - **Fixed:** rerunning an unchanged analysis rewrote results files with rounding noise.

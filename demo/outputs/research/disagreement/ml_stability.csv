@@ -1,0 +1,122 @@
+variant,model,model_label,n_train_rows,seats_PH,seats_PN,seats_BN,seats_GPS,seats_other,lead
+As used,linear,Linear regression (ML),2495,93,66,23,29,11,27
+As used,ridge,Ridge regression (ML),2495,93,66,23,29,11,27
+As used,lasso,Lasso regression (ML),2495,93,65,24,29,11,28
+As used,multilevel,"Multilevel model, seats within states (ML)",2495,92,65,26,28,11,27
+As used,rf,Random forest (ML),2495,96,64,25,25,12,32
+As used,gbm,Gradient boosting (ML),2495,98,59,28,25,12,39
+As used,xgb,XGBoost (ML),2495,103,63,19,25,12,40
+As used,lgbm,LightGBM (ML),2495,100,60,25,25,12,40
+As used,cat,CatBoost (ML),2495,92,67,27,25,11,25
+Without GE11 to GE12,linear,Linear regression (ML),2094,92,65,25,29,11,27
+Without GE11 to GE12,ridge,Ridge regression (ML),2094,92,65,25,29,11,27
+Without GE11 to GE12,lasso,Lasso regression (ML),2094,92,65,25,29,11,27
+Without GE11 to GE12,multilevel,"Multilevel model, seats within states (ML)",2094,89,65,29,28,11,24
+Without GE11 to GE12,rf,Random forest (ML),2094,92,64,27,27,12,28
+Without GE11 to GE12,gbm,Gradient boosting (ML),2094,91,60,31,28,12,31
+Without GE11 to GE12,xgb,XGBoost (ML),2094,101,60,23,26,12,41
+Without GE11 to GE12,lgbm,LightGBM (ML),2094,94,59,29,28,12,35
+Without GE11 to GE12,cat,CatBoost (ML),2094,91,63,32,25,11,28
+Without GE12 to GE13,linear,Linear regression (ML),1932,93,66,23,29,11,27
+Without GE12 to GE13,ridge,Ridge regression (ML),1932,93,66,23,29,11,27
+Without GE12 to GE13,lasso,Lasso regression (ML),1932,94,65,23,29,11,29
+Without GE12 to GE13,multilevel,"Multilevel model, seats within states (ML)",1932,90,66,27,28,11,24
+Without GE12 to GE13,rf,Random forest (ML),1932,99,62,24,25,12,37
+Without GE12 to GE13,gbm,Gradient boosting (ML),1932,94,59,33,25,11,35
+Without GE12 to GE13,xgb,XGBoost (ML),1932,101,62,22,25,12,39
+Without GE12 to GE13,lgbm,LightGBM (ML),1932,97,62,27,24,12,35
+Without GE12 to GE13,cat,CatBoost (ML),1932,94,64,29,23,12,30
+Without GE13 to GE14,linear,Linear regression (ML),1872,95,64,25,28,10,31
+Without GE13 to GE14,ridge,Ridge regression (ML),1872,95,64,25,28,10,31
+Without GE13 to GE14,lasso,Lasso regression (ML),1872,90,68,25,28,11,22
+Without GE13 to GE14,multilevel,"Multilevel model, seats within states (ML)",1872,92,68,24,28,10,24
+Without GE13 to GE14,rf,Random forest (ML),1872,97,66,22,24,13,31
+Without GE13 to GE14,gbm,Gradient boosting (ML),1872,103,62,23,24,10,41
+Without GE13 to GE14,xgb,XGBoost (ML),1872,105,61,20,25,11,44
+Without GE13 to GE14,lgbm,LightGBM (ML),1872,108,60,17,25,12,48
+Without GE13 to GE14,cat,CatBoost (ML),1872,98,63,25,25,11,35
+Without GE14 to GE15,linear,Linear regression (ML),1587,93,66,23,29,11,27
+Without GE14 to GE15,ridge,Ridge regression (ML),1587,93,66,23,29,11,27
+Without GE14 to GE15,lasso,Lasso regression (ML),1587,94,64,24,29,11,30
+Without GE14 to GE15,multilevel,"Multilevel model, seats within states (ML)",1587,91,64,27,29,11,27
+Without GE14 to GE15,rf,Random forest (ML),1587,95,74,21,24,8,21
+Without GE14 to GE15,gbm,Gradient boosting (ML),1587,105,64,17,24,12,41
+Without GE14 to GE15,xgb,XGBoost (ML),1587,100,70,17,25,10,30
+Without GE14 to GE15,lgbm,LightGBM (ML),1587,100,68,18,24,12,32
+Without GE14 to GE15,cat,CatBoost (ML),1587,98,71,21,25,7,27
+Peninsular seats only,linear,Linear regression (ML),1899,96,63,23,30,10,33
+Peninsular seats only,ridge,Ridge regression (ML),1899,96,63,23,30,10,33
+Peninsular seats only,lasso,Lasso regression (ML),1899,97,63,22,30,10,34
+Peninsular seats only,multilevel,"Multilevel model, seats within states (ML)",1899,99,62,21,30,10,37
+Peninsular seats only,rf,Random forest (ML),1899,104,63,22,25,8,41
+Peninsular seats only,gbm,Gradient boosting (ML),1899,105,56,26,24,11,49
+Peninsular seats only,xgb,XGBoost (ML),1899,102,61,22,25,12,41
+Peninsular seats only,lgbm,LightGBM (ML),1899,103,56,26,25,12,47
+Peninsular seats only,cat,CatBoost (ML),1899,94,66,26,24,12,28
+Only blocs that stood there last time,linear,Linear regression (ML),1742,89,71,27,24,11,18
+Only blocs that stood there last time,ridge,Ridge regression (ML),1742,89,71,27,24,11,18
+Only blocs that stood there last time,lasso,Lasso regression (ML),1742,89,71,27,24,11,18
+Only blocs that stood there last time,multilevel,"Multilevel model, seats within states (ML)",1742,89,68,30,24,11,21
+Only blocs that stood there last time,rf,Random forest (ML),1742,95,64,27,25,11,31
+Only blocs that stood there last time,gbm,Gradient boosting (ML),1742,96,64,26,25,11,32
+Only blocs that stood there last time,xgb,XGBoost (ML),1742,97,66,24,25,10,31
+Only blocs that stood there last time,lgbm,LightGBM (ML),1742,96,63,26,25,12,33
+Only blocs that stood there last time,cat,CatBoost (ML),1742,95,66,24,25,12,29
+Only seats with unchanged boundaries,linear,Linear regression (ML),1859,93,65,26,28,10,28
+Only seats with unchanged boundaries,ridge,Ridge regression (ML),1859,93,65,26,28,10,28
+Only seats with unchanged boundaries,lasso,Lasso regression (ML),1859,89,68,27,27,11,21
+Only seats with unchanged boundaries,multilevel,"Multilevel model, seats within states (ML)",1859,93,68,23,28,10,25
+Only seats with unchanged boundaries,rf,Random forest (ML),1859,96,66,24,24,12,30
+Only seats with unchanged boundaries,gbm,Gradient boosting (ML),1859,106,67,19,24,6,39
+Only seats with unchanged boundaries,xgb,XGBoost (ML),1859,88,68,29,25,12,20
+Only seats with unchanged boundaries,lgbm,LightGBM (ML),1859,96,67,25,24,10,29
+Only seats with unchanged boundaries,cat,CatBoost (ML),1859,104,64,19,25,10,40
+Heavily redrawn seats added back,linear,Linear regression (ML),2558,93,65,25,28,11,28
+Heavily redrawn seats added back,ridge,Ridge regression (ML),2558,93,65,25,28,11,28
+Heavily redrawn seats added back,lasso,Lasso regression (ML),2558,91,66,26,28,11,25
+Heavily redrawn seats added back,multilevel,"Multilevel model, seats within states (ML)",2558,88,67,28,28,11,21
+Heavily redrawn seats added back,rf,Random forest (ML),2558,95,65,25,25,12,30
+Heavily redrawn seats added back,gbm,Gradient boosting (ML),2558,100,59,26,25,12,41
+Heavily redrawn seats added back,xgb,XGBoost (ML),2558,100,63,21,26,12,37
+Heavily redrawn seats added back,lgbm,LightGBM (ML),2558,96,62,27,25,12,34
+Heavily redrawn seats added back,cat,CatBoost (ML),2558,92,67,26,25,12,25
+Another random seed,rf,Random forest (ML),2495,98,63,24,25,12,35
+Another random seed,rf,Random forest (ML),2495,96,64,25,25,12,32
+Another random seed,rf,Random forest (ML),2495,95,65,25,25,12,30
+Another random seed,rf,Random forest (ML),2495,97,63,25,25,12,34
+Another random seed,rf,Random forest (ML),2495,97,65,23,25,12,32
+Another random seed,rf,Random forest (ML),2495,98,64,23,25,12,34
+Another random seed,rf,Random forest (ML),2495,98,63,24,25,12,35
+Another random seed,rf,Random forest (ML),2495,97,64,24,25,12,33
+Another random seed,rf,Random forest (ML),2495,98,63,24,25,12,35
+Another random seed,rf,Random forest (ML),2495,97,64,24,25,12,33
+Another random seed,xgb,XGBoost (ML),2495,103,63,19,25,12,40
+Another random seed,xgb,XGBoost (ML),2495,100,64,21,25,12,36
+Another random seed,xgb,XGBoost (ML),2495,101,63,21,25,12,38
+Another random seed,xgb,XGBoost (ML),2495,97,62,24,27,12,35
+Another random seed,xgb,XGBoost (ML),2495,101,62,20,26,13,39
+Another random seed,xgb,XGBoost (ML),2495,101,64,19,26,12,37
+Another random seed,xgb,XGBoost (ML),2495,103,63,19,25,12,40
+Another random seed,xgb,XGBoost (ML),2495,100,63,22,25,12,37
+Another random seed,xgb,XGBoost (ML),2495,101,63,21,25,12,38
+Another random seed,xgb,XGBoost (ML),2495,102,64,19,25,12,38
+Another random seed,lgbm,LightGBM (ML),2495,101,60,24,25,12,41
+Another random seed,lgbm,LightGBM (ML),2495,99,61,25,25,12,38
+Another random seed,lgbm,LightGBM (ML),2495,99,60,26,25,12,39
+Another random seed,lgbm,LightGBM (ML),2495,98,60,27,25,12,38
+Another random seed,lgbm,LightGBM (ML),2495,100,60,25,25,12,40
+Another random seed,lgbm,LightGBM (ML),2495,102,60,22,25,13,42
+Another random seed,lgbm,LightGBM (ML),2495,98,62,25,25,12,36
+Another random seed,lgbm,LightGBM (ML),2495,97,61,27,25,12,36
+Another random seed,lgbm,LightGBM (ML),2495,99,61,25,25,12,38
+Another random seed,lgbm,LightGBM (ML),2495,102,60,23,25,12,42
+Another random seed,cat,CatBoost (ML),2495,92,66,27,25,12,26
+Another random seed,cat,CatBoost (ML),2495,92,67,26,25,12,25
+Another random seed,cat,CatBoost (ML),2495,93,66,26,25,12,27
+Another random seed,cat,CatBoost (ML),2495,93,66,26,25,12,27
+Another random seed,cat,CatBoost (ML),2495,94,67,24,25,12,27
+Another random seed,cat,CatBoost (ML),2495,92,67,26,25,12,25
+Another random seed,cat,CatBoost (ML),2495,91,67,27,25,12,24
+Another random seed,cat,CatBoost (ML),2495,93,67,25,25,12,26
+Another random seed,cat,CatBoost (ML),2495,95,65,25,25,12,30
+Another random seed,cat,CatBoost (ML),2495,92,67,27,25,11,25

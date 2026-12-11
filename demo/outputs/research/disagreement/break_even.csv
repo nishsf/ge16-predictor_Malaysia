@@ -1,0 +1,4 @@
+level,model_label,break_even,best_GE13,best_GE14,best_GE15,best_all_by_error,best_all_by_seats
+national_swing,National swing continuation,0.2,0.3,1.5,-0.5,0.35,0.15
+state_swing,State swing continuation,0.22,0.25,1.45,-0.3,0.3,0.2
+seat_swing,Constituency swing continuation,0.24,0.2,0.6,-0.25,0.2,0.3

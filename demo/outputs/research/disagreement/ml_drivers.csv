@@ -1,0 +1,125 @@
+model,model_label,feature,seats_PH,seats_PN,seats_BN,seats_GPS,seats_other,lead,lead_as_used,lead_change
+linear,Linear regression (ML),lin_share,92,65,25,29,11,27,27,0
+linear,Linear regression (ML),lin_share_norm,93,66,23,29,11,27,27,0
+linear,Linear regression (ML),lin_contested,92,65,25,29,11,27,27,0
+linear,Linear regression (ML),lin_won,93,66,23,29,11,27,27,0
+linear,Linear regression (ML),lin_state_share,82,74,30,23,13,8,27,-19
+linear,Linear regression (ML),lin_gap_to_top,93,66,23,29,11,27,27,0
+linear,Linear regression (ML),src_margin,93,66,23,29,11,27,27,0
+linear,Linear regression (ML),src_turnout,93,66,23,29,11,27,27,0
+linear,Linear regression (ML),n_blocs_target,97,63,23,29,10,34,27,7
+linear,Linear regression (ML),n_blocs_source,93,66,23,29,11,27,27,0
+linear,Linear regression (ML),bloc_candidates_target,93,66,23,29,11,27,27,0
+linear,Linear regression (ML),src_missing,93,66,23,29,11,27,27,0
+linear,Linear regression (ML),region_sabah,93,66,23,29,11,27,27,0
+linear,Linear regression (ML),region_sarawak,93,66,23,29,11,27,27,0
+linear,Linear regression (ML),boundary_changed,93,66,23,29,11,27,27,0
+ridge,Ridge regression (ML),lin_share,90,66,26,29,11,24,27,-3
+ridge,Ridge regression (ML),lin_share_norm,93,66,23,29,11,27,27,0
+ridge,Ridge regression (ML),lin_contested,92,65,25,29,11,27,27,0
+ridge,Ridge regression (ML),lin_won,93,66,23,29,11,27,27,0
+ridge,Ridge regression (ML),lin_state_share,82,74,30,23,13,8,27,-19
+ridge,Ridge regression (ML),lin_gap_to_top,93,66,23,29,11,27,27,0
+ridge,Ridge regression (ML),src_margin,93,66,23,29,11,27,27,0
+ridge,Ridge regression (ML),src_turnout,93,66,23,29,11,27,27,0
+ridge,Ridge regression (ML),n_blocs_target,97,63,23,29,10,34,27,7
+ridge,Ridge regression (ML),n_blocs_source,93,66,23,29,11,27,27,0
+ridge,Ridge regression (ML),bloc_candidates_target,93,66,23,29,11,27,27,0
+ridge,Ridge regression (ML),src_missing,93,66,23,29,11,27,27,0
+ridge,Ridge regression (ML),region_sabah,93,66,23,29,11,27,27,0
+ridge,Ridge regression (ML),region_sarawak,93,66,23,29,11,27,27,0
+ridge,Ridge regression (ML),boundary_changed,93,66,23,29,11,27,27,0
+lasso,Lasso regression (ML),lin_share,92,64,26,29,11,28,28,0
+lasso,Lasso regression (ML),lin_share_norm,93,65,24,29,11,28,28,0
+lasso,Lasso regression (ML),lin_contested,93,65,24,29,11,28,28,0
+lasso,Lasso regression (ML),lin_won,96,64,23,29,10,32,28,4
+lasso,Lasso regression (ML),lin_state_share,82,74,30,23,13,8,28,-20
+lasso,Lasso regression (ML),lin_gap_to_top,93,65,24,29,11,28,28,0
+lasso,Lasso regression (ML),src_margin,93,65,24,29,11,28,28,0
+lasso,Lasso regression (ML),src_turnout,93,65,24,29,11,28,28,0
+lasso,Lasso regression (ML),n_blocs_target,96,63,23,30,10,33,28,5
+lasso,Lasso regression (ML),n_blocs_source,93,65,24,29,11,28,28,0
+lasso,Lasso regression (ML),bloc_candidates_target,93,65,24,29,11,28,28,0
+lasso,Lasso regression (ML),src_missing,93,65,24,29,11,28,28,0
+lasso,Lasso regression (ML),region_sabah,93,65,24,29,11,28,28,0
+lasso,Lasso regression (ML),region_sarawak,93,65,24,29,11,28,28,0
+lasso,Lasso regression (ML),boundary_changed,93,65,24,29,11,28,28,0
+multilevel,"Multilevel model, seats within states (ML)",lin_state_share,82,74,30,23,13,8,27,-19
+multilevel,"Multilevel model, seats within states (ML)",lin_contested,91,65,27,28,11,26,27,-1
+multilevel,"Multilevel model, seats within states (ML)",lin_won,101,62,20,29,10,39,27,12
+multilevel,"Multilevel model, seats within states (ML)",n_blocs_target,99,63,21,29,10,36,27,9
+rf,Random forest (ML),lin_share,97,64,24,25,12,33,32,1
+rf,Random forest (ML),lin_share_norm,95,64,26,25,12,31,32,-1
+rf,Random forest (ML),lin_contested,96,65,24,25,12,31,32,-1
+rf,Random forest (ML),lin_won,99,64,22,25,12,35,32,3
+rf,Random forest (ML),lin_state_share,84,72,31,22,13,12,32,-20
+rf,Random forest (ML),lin_gap_to_top,96,64,25,25,12,32,32,0
+rf,Random forest (ML),src_margin,97,64,24,25,12,33,32,1
+rf,Random forest (ML),src_turnout,98,61,26,25,12,37,32,5
+rf,Random forest (ML),n_blocs_target,98,63,25,25,11,35,32,3
+rf,Random forest (ML),n_blocs_source,99,64,22,25,12,35,32,3
+rf,Random forest (ML),bloc_candidates_target,97,63,25,25,12,34,32,2
+rf,Random forest (ML),src_missing,97,64,24,25,12,33,32,1
+rf,Random forest (ML),region_sabah,98,62,25,25,12,36,32,4
+rf,Random forest (ML),region_sarawak,95,65,25,25,12,30,32,-2
+rf,Random forest (ML),boundary_changed,97,63,25,25,12,34,32,2
+gbm,Gradient boosting (ML),lin_share,97,59,28,25,13,38,39,-1
+gbm,Gradient boosting (ML),lin_share_norm,98,58,29,25,12,40,39,1
+gbm,Gradient boosting (ML),lin_contested,100,56,29,25,12,44,39,5
+gbm,Gradient boosting (ML),lin_won,101,59,26,25,11,42,39,3
+gbm,Gradient boosting (ML),lin_state_share,80,66,39,24,13,14,39,-25
+gbm,Gradient boosting (ML),lin_gap_to_top,95,63,27,25,12,32,39,-7
+gbm,Gradient boosting (ML),src_margin,100,58,27,25,12,42,39,3
+gbm,Gradient boosting (ML),src_turnout,95,60,30,25,12,35,39,-4
+gbm,Gradient boosting (ML),n_blocs_target,96,60,28,26,12,36,39,-3
+gbm,Gradient boosting (ML),n_blocs_source,104,60,23,25,10,44,39,5
+gbm,Gradient boosting (ML),bloc_candidates_target,100,59,26,25,12,41,39,2
+gbm,Gradient boosting (ML),src_missing,98,59,28,25,12,39,39,0
+gbm,Gradient boosting (ML),region_sabah,95,59,30,25,13,36,39,-3
+gbm,Gradient boosting (ML),region_sarawak,97,60,27,25,13,37,39,-2
+gbm,Gradient boosting (ML),boundary_changed,99,60,26,25,12,39,39,0
+xgb,XGBoost (ML),lin_share,101,62,22,25,12,39,40,-1
+xgb,XGBoost (ML),lin_share_norm,102,62,20,25,13,40,40,0
+xgb,XGBoost (ML),lin_contested,102,63,20,25,12,39,40,-1
+xgb,XGBoost (ML),lin_won,101,63,21,25,12,38,40,-2
+xgb,XGBoost (ML),lin_state_share,80,75,32,23,12,5,40,-35
+xgb,XGBoost (ML),lin_gap_to_top,101,63,21,25,12,38,40,-2
+xgb,XGBoost (ML),src_margin,99,63,23,25,12,36,40,-4
+xgb,XGBoost (ML),src_turnout,102,61,22,25,12,41,40,1
+xgb,XGBoost (ML),n_blocs_target,96,61,26,27,12,35,40,-5
+xgb,XGBoost (ML),n_blocs_source,105,62,20,25,10,43,40,3
+xgb,XGBoost (ML),bloc_candidates_target,99,62,23,25,13,37,40,-3
+xgb,XGBoost (ML),src_missing,100,62,23,25,12,38,40,-2
+xgb,XGBoost (ML),region_sabah,98,64,23,25,12,34,40,-6
+xgb,XGBoost (ML),region_sarawak,97,64,23,26,12,33,40,-7
+xgb,XGBoost (ML),boundary_changed,100,64,20,26,12,36,40,-4
+lgbm,LightGBM (ML),lin_share,99,61,25,25,12,38,40,-2
+lgbm,LightGBM (ML),lin_share_norm,96,63,26,25,12,33,40,-7
+lgbm,LightGBM (ML),lin_contested,97,63,25,25,12,34,40,-6
+lgbm,LightGBM (ML),lin_won,97,63,25,25,12,34,40,-6
+lgbm,LightGBM (ML),lin_state_share,83,70,34,23,12,13,40,-27
+lgbm,LightGBM (ML),lin_gap_to_top,97,62,26,25,12,35,40,-5
+lgbm,LightGBM (ML),src_margin,97,62,26,25,12,35,40,-5
+lgbm,LightGBM (ML),src_turnout,96,63,25,25,13,33,40,-7
+lgbm,LightGBM (ML),n_blocs_target,96,61,27,25,13,35,40,-5
+lgbm,LightGBM (ML),n_blocs_source,99,61,25,25,12,38,40,-2
+lgbm,LightGBM (ML),bloc_candidates_target,100,61,24,25,12,39,40,-1
+lgbm,LightGBM (ML),src_missing,99,61,25,25,12,38,40,-2
+lgbm,LightGBM (ML),region_sabah,98,61,26,25,12,37,40,-3
+lgbm,LightGBM (ML),region_sarawak,97,62,26,25,12,35,40,-5
+lgbm,LightGBM (ML),boundary_changed,101,61,23,25,12,40,40,0
+cat,CatBoost (ML),lin_share,96,66,23,25,12,30,25,5
+cat,CatBoost (ML),lin_share_norm,93,65,27,25,12,28,25,3
+cat,CatBoost (ML),lin_contested,94,66,26,25,11,28,25,3
+cat,CatBoost (ML),lin_won,97,63,25,25,12,34,25,9
+cat,CatBoost (ML),lin_state_share,84,73,30,22,13,11,25,-14
+cat,CatBoost (ML),lin_gap_to_top,95,66,24,25,12,29,25,4
+cat,CatBoost (ML),src_margin,93,67,26,25,11,26,25,1
+cat,CatBoost (ML),src_turnout,96,66,23,25,12,30,25,5
+cat,CatBoost (ML),n_blocs_target,94,67,25,25,11,27,25,2
+cat,CatBoost (ML),n_blocs_source,94,66,25,25,12,28,25,3
+cat,CatBoost (ML),bloc_candidates_target,95,67,23,25,12,28,25,3
+cat,CatBoost (ML),src_missing,94,67,26,25,10,27,25,2
+cat,CatBoost (ML),region_sabah,96,66,24,25,11,30,25,5
+cat,CatBoost (ML),region_sarawak,94,66,26,25,11,28,25,3
+cat,CatBoost (ML),boundary_changed,96,65,25,25,11,31,25,6

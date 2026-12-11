@@ -1,0 +1,118 @@
+target,model,model_label,family,role,bloc,seats_given,seats_won,seat_bias
+GE13,persistence,Persistence (last result carried forward),reference,Held most seats,BN,138,133,5
+GE13,persistence,Persistence (last result carried forward),reference,Best last swing,PR,82,89,-7
+GE13,national_swing,National swing continuation,swing,Held most seats,BN,73,133,-60
+GE13,national_swing,National swing continuation,swing,Best last swing,PR,148,89,59
+GE13,state_swing,State swing continuation,swing,Held most seats,BN,96,133,-37
+GE13,state_swing,State swing continuation,swing,Best last swing,PR,125,89,36
+GE13,seat_swing,Constituency swing continuation,swing,Held most seats,BN,97,133,-36
+GE13,seat_swing,Constituency swing continuation,swing,Best last swing,PR,123,89,34
+GE13,linear,Linear regression (ML),ml,Held most seats,BN,145,133,12
+GE13,linear,Linear regression (ML),ml,Best last swing,PR,75,89,-14
+GE13,ridge,Ridge regression (ML),ml,Held most seats,BN,139,133,6
+GE13,ridge,Ridge regression (ML),ml,Best last swing,PR,81,89,-8
+GE13,lasso,Lasso regression (ML),ml,Held most seats,BN,138,133,5
+GE13,lasso,Lasso regression (ML),ml,Best last swing,PR,82,89,-7
+GE13,multilevel,"Multilevel model, seats within states (ML)",ml,Held most seats,BN,141,133,8
+GE13,multilevel,"Multilevel model, seats within states (ML)",ml,Best last swing,PR,79,89,-10
+GE13,rf,Random forest (ML),ml,Held most seats,BN,139,133,6
+GE13,rf,Random forest (ML),ml,Best last swing,PR,83,89,-6
+GE13,gbm,Gradient boosting (ML),ml,Held most seats,BN,142,133,9
+GE13,gbm,Gradient boosting (ML),ml,Best last swing,PR,80,89,-9
+GE13,xgb,XGBoost (ML),ml,Held most seats,BN,142,133,9
+GE13,xgb,XGBoost (ML),ml,Best last swing,PR,80,89,-9
+GE13,lgbm,LightGBM (ML),ml,Held most seats,BN,148,133,15
+GE13,lgbm,LightGBM (ML),ml,Best last swing,PR,74,89,-15
+GE13,cat,CatBoost (ML),ml,Held most seats,BN,151,133,18
+GE13,cat,CatBoost (ML),ml,Best last swing,PR,71,89,-18
+GE14,persistence,Persistence (last result carried forward),reference,Held most seats,BN,131,79,52
+GE14,persistence,Persistence (last result carried forward),reference,Best last swing,PH,69,113,-44
+GE14,national_swing,National swing continuation,swing,Held most seats,BN,103,79,24
+GE14,national_swing,National swing continuation,swing,Best last swing,PH,89,113,-24
+GE14,state_swing,State swing continuation,swing,Held most seats,BN,109,79,30
+GE14,state_swing,State swing continuation,swing,Best last swing,PH,87,113,-26
+GE14,seat_swing,Constituency swing continuation,swing,Held most seats,BN,115,79,36
+GE14,seat_swing,Constituency swing continuation,swing,Best last swing,PH,82,113,-31
+GE14,linear,Linear regression (ML),ml,Held most seats,BN,145,79,66
+GE14,linear,Linear regression (ML),ml,Best last swing,PH,62,113,-51
+GE14,ridge,Ridge regression (ML),ml,Held most seats,BN,145,79,66
+GE14,ridge,Ridge regression (ML),ml,Best last swing,PH,62,113,-51
+GE14,lasso,Lasso regression (ML),ml,Held most seats,BN,142,79,63
+GE14,lasso,Lasso regression (ML),ml,Best last swing,PH,64,113,-49
+GE14,multilevel,"Multilevel model, seats within states (ML)",ml,Held most seats,BN,147,79,68
+GE14,multilevel,"Multilevel model, seats within states (ML)",ml,Best last swing,PH,60,113,-53
+GE14,rf,Random forest (ML),ml,Held most seats,BN,132,79,53
+GE14,rf,Random forest (ML),ml,Best last swing,PH,75,113,-38
+GE14,gbm,Gradient boosting (ML),ml,Held most seats,BN,137,79,58
+GE14,gbm,Gradient boosting (ML),ml,Best last swing,PH,74,113,-39
+GE14,xgb,XGBoost (ML),ml,Held most seats,BN,138,79,59
+GE14,xgb,XGBoost (ML),ml,Best last swing,PH,71,113,-42
+GE14,lgbm,LightGBM (ML),ml,Held most seats,BN,138,79,59
+GE14,lgbm,LightGBM (ML),ml,Best last swing,PH,71,113,-42
+GE14,cat,CatBoost (ML),ml,Held most seats,BN,143,79,64
+GE14,cat,CatBoost (ML),ml,Best last swing,PH,68,113,-45
+GE15,persistence,Persistence (last result carried forward),reference,Held most seats,PH,101,82,19
+GE15,persistence,Persistence (last result carried forward),reference,Best last swing,PH,101,82,19
+GE15,persistence,Persistence (last result carried forward),reference,GE15 blocs,PH,101,82,19
+GE15,persistence,Persistence (last result carried forward),reference,GE15 blocs,PN,56,74,-18
+GE15,persistence,Persistence (last result carried forward),reference,GE15 blocs,BN,31,30,1
+GE15,national_swing,National swing continuation,swing,Held most seats,PH,117,82,35
+GE15,national_swing,National swing continuation,swing,Best last swing,PH,117,82,35
+GE15,national_swing,National swing continuation,swing,GE15 blocs,PH,117,82,35
+GE15,national_swing,National swing continuation,swing,GE15 blocs,PN,61,74,-13
+GE15,national_swing,National swing continuation,swing,GE15 blocs,BN,9,30,-21
+GE15,state_swing,State swing continuation,swing,Held most seats,PH,113,82,31
+GE15,state_swing,State swing continuation,swing,Best last swing,PH,113,82,31
+GE15,state_swing,State swing continuation,swing,GE15 blocs,PH,113,82,31
+GE15,state_swing,State swing continuation,swing,GE15 blocs,PN,62,74,-12
+GE15,state_swing,State swing continuation,swing,GE15 blocs,BN,12,30,-18
+GE15,seat_swing,Constituency swing continuation,swing,Held most seats,PH,110,82,28
+GE15,seat_swing,Constituency swing continuation,swing,Best last swing,PH,110,82,28
+GE15,seat_swing,Constituency swing continuation,swing,GE15 blocs,PH,110,82,28
+GE15,seat_swing,Constituency swing continuation,swing,GE15 blocs,PN,61,74,-13
+GE15,seat_swing,Constituency swing continuation,swing,GE15 blocs,BN,15,30,-15
+GE15,linear,Linear regression (ML),ml,Held most seats,PH,97,82,15
+GE15,linear,Linear regression (ML),ml,Best last swing,PH,97,82,15
+GE15,linear,Linear regression (ML),ml,GE15 blocs,PH,97,82,15
+GE15,linear,Linear regression (ML),ml,GE15 blocs,PN,53,74,-21
+GE15,linear,Linear regression (ML),ml,GE15 blocs,BN,33,30,3
+GE15,ridge,Ridge regression (ML),ml,Held most seats,PH,97,82,15
+GE15,ridge,Ridge regression (ML),ml,Best last swing,PH,97,82,15
+GE15,ridge,Ridge regression (ML),ml,GE15 blocs,PH,97,82,15
+GE15,ridge,Ridge regression (ML),ml,GE15 blocs,PN,53,74,-21
+GE15,ridge,Ridge regression (ML),ml,GE15 blocs,BN,33,30,3
+GE15,lasso,Lasso regression (ML),ml,Held most seats,PH,95,82,13
+GE15,lasso,Lasso regression (ML),ml,Best last swing,PH,95,82,13
+GE15,lasso,Lasso regression (ML),ml,GE15 blocs,PH,95,82,13
+GE15,lasso,Lasso regression (ML),ml,GE15 blocs,PN,49,74,-25
+GE15,lasso,Lasso regression (ML),ml,GE15 blocs,BN,40,30,10
+GE15,multilevel,"Multilevel model, seats within states (ML)",ml,Held most seats,PH,97,82,15
+GE15,multilevel,"Multilevel model, seats within states (ML)",ml,Best last swing,PH,97,82,15
+GE15,multilevel,"Multilevel model, seats within states (ML)",ml,GE15 blocs,PH,97,82,15
+GE15,multilevel,"Multilevel model, seats within states (ML)",ml,GE15 blocs,PN,46,74,-28
+GE15,multilevel,"Multilevel model, seats within states (ML)",ml,GE15 blocs,BN,45,30,15
+GE15,rf,Random forest (ML),ml,Held most seats,PH,101,82,19
+GE15,rf,Random forest (ML),ml,Best last swing,PH,101,82,19
+GE15,rf,Random forest (ML),ml,GE15 blocs,PH,101,82,19
+GE15,rf,Random forest (ML),ml,GE15 blocs,PN,37,74,-37
+GE15,rf,Random forest (ML),ml,GE15 blocs,BN,46,30,16
+GE15,gbm,Gradient boosting (ML),ml,Held most seats,PH,105,82,23
+GE15,gbm,Gradient boosting (ML),ml,Best last swing,PH,105,82,23
+GE15,gbm,Gradient boosting (ML),ml,GE15 blocs,PH,105,82,23
+GE15,gbm,Gradient boosting (ML),ml,GE15 blocs,PN,40,74,-34
+GE15,gbm,Gradient boosting (ML),ml,GE15 blocs,BN,40,30,10
+GE15,xgb,XGBoost (ML),ml,Held most seats,PH,106,82,24
+GE15,xgb,XGBoost (ML),ml,Best last swing,PH,106,82,24
+GE15,xgb,XGBoost (ML),ml,GE15 blocs,PH,106,82,24
+GE15,xgb,XGBoost (ML),ml,GE15 blocs,PN,37,74,-37
+GE15,xgb,XGBoost (ML),ml,GE15 blocs,BN,46,30,16
+GE15,lgbm,LightGBM (ML),ml,Held most seats,PH,107,82,25
+GE15,lgbm,LightGBM (ML),ml,Best last swing,PH,107,82,25
+GE15,lgbm,LightGBM (ML),ml,GE15 blocs,PH,107,82,25
+GE15,lgbm,LightGBM (ML),ml,GE15 blocs,PN,40,74,-34
+GE15,lgbm,LightGBM (ML),ml,GE15 blocs,BN,40,30,10
+GE15,cat,CatBoost (ML),ml,Held most seats,PH,106,82,24
+GE15,cat,CatBoost (ML),ml,Best last swing,PH,106,82,24
+GE15,cat,CatBoost (ML),ml,GE15 blocs,PH,106,82,24
+GE15,cat,CatBoost (ML),ml,GE15 blocs,PN,31,74,-43
+GE15,cat,CatBoost (ML),ml,GE15 blocs,BN,48,30,18

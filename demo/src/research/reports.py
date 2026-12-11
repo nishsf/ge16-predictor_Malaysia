@@ -6,8 +6,8 @@ import json
 
 import pandas as pd
 
-from .. import config as C
-from . import catalogue, socio_data as D
+from .. import config as C, labels
+from . import catalogue, disagreement as G, socio_data as D
 from .experiments import OUT
 
 CSS = """body{font:16px/1.55 system-ui,sans-serif;max-width:860px;margin:32px auto;padding:0 20px;color:#1c1c1c;background:#fff}
@@ -215,6 +215,63 @@ seat can reflect how the sea was drawn.</p>"""
     return _page("05_geography", "Can seats be compared across elections?", body, run)
 
 
+def _b(text: str) -> str:
+    """The **bold** used on the app's pages, as HTML."""
+    parts = html.escape(text, quote=False).split("**")
+    return "".join(f"<b>{p}</b>" if i % 2 else p for i, p in enumerate(parts))
+
+
+def disagreement_report(run):
+    r = G.load()
+    f, lab = {k: _b(v) for k, v in G.findings(r).items()}, labels.label
+    fam = labels.VALUES["family"]
+
+    def t(d, digits=1, text=True, **rename):
+        d = d.replace({True: "Yes", False: "No"}).rename(columns={c: rename.get(c) or lab(c) for c in d.columns})
+        return _table(d, digits, text)
+
+    m = r["models"].assign(family=lambda d: d["family"].map(fam))
+    ranges = m[["model_label"]].assign(**{f"{b} seats, 80% range": m[f"{b}_lo80"].astype(str) + " to " + m[f"{b}_hi80"].astype(str) for b in ("PH", "PN", "BN")},
+                                       **{n: m[c] * 100 for n, c in (("PH ahead of PN (%)", "prob_PH_ahead_of_PN"), ("PN ahead of PH (%)", "prob_PN_ahead_of_PH"),
+                                                                     ("No majority (%)", "prob_no_majority"))})
+    s = r["seats"].query("conflict")
+    cols = ["seat", "state", "ge15_winner", "ge15_margin", "ml_winner", "swing_winner", "strong_conflict", "disagreement", "gap_share_PH", "gap_share_PN"]
+    bt = r["backtests"].assign(accuracy=lambda d: d["winner_accuracy"] * 100)
+    acc = {c: bt.pivot(index="model_label", columns="target", values=c).assign(Average=lambda d: d.mean(axis=1)).sort_values("Average", ascending=c != "accuracy").reset_index()
+           for c in ("accuracy", "share_mae_pp", "log_loss")}
+    leads = bt.groupby(["target", "rivals", "family"], sort=False).agg(lo=("predicted_lead", "min"), hi=("predicted_lead", "max"), actual_lead=("actual_lead", "first")).reset_index()
+    leads = leads.assign(forecast=[f"{a}" if a == b else f"{a} to {b}" for a, b in zip(leads["lo"], leads["hi"])], family=leads["family"].map(fam))
+    q = r["ml_drivers"].query("feature == 'lin_state_share'")[["model_label", "lead_as_used", "lead"]]
+    st = r["ml_stability"].groupby("variant", sort=False)["lead"].agg(["min", "max"]).reset_index()
+    cb = r["combinations_ge16"]
+    cb = cb.assign(gain=[f"{g:+.1f} ({a:+.1f} to {b:+.1f})" for g, a, b in zip(cb["gain_pp"], cb["gain_lo95"], cb["gain_hi95"])])
+    body = f"""<p class='k'>{f["headline"]}</p><p>{f["shared"]}</p>
+<p>The published forecast is unchanged. It repeats the GE15 result, so it uses neither group. This report does not say which bloc will win.</p>
+<h2>What each model says about GE16</h2>{t(m[["model_label", "family", "seats_PH", "seats_PN", "seats_BN", "seats_GPS", "seats_other", "vote_PH", "vote_PN", "vote_BN"]])}
+<h2>Seats by bloc and party</h2><p>"Middle" is the median of a group's models. It describes the group and is not a forecast.</p>
+{t(r["blocs"], 0)}<p>By party, if each bloc fields the same party in each seat as at GE15:</p>{t(r["parties"], 0)}
+<h2>Why the ML models lean to PH</h2><p>{f["ml"]}</p><p>{f["ml_test"]}</p>{t(q, 0, lead_as_used="PH lead over PN, as used", lead="Without statewide share")}
+<h2>Why the swing models lean to PN</h2><p>{f["swing"]}</p><p>{f["swing_makeup"]}</p><p>{f["swing_test"]}</p>
+{t(r["swing_makeup"], 1, parties_ge14="Parties standing at GE14", share_ge14="GE14 (%)", share_ge15="GE15 (%)")}
+<p>Did the last swing repeat?</p>{t(r["momentum"], 2)}
+<h2>Are parties mapped the same way throughout?</h2><p>Yes: every model uses one set of rules, and no error was found that explains the disagreement. But coalitions changed before every election, and the swing models
+depend on that history most.</p>{t(r["mapping_checks"])}{t(r["mapping_continuity"], 1, votes_same_party_same_seat_pct="Votes for a party that stood there before (%)",
+    parties_renamed_or_moved="Parties in a new bloc", votes_of_those_parties_pct="Their votes (%)", seats_where_old_rivals_are_added="Seats adding up old rivals")}
+<h2>Where they disagree</h2>{t(r["states"][["state", "seats", "conflicts", "strong_conflicts", "ml_PH", "swing_PH", "ml_PN", "swing_PN", "ml_BN", "swing_BN"]])}
+<p>All {len(s)} seats in conflict, most disputed first. Share gaps are swing minus ML.</p>{t(s[cols])}
+<h2>How they did at past elections</h2><p>{f["past"]}</p><p>{f["past_conflicts"]}</p><p>{f["bias"]}</p><p>Seats called correctly (%):</p>{t(acc["accuracy"])}
+<p>Average vote-share error (pp):</p>{t(acc["share_mae_pp"])}<p>Log loss of the chances (lower is better). It starts at GE14, because chances need one earlier test:</p>{t(acc["log_loss"], 2)}
+<p>Seat lead between the two main blocs:</p>{t(leads[["target", "rivals", "family", "forecast", "actual_lead"]], 0, rivals="Lead", forecast="Forecast, lowest to highest")}
+<h2>How sure can we be?</h2><p>{f["calibration"]}</p>{_table(ranges.rename(columns={"model_label": "Model"}), 0)}
+<h2>What if the assumptions change?</h2><p>Swing models:</p>{t(r["swing_variants"], 0)}<p>ML models, PH lead over PN when they are refitted:</p>{t(st, 0, variant="Change", min="Lowest", max="Highest")}
+<p>Turnout: the choice of turnout model changes no seat, because no vote model uses forecast turnout.</p>
+<h2>Could the models be combined?</h2><p>{f["combine"]}</p><p>The rule was fewer errors on vote shares and no fewer seats right, at both GE14 and GE15. Passing two tests does not make an average reliable, so none is used.</p>
+{t(cb[["method", "passes_rule", "gain", "seats_PH", "seats_PN", "seats_BN"]], 0, passes_rule="Passes the rule", gain="Extra seats right (pp, 95% range)", seats_PH="GE16: PH", seats_PN="GE16: PN", seats_BN="GE16: BN")}
+<h2>Is there enough evidence?</h2><p>A lean counts as supported only if it passes all four tests.</p>{t(r["evidence"])}
+<h2>Limits</h2><ul>{"".join(f"<li>{x}</li>" for x in G.LIMITS)}</ul>"""
+    return _page("07_model_disagreement", "Why do the models disagree about GE16?", body, {**run, **json.loads((G.OUT / "run.json").read_text(encoding="utf-8"))})
+
+
 def run() -> list:
     r = json.loads((OUT / "run.json").read_text(encoding="utf-8"))
-    return [f(r) for f in (backtest_report, socio_report, forecast_report, data_report, geography_report, studies_report)]
+    return [f(r) for f in (backtest_report, socio_report, forecast_report, data_report, geography_report, studies_report)] + ([disagreement_report(r)] if (G.OUT / "run.json").exists() else [])
